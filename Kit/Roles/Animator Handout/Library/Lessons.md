@@ -8,6 +8,13 @@ idea = seen in an example · tested = tried on our own shot · approved / reject
 
 - **L001** Film fights wide, like 0.5x on a phone: body share about .085 to .10 in fast flight _(camera, fight, wide; from [word-of-the-user](Studies/word-of-the-user/note.md))_ User: "0.5x zoom"
 - **L002** Leave an approved motion exactly as it is: later work on light, effects or sound does not move a pose or a hit _(motion, workflow; from [word-of-the-user](Studies/word-of-the-user/note.md))_ User: "The motion stays as is."
+- **L019** Build an ultimate from the caster's personality and power: the camera goes close to them and their element becomes the background _(camera, ultimate; from [word-of-the-user](Studies/word-of-the-user/note.md))_ User: "So it goes close up to them and they have their ultimate like its bases of their personality, traits and power-background"
+- **L020** Keep an ultimate in one continuous shot, without a cut or a change of place _(camera, transition, ultimate; from [word-of-the-user](Studies/word-of-the-user/note.md))_ User: "It's not seamless though, I think because the scene was cut and not continuous in the same frame"
+- **L021** Replace a cut in an ultimate with a faster camera move and more motion blur _(camera, speed, ultimate; from [word-of-the-user](Studies/word-of-the-user/note.md))_ User: "it needs to be in the same frame so I don't mind more motion blur or faster transition to make it more clear"
+- **L022** Keep the cast of an ultimate at 2.2 s or less, as an i-frame, then go straight back to action _(charge, timing, ultimate; from [word-of-the-user](Studies/word-of-the-user/note.md))_ User: "the maximum cast time should be 2.2 secs (if possible lower it)"
+- **L023** Let the caster face the opponent during the whole cast _(pose, ultimate; from [word-of-the-user](Studies/word-of-the-user/note.md))_ User: "The furina should be facing the opponent when she cast it duh"
+- **L024** Cast an ultimate from about 8 m, 29 studs, away from the opponent _(distance, ultimate; from [word-of-the-user](Studies/word-of-the-user/note.md))_ User: "oh okay then that's too far let's make it 8m for next then"
+- **L025** Mark every placeholder, so that the effects team finds a real model that matches and acts subtly _(placeholder, workflow; from [word-of-the-user](Studies/word-of-the-user/note.md))_ User: "you'll probably need to mark it up for the after effects team to find you an actual fish and squid that actually matches or acts subtite well"
 
 ## Idea
 
@@ -27,3 +34,10 @@ idea = seen in an example · tested = tried on our own shot · approved / reject
 - **L016** Push the camera 6 to 11 % of its distance along the line of view on a hit, gone after .5 s, and never shake without a hit _(camera, impact; from [nixon-vs-the-demon-king](Studies/nixon-vs-the-demon-king/note.md))_
 - **L017** Tilt 3 to 8 degrees into the flight, change the side with each turn, level out when the view changes to the other fighter _(camera, flight; from [nixon-vs-the-demon-king](Studies/nixon-vs-the-demon-king/note.md))_
 - **L018** Join two places with one camera path or a fall from one into the other, not with a cut _(camera, transition, place; from [fern-and-stark-vs-luegner-and-linie](Studies/fern-and-stark-vs-luegner-and-linie/note.md))_
+- **L026** Give every big hit four parts: fast approach, a few picture cards, a lock of about 1.5 s with living sparks and a drifting camera, then the break _(fight, impact, timing; from [fight-and-ultimate-references](Studies/fight-and-ultimate-references/note.md))_
+- **L027** Key the weapon tip as its own track with straight runs and sharp corners, and build the ribbon from the tip _(fight, speed, path; from [fight-and-ultimate-references](Studies/fight-and-ultimate-references/note.md))_
+- **L028** Hold about half a second of stillness before a launch of 0.3 s _(fight, timing, speed; from [fight-and-ultimate-references](Studies/fight-and-ultimate-references/note.md))_
+- **L029** Give each fighter one colour that still reads at 20 pixels tall _(fight, readability; from [fight-and-ultimate-references](Studies/fight-and-ultimate-references/note.md))_
+- **L030** Answer every loud hit with a wide view in which a tiny figure shows the scale for at least a second _(camera, scale, fight; from [fight-and-ultimate-references](Studies/fight-and-ultimate-references/note.md))_
+- **L031** Let the next subject enter the picture before the last one leaves, so a fast camera move stays readable _(camera, transition; from [fight-and-ultimate-references](Studies/fight-and-ultimate-references/note.md))_
+- **L032** Put a long quiet between the final blow and its effect _(fight, timing, ending; from [fight-and-ultimate-references](Studies/fight-and-ultimate-references/note.md))_

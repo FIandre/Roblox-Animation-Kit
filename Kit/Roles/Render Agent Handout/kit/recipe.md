@@ -83,5 +83,5 @@ A finished video only allows an approximation. Ask for the scene file first.
 
 - Save in numbered sections that can be resumed, with a checksum for each. Keep the clean picture lossless; make the delivery files from it.
 - Delivery used so far: 9:16, 30 fps, BT.709 H.264 at 2160 × 3840 (about 120 Mb/s) and 1080 × 1920 (about 44 Mb/s), plus a small phone version.
-- **Owner's laptop** (RTX 3070 Laptop and a Radeon): the NVIDIA driver dropped out or the PC went down during renders on 2026-12-25 and 2026-12-30, and the processor reached 99 °C. Get the user's OK before a long render on the NVIDIA card, run one render at a time and limit processor use. The Radeon took 13.6 s per picture instead of 7.1 s and stayed stable.
+- **Owner's laptop** (RTX 3070 Laptop and a Radeon): the NVIDIA driver dropped out or the PC went down during renders on 2026-12-25 and 2026-12-30, and the processor reached 99 °C. Since 2027-01-02 the owner allows the NVIDIA card again. Run one render at a time, in steps that can be resumed, watch the temperature and limit processor use. The Radeon took 13.6 s per picture instead of 7.1 s and stayed stable.
 - Check free disk space first: 4K masters take gigabytes per minute.

@@ -242,5 +242,202 @@
    "fern-and-stark-vs-luegner-and-linie"
   ],
   "date": "2026-12-31"
+ },
+ {
+  "id": "L019",
+  "text": "Build an ultimate from the caster's personality and power: the camera goes close to them and their element becomes the background",
+  "tags": [
+   "camera",
+   "ultimate"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "So it goes close up to them and they have their ultimate like its bases of their personality, traits and power-background",
+  "date": "2027-01-02T01:11:49"
+ },
+ {
+  "id": "L020",
+  "text": "Keep an ultimate in one continuous shot, without a cut or a change of place",
+  "tags": [
+   "camera",
+   "transition",
+   "ultimate"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "It's not seamless though, I think because the scene was cut and not continuous in the same frame",
+  "date": "2027-01-02T01:11:49"
+ },
+ {
+  "id": "L021",
+  "text": "Replace a cut in an ultimate with a faster camera move and more motion blur",
+  "tags": [
+   "camera",
+   "speed",
+   "ultimate"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "it needs to be in the same frame so I don't mind more motion blur or faster transition to make it more clear",
+  "date": "2027-01-02T01:11:49"
+ },
+ {
+  "id": "L022",
+  "text": "Keep the cast of an ultimate at 2.2 s or less, as an i-frame, then go straight back to action",
+  "tags": [
+   "charge",
+   "timing",
+   "ultimate"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "the maximum cast time should be 2.2 secs (if possible lower it)",
+  "date": "2027-01-02T01:11:50"
+ },
+ {
+  "id": "L023",
+  "text": "Let the caster face the opponent during the whole cast",
+  "tags": [
+   "pose",
+   "ultimate"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "The furina should be facing the opponent when she cast it duh",
+  "date": "2027-01-02T01:11:50"
+ },
+ {
+  "id": "L024",
+  "text": "Cast an ultimate from about 8 m, 29 studs, away from the opponent",
+  "tags": [
+   "distance",
+   "ultimate"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "oh okay then that's too far let's make it 8m for next then",
+  "date": "2027-01-02T01:11:51"
+ },
+ {
+  "id": "L025",
+  "text": "Mark every placeholder, so that the effects team finds a real model that matches and acts subtly",
+  "tags": [
+   "placeholder",
+   "workflow"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "you'll probably need to mark it up for the after effects team to find you an actual fish and squid that actually matches or acts subtite well",
+  "date": "2027-01-02T01:11:51"
+ },
+ {
+  "id": "L026",
+  "text": "Give every big hit four parts: fast approach, a few picture cards, a lock of about 1.5 s with living sparks and a drifting camera, then the break",
+  "status": "idea",
+  "tags": [
+   "fight",
+   "impact",
+   "timing"
+  ],
+  "from": [
+   "fight-and-ultimate-references"
+  ],
+  "date": "2027-01-02T01:15:52"
+ },
+ {
+  "id": "L027",
+  "text": "Key the weapon tip as its own track with straight runs and sharp corners, and build the ribbon from the tip",
+  "status": "idea",
+  "tags": [
+   "fight",
+   "speed",
+   "path"
+  ],
+  "from": [
+   "fight-and-ultimate-references"
+  ],
+  "date": "2027-01-02T01:15:53"
+ },
+ {
+  "id": "L028",
+  "text": "Hold about half a second of stillness before a launch of 0.3 s",
+  "status": "idea",
+  "tags": [
+   "fight",
+   "timing",
+   "speed"
+  ],
+  "from": [
+   "fight-and-ultimate-references"
+  ],
+  "date": "2027-01-02T01:15:53"
+ },
+ {
+  "id": "L029",
+  "text": "Give each fighter one colour that still reads at 20 pixels tall",
+  "status": "idea",
+  "tags": [
+   "fight",
+   "readability"
+  ],
+  "from": [
+   "fight-and-ultimate-references"
+  ],
+  "date": "2027-01-02T01:15:53"
+ },
+ {
+  "id": "L030",
+  "text": "Answer every loud hit with a wide view in which a tiny figure shows the scale for at least a second",
+  "status": "idea",
+  "tags": [
+   "camera",
+   "scale",
+   "fight"
+  ],
+  "from": [
+   "fight-and-ultimate-references"
+  ],
+  "date": "2027-01-02T01:15:54"
+ },
+ {
+  "id": "L031",
+  "text": "Let the next subject enter the picture before the last one leaves, so a fast camera move stays readable",
+  "status": "idea",
+  "tags": [
+   "camera",
+   "transition"
+  ],
+  "from": [
+   "fight-and-ultimate-references"
+  ],
+  "date": "2027-01-02T01:15:54"
+ },
+ {
+  "id": "L032",
+  "text": "Put a long quiet between the final blow and its effect",
+  "status": "idea",
+  "tags": [
+   "fight",
+   "timing",
+   "ending"
+  ],
+  "from": [
+   "fight-and-ultimate-references"
+  ],
+  "date": "2027-01-02T01:15:55"
  }
 ]

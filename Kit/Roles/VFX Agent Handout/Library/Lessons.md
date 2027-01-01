@@ -17,3 +17,10 @@ idea = seen in an example · tested = tried on our own shot · approved / reject
 - **L009** Leave something standing in the world after every fast move: torn disc, ribbon, ring, stones or smoke _(speed, trail, aftermath; from [thalazydog-fast-fights](Studies/thalazydog-fast-fights/note.md))_
 - **L010** Light stone red from one side and blue from the other when two beams meet _(clash, light, world; from [last-light-battle](Studies/last-light-battle/note.md))_
 - **L011** Let forest and sky answer the biggest hit too: wave through the treetops, light under the clouds _(impact, world, light; from [last-light-battle](Studies/last-light-battle/note.md))_
+- **L013** Drive Roblox Studio and Blender from the same rows of numbers per piece (start, full, release, clear, turn, travel), so that both show the same movement _(ultimate, timing; from [nineteen-ultimate-effects](Studies/nineteen-ultimate-effects/note.md))_
+- **L014** Release one full Roblox mesh effect before loading the next one, because two at once run out of editable mesh memory _(ultimate; from [nineteen-ultimate-effects](Studies/nineteen-ultimate-effects/note.md))_
+- **L015** Look at each effect layer alone with the glow off, because a weak silhouette shows there first _(ultimate; from [nineteen-ultimate-effects](Studies/nineteen-ultimate-effects/note.md))_
+
+## Rejected
+
+- **L012** Treat the first version of the nineteen ultimate effects as a finished look _(impact, ultimate; from [word-of-the-user](Studies/word-of-the-user/note.md))_ User: "i don't think the quality looks on par"

@@ -23,7 +23,7 @@ Words used here:
 
 **Camera**
 
-1. **No close-ups of faces, eyes or hands.** Ever, also not for emotion or during a charge.
+1. **No close-ups of faces, eyes or hands.** Ever, also not for emotion or during a charge. Only exception: an **ultimate scene**, where the camera goes close to the character for about 2 seconds, before a background built from their personality and power (water: fish or rain, fire: meteorites). **An ultimate is one continuous shot:** no cut, no white flash, no jump to another place; the power world grows out of the ground around the caster. Instead of a cut use a fast camera move with more motion blur (shutter up to .9). **The cast is an i-frame: at most 2.2 s from the first charging move to the order, aim for about 1.6 s.** Nothing can hit the caster during it. In that time: signature move, power world, face close-up (about 1 s). The last move of the cast is the attack order itself: no second windup, no bow. Then straight back into action, and the normal arena returns. **Whoever casts faces the opponent, always.** To show the face, move the camera round to the front; never turn the caster's back to the opponent, and no full spins during the cast. **Cast an ultimate from about 8 m** (about 29 studs, 1 stud = 0.28 m): it has an attack range, like in a game. If the fighters are farther apart, close the distance first.
 2. **The whole body stays in the picture**, head to feet, staff or sword included.
 3. **Fights are filmed wide, from behind and above**, looking down, like the camera of a third-person game (Genshin Impact, Wuthering Waves). Think "0.5x" on a phone.
 4. **The camera is never idle in a fight.** Every spell and every blow has its own camera move.
@@ -254,6 +254,7 @@ If others do light and effects, animate so that this look works.
 - **Keep the time of every hit the same between versions.** Effects and music are cut to it.
 - Never write over an approved version. A new version gets a new name.
 - Hand over: the scene, a preview video, a table with every hit (picture, second, who, what, camera) and a list of what still needs a look.
+- **Mark every placeholder.** Simple shapes standing in for animals or things are named PLACEHOLDER in the scene and shown in a labelled picture, with what real model to find and how it should move.
 
 ---
 
@@ -308,6 +309,8 @@ Watching them for ten minutes teaches more than the tables. All are silent.
 | `Fight engine/Videos/1 Approved fight - finished look.mp4` | approved flight and hits, distance of the camera |
 | `Films/1 Introduction and spell battle.mp4` | use of the whole map, whips, damage, a crowd without lines |
 | `Films/2 Ending.mp4` | long charges, one decisive blow |
+| `Films/3 Test fight.mp4` | **approved.** Three big hits with a lock, one take, one moving camera |
+| `Films/4 Water ultimate.mp4`, `Films/5 Fire ultimate.mp4` | **approved.** One continuous shot, cast of 1.6 s, the power world grows out of the ground. Sea animals, rocks and fire are marked placeholders |
 | `Fight engine/Videos/5 Build-up camera reference - test in Studio.mp4` | pull out, push in, pull out; tilt and jolts |
 | `Fight engine/Videos/4 Speed reference - test in Studio.mp4` | how fast and wide a flight should feel |
 | `Films/Charge reference.jpg` | the owner's own film, model for the big charge |
@@ -322,4 +325,4 @@ Online: the reels by @thalazydog, model for the fast flying style. Links are in 
 - `Notes/Clone fight, camera.md`: follow moves with times and measurements.
 - `Skills/fast-flying-fight/STUDY.md` and `RECIPES.md`: the fast moves picture by picture.
 - `Fight engine/Approved fight.blend` and `Fight engine/Fights/approved.py` are approved. Copy them, never change them.
-- On the owner's laptop, render on the built-in AMD graphics only, one render at a time. Rendering on the NVIDIA card has crashed the computer.
+- **Graphics card on the owner's laptop:** the NVIDIA card is allowed (the owner's decision of 2027-01-02, after earlier crashes). One render at a time, in steps that can be resumed, and watch the temperature.

@@ -56,7 +56,7 @@ Videos 4 and 5 are earlier tests in Roblox Studio with other sets and, in 5, oth
 - The engine works with these two characters only. For other characters they can be stand-ins for timing, paths and camera, if the user agrees; the real ones are animated in Blender: `../START HERE.md`, "Which way to animate". In Roblox Studio the modules in `Roblox/` work with any R15 avatar.
 - Tested on one Windows computer only. The Mac and Linux paths are written but not tried.
 - The checks know the set and the body centres. They do not judge style. Always look at still pictures and at the video in normal speed.
-- The project's owner has a laptop whose NVIDIA graphics card crashed during Blender rendering. Nothing here renders in Blender. Ask the owner before you do.
+- Nothing here renders in Blender. If you do: on the owner's laptop the NVIDIA card is allowed since 2027-01-02, one render at a time, in steps that can be resumed.
 
 ## Credits
 

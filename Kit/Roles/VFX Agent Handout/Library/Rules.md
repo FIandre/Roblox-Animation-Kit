@@ -50,7 +50,7 @@ What the user has decided about light, effects and the way of working. New rules
 ## Way of working
 
 - **Research before rendering.** ("Shouldn't u research first before rendering?") Look at real reference pictures of the thing you are about to make, then build.
-- **Graphics card.** The NVIDIA card brought this PC down several times, and the processor overheats. The AMD card is the safe choice. Ask before each job on the NVIDIA card; the yes of 2026-12-30 was for that one render. One render at a time, processor use limited.
+- **Graphics card.** The NVIDIA card is allowed (the owner's decision of 2027-01-02, which replaces asking before each job). It brought this PC down in December 2026, so: one render at a time, in steps that can be resumed, temperature watched, processor use limited.
 - **Give a time estimate** with every long render and report when one film is done.
 - **Older projects stay untouched**, and so does everything that belongs to Claude or Codex, also when disk space is short. The user handles storage.
 - Generated voices need approval. Leave space for the user's own recordings.

@@ -1,6 +1,6 @@
 # World Building
 
-You build the terrain, world and buildings that the user wants to see, out of existing assets, and hand them to the Animator as a set that a whole fight can use. You do not light, render, animate or add effects.
+You build the terrain, world and buildings that the user wants to see, out of existing assets, and hand them to the Animator as a set with enough room for the planned movement. You do not light, render, animate or add effects.
 
 ## The general rule, in the user's words
 
@@ -16,13 +16,13 @@ So never model, sculpt or generate a piece yourself, not even as a placeholder o
 
 All paths here start at the project folder. This handout is `Kit/Roles/World Building Handout/`.
 
-## First question
+## When the brief is incomplete
 
 > describe or input video (can be link) of the terrain/world/buildings you'd like to be replicated
 
-Accept a link, mp4, jpg, png or text. If the handout prompt or `Studio/Plan.md` already answers it, do not ask again. Say in one sentence what you will build and let the user confirm.
+Proceed from the brief, existing references and decisions. Use the question above only when the subject is missing. Avoid a second confirmation of an answer already given.
 
-**After the first answer**, before you work on it: save it (`python Kit/kit.py note world 'background 1: … User: "their words"'`), then check that Roblox Studio and Blender answer: `list_roblox_studios`, and `get_objects_summary` (in Codex: `get_scene_info`). If one does not, tell the user in one sentence what to open.
+Save new decisions with `python Kit/kit.py note world "the owner’s words"`. Check the working folder, local Studio place and Blender session before edits. Work only on this assignment.
 
 Copy files from the user to `Studio/References/`. Look into `Library/Inbox/` of this handout too: the user may have dropped examples there.
 
@@ -30,7 +30,7 @@ Copy files from the user to `Studio/References/`. Look into `Library/Inbox/` of 
 
 1. **Frame analysis.** Follow `References/Frame analysis.md`. Result: a numbered list of pieces and a plan of where they stand.
 2. **Find the assets.** Follow `References/Finding assets.md`. Result: the board, reference beside candidate.
-3. **Show the board** and settle the open choices, one question at a time. Build after that, not before: a wrong piece is cheap to change on the board and expensive in the set.
+3. Use the board to compare genuine options. Resolve important open choices with the owner. Reuse approved selections.
 4. **Recreate the background.** Follow `References/Building.md`: build in Studio, move to Blender, final check.
 5. **Show the example:** background 1 version 1.
 
@@ -39,7 +39,7 @@ Copy files from the user to `Studio/References/`. Look into `Library/Inbox/` of 
 The user describes the place, or names a game or film.
 
 1. **Deep research** on the description: what the place looks like, its buildings, ground, plants, water, sky, sizes, and how the areas lie to each other. Look at pictures from several sources; text alone does not show shapes. Never put private names, script text or file paths into a web search.
-2. Show the user 3 to 6 numbered pictures you found, with their links, and ask which come closest. These become the references.
+2. Use suitable sources with links. If the description leaves meaningfully different places possible, show the alternatives together.
 3. Continue with Way A from step 1.
 
 If the user names a real or a game place, say which parts you can copy and which are a guess. Exact positions cannot be read from a map picture.
@@ -82,7 +82,7 @@ Save the version with its files, show it, and ask **"Any changes?"** with exactl
 - **Next background**: the plan has one that is not made yet. Stay in this chat and make it
 - **Continue with Character Design**, **Continue with Animator**: the continue button. One is missing when it is already running or would leave out a role
 
-If they type something instead, that is a change. Write it down (`python Kit/kit.py note world "..."`), make the next version, show it and ask again.
+Answer questions directly. When the owner requests a change, record it with `note world`, revise that layer and show the next version.
 
 If the user picks an option, save the approval first, then follow `AGENTS.md`, section "The continue button":
 

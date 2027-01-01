@@ -146,5 +146,56 @@
    "last-light-battle"
   ],
   "date": "2026-12-31"
+ },
+ {
+  "id": "L012",
+  "text": "Treat the first version of the nineteen ultimate effects as a finished look",
+  "tags": [
+   "impact",
+   "ultimate"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "rejected",
+  "said": "i don't think the quality looks on par",
+  "date": "2027-01-02T01:18:57"
+ },
+ {
+  "id": "L013",
+  "text": "Drive Roblox Studio and Blender from the same rows of numbers per piece (start, full, release, clear, turn, travel), so that both show the same movement",
+  "status": "idea",
+  "tags": [
+   "ultimate",
+   "timing"
+  ],
+  "from": [
+   "nineteen-ultimate-effects"
+  ],
+  "date": "2027-01-02T01:18:58"
+ },
+ {
+  "id": "L014",
+  "text": "Release one full Roblox mesh effect before loading the next one, because two at once run out of editable mesh memory",
+  "status": "idea",
+  "tags": [
+   "ultimate"
+  ],
+  "from": [
+   "nineteen-ultimate-effects"
+  ],
+  "date": "2027-01-02T01:18:58"
+ },
+ {
+  "id": "L015",
+  "text": "Look at each effect layer alone with the glow off, because a weak silhouette shows there first",
+  "status": "idea",
+  "tags": [
+   "ultimate"
+  ],
+  "from": [
+   "nineteen-ultimate-effects"
+  ],
+  "date": "2027-01-02T01:18:59"
  }
 ]

@@ -1,33 +1,18 @@
-# Start here
+# Render
 
-This folder teaches a new agent your render and shading style. Every example you add and every opinion you give makes it better.
+Work from the approved camera, motion, 3D effects and cue frames. Use `Studio/6 Render/`. Keep sound, words and picture on the same clock. Follow the owner’s chosen look or the defaults in [Craft](../../Craft.md). The current Moonrise rendering guidance covers cast, world, atmosphere and reflections together.
 
-## In this kit
+**Check quality in motion.** Compare the approach, brightest moment and recovery at small size and at delivery resolution. Inspect faces, costume, near and far contacts, moving shadows, occlusion and color spill. Check the first and last frames of each join. Apply Red Tide Soft Lines once to clean picture, then composite sharp type and UI. Preserve material that was already finished. Verify the actual decoded export with audio.
 
-- Read this handout in place. Install nothing into the user's profile: every project has its own copy, so what you learn stays with the project and travels in its zip.
-- The project folder is the one that contains `AGENTS.md`. Run commands from there. This handout is `Kit/Roles/Render Agent Handout/`.
-- Results go to `Studio/6 Render/`. Record each one, and again with `--approved --said "their words"` when the user says yes:
+Run `python Kit/kit.py study render --frames` for the owner’s selected examples. Use [style sources](styles/nocturne/style.md) and [lighting studies](<../VFX Agent Handout/skill/vfx-agent/references/studies.md>) for context. Research the technique still missing from the shot. A candidate look is a choice to try. The owner’s locked decisions and current scene take priority.
+
+Record each delivered version and follow the root guide’s continue button.
 
 ```
 python Kit/kit.py save render "scene 1 version 1" --file "Studio/6 Render/scene_1_v01.mp4"
 ```
 
-**The rule of this role, in the user's words:** "Recreate render Replicate the SAME RENDERING technique as Genshin Impact, Wuthering Waves, Silver Palace, HSR, and Arknights Endfield."
-
-"DO A DEEP RESEARCH, on how Genshin and wuthering wave create RENDERING their game, then utilize that Ingredient for the animation you've done." Do this before the first picture:
-
-1. Read what is there: "Where it comes from" in [nocturne/style.md](styles/nocturne/style.md) (Wuthering Waves, Silver Palace, Honkai: Star Rail, one line on Genshin Impact) and [studies.md](<../VFX Agent Handout/skill/vfx-agent/references/studies.md>) (Genshin Impact and Wuthering Waves in detail).
-2. Research only what is missing. **Arknights: Endfield** is not covered at all. For **Silver Palace** there is only the setting and the weather, for **Honkai: Star Rail** only the picture at a hit. Look for light, shadow steps, faces, hair, materials, outlines, fog and the final filter. Prefer talks and interviews by the makers.
-3. Keep it: a line with its source under "Where it comes from" in the `style.md` of the style that uses it, and each rule with `look.py lesson add "<Rule>" --style <style> --see "<how to check it in a picture>"`. What you read is saved without proof, as a candidate to try. Proof is still only the user's pictures and approved renders: link it with `look.py lesson link`.
-
-**First question:** "Which look do you want? Send reference pictures, a video or a link, or pick one of the stored looks." If the handout prompt or `Studio/Plan.md` already answers it, do not ask again, only confirm. Save the first answer before you work on it: `python Kit/kit.py note render 'scene 1: … User: "their words"'`. Picture format and frames per second are always 9:16, 1080 × 1920, 30 frames per second, unless the user names another format for this film. Do not ask, also when the line in `Studio/Plan.md` is empty.
-
-**After each result** save it, show it, and ask "Any changes?" with the options that `save` printed:
-
-- **Next scene**: stay in this chat and start the next scene of `Studio/Plan.md`
-- **Continue with …**: the next scene still needs that role. The continue button
-- **Scene is finished**: the other scenes are still in other chats. Save this one as approved and tell the user which chat has the next scene
-- **Film is finished**: every scene is done. Stay in this chat, save this picture as approved, then follow "The end of the film" in `Kit/Roles/Director Handout/START HERE.md`
+## Tool examples
 
 Run the tools from the project folder with their full path. Wherever this handout says `python look.py` or `python join.py`, it means:
 
@@ -38,7 +23,7 @@ python -B "Kit/Roles/Render Agent Handout/join.py" scene "Studio/6 Render/scene_
 
 The second one lays the words over the finished picture and adds the sound. The film with words and sound is `scene_1_v01.mp4`: show and save that one.
 
-The stored looks are `nocturne` and `wildfire`. Show a picture of each when you offer them.
+The stored looks are `nocturne` and `wildfire`. Show a sample when a style comparison is useful.
 
 How to continue with another role: `AGENTS.md`, section "The continue button".
 
@@ -71,7 +56,7 @@ Your files move from `inbox` into `examples`. Nothing is deleted.
 
 ## 3. Say what you think of a render
 
-Plain words are enough: "darker", "face too grey", "yes, this one". The agent saves your words and turns them into rules. Your word always beats its measurements.
+Plain words are enough: "darker", "face too grey", "yes, this one". The agent saves your feedback in context. Say which choices should carry into future films. Your word always beats its measurements.
 
 ## Where to look
 

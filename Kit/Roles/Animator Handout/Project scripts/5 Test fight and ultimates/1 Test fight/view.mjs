@@ -1,0 +1,25 @@
+import * as T from 'three';import {GLTFLoader} from '/v/examples/jsm/loaders/GLTFLoader.js';
+const P=new URLSearchParams(location.search),W=+P.get('w'),H=+P.get('h'),D=await(await fetch('/fight.json')).json();
+const cv=document.createElement('canvas'),r=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'low-power',preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(W,H,false);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;
+const g=r.getContext(),gpu=g.getParameter(g.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL);if(/nvidia|geforce/i.test(gpu))throw Error('wrong card '+gpu);
+const S=new T.Scene();S.background=new T.Color(0xb9bec6);S.fog=new T.Fog(0xb9bec6,90,260);S.add(new T.HemisphereLight(0xffffff,0x8b8f99,2.1));const L=new T.DirectionalLight(0xffffff,2.3);L.castShadow=true;L.shadow.mapSize.set(2048,2048);Object.assign(L.shadow.camera,{left:-32,right:32,top:32,bottom:-32,near:1,far:160});L.shadow.bias=-.0006;L.shadow.normalBias=.04;S.add(L,L.target);
+const c2=document.createElement('canvas');c2.width=c2.height=512;const x=c2.getContext('2d');x.fillStyle='#8d9199';x.fillRect(0,0,512,512);x.strokeStyle='#7b7f88';x.lineWidth=5;x.strokeRect(0,0,512,512);const tx=new T.CanvasTexture(c2);tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(60,60);tx.anisotropy=8;tx.colorSpace=T.SRGBColorSpace;
+const fl=new T.Mesh(new T.PlaneGeometry(480,480),new T.MeshLambertMaterial({map:tx}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;S.add(fl);
+const BOX=await(await fetch('/boxes.json')).json();for(const [X,Y,a,b,h] of BOX){const m=new T.Mesh(new T.BoxGeometry(a,h,b),new T.MeshLambertMaterial({color:0x737985}));m.position.set(X,h/2,-Y);m.castShadow=m.receiveShadow=true;S.add(m)}
+const obj={},load=new GLTFLoader();
+for(const f of ['Furina','femme']){const s=(await load.loadAsync('/m/'+f+'.glb')).scene;s.updateMatrixWorld(true);const list=[];s.traverse(o=>{if(o.isMesh)list.push(o)});
+ for(const name of D.names){const key=T.PropertyBinding.sanitizeNodeName(name);const n=s.getObjectByName(key);if(!n||obj[name])continue;obj[name]={n,parts:[]}}
+ const rev=new Map(Object.entries(obj).map(([k,v])=>[v.n,k]));
+ for(const m of list){let o=m;while(o&&!rev.has(o))o=o.parent;if(!o){console.log('loose',m.name);continue}const rel=o.matrixWorld.clone().invert().multiply(m.matrixWorld);
+  const old=m.material,mm=new T.MeshLambertMaterial({map:old.map,color:old.color,side:T.DoubleSide,transparent:old.transparent,alphaTest:old.transparent?0:.4});const q=new T.Mesh(m.geometry,mm);q.castShadow=q.receiveShadow=true;q.matrixAutoUpdate=false;S.add(q);obj[rev.get(o)].parts.push([q,rel])}}
+console.log('missing',D.names.filter(k=>!obj[k]||!obj[k].parts.length).join()||'none');
+const cam=new T.PerspectiveCamera(50,W/H,.2,500),m4=new T.Matrix4(),a=new T.Vector3(),b=new T.Vector3(),p=new T.Quaternion(),q=new T.Quaternion(),one=new T.Vector3(1,1,1);
+const lerp=(A,B,u)=>{a.fromArray(A);b.fromArray(B);p.fromArray(A,3);q.fromArray(B,3);a.lerp(b,u);p.slerp(q,u)};
+function set(t){t=Math.max(0,Math.min(D.frames.length-1,t));const i=Math.floor(t),j=Math.min(i+1,D.frames.length-1),u=t-i;D.names.forEach((k,n)=>{if(!obj[k])return;lerp(D.frames[i][n],D.frames[j][n],u);m4.compose(a,p,one);if(k=='Furina | Torso'){L.target.position.copy(a)}for(const [o,rel] of obj[k].parts){o.matrix.multiplyMatrices(m4,rel);o.matrixWorldNeedsUpdate=true}});
+ const A=D.cam[i],B=D.cam[j];lerp(A,B,u);cam.position.copy(a);cam.quaternion.copy(p);cam.fov=A[7]+(B[7]-A[7])*u;cam.updateProjectionMatrix();L.target.position.y=0;L.position.copy(L.target.position).add(new T.Vector3(18,46,14))}
+// shutter: several moments added up
+const opt={type:T.HalfFloatType,colorSpace:T.LinearSRGBColorSpace},one_=new T.WebGLRenderTarget(W,H,{...opt,samples:4}),sum=new T.WebGLRenderTarget(W,H,{type:T.FloatType,depthBuffer:false});
+const qs=new T.Scene(),qc=new T.OrthographicCamera(-1,1,1,-1,0,1),add=new T.ShaderMaterial({uniforms:{t:{value:one_.texture},k:{value:1}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'uniform sampler2D t;uniform float k;varying vec2 v;void main(){gl_FragColor=vec4(texture2D(t,v).rgb*k,1.);}',blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneFactor,depthTest:false,depthWrite:false}),
+ show=new T.ShaderMaterial({uniforms:{t:{value:sum.texture}},vertexShader:add.vertexShader,fragmentShader:'uniform sampler2D t;varying vec2 v;void main(){gl_FragColor=vec4(texture2D(t,v).rgb,1.);\n#include <colorspace_fragment>\n}',depthTest:false}),qm=new T.Mesh(new T.PlaneGeometry(2,2),add);qs.add(qm);
+window.draw=(f,n=1,sh=.35)=>{r.autoClear=true;r.setRenderTarget(sum);r.setClearColor(0,1);r.clear();for(let i=0;i<n;i++){set(n>1?f+(i/(n-1)-.5)*sh:f);r.setRenderTarget(one_);r.render(S,cam);qm.material=add;add.uniforms.k.value=1/n;r.autoClear=false;r.setRenderTarget(sum);r.render(qs,qc);r.autoClear=true}r.setRenderTarget(null);qm.material=show;r.render(qs,qc)};
+window.shot=async(f,n,sh)=>{draw(f,n,sh);const bl=await new Promise(k=>cv.toBlob(k,'image/jpeg',.94));await fetch('/out?f='+f,{method:'POST',body:bl})};window.ready={gpu,n:D.frames.length};

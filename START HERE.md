@@ -1,48 +1,27 @@
 # Roblox Animation Kit
 
-One zip for every new Roblox film. It gives a new agent the same understanding every time: who does what, in which order, how you like it, and everything learned in earlier films.
+Use one folder for the film. Open that exact folder in Claude and Codex. If you already have a film, resume it there. For a new film, unpack the ZIP into an empty folder and type **start**. Keep `Kit`, `CLAUDE.md` and `AGENTS.md` together at the top level.
 
-## Start a film
+## Working together
 
-1. Unzip it into a new, empty folder. `CLAUDE.md`, `AGENTS.md` and `Kit` must lie directly in that folder.
-2. Open that folder in Claude Code or Codex. For two agents, use the same folder in both apps. Keep one copy of the film.
-3. Type `start`.
-4. Click **Performance** (every role has its own chat) or **Basic** (everything in one chat).
-5. Click which agents you have: **Opus 5.6**, **Astra 6.3** or **Both**.
+Choose **Performance** for separate chats or **Basic** to stay in one. With both agents, Claude directs and animates. Codex handles the world, cast, effects, sound, type and render. A switch happens only when you ask. World and Character can work in parallel from one request.
 
-With both, they work side by side: Opus directs and animates in Claude, Astra does world, characters, effects, sound and render in Codex. With one, it does every role.
+The two apps share the plan, progress, decisions and files under `Studio/`. Ask either app for **status** to see the exact folder and current assignments. A waiting chat can receive the next assignment directly. An app can still ask you to confirm the folder or send a draft. **Received** means a chat has verified the folder. If the wrong app or folder opens, say which role to reconnect in the original project.
 
-In Performance mode, selecting World Building and Character Design together starts them from one handoff. Both use the same plan, progress file and approvals.
+Review each result. Request a change, choose **Next** to stay here or **Continue** to pass the approved version along. The agent handles the files. **Film is finished** leads to assembly and review of the joined film.
 
-## The buttons
+## Frame analysis and visual quality
 
-After every result the agent asks "Any changes?".
+- [Open the frame studies](Kit/Studies/Frame%20analysis.html) and filter by department, title, time or video ID. The 17 videos include the five playlist entries. The 0:49–0:53 sword passage has a separate 240-step inspection.
+- [World, lighting and render review](Kit/Studies/Visual%20review.md) links the owner’s priorities to visible evidence.
+- [ChatGPT's comparisons](Kit/Studies/Frame%20analysis.html#slash/astra/51.34) links six departments to 95 timed checks. The first screen keeps Claude’s camera and performance work separate. Both teams remain available in the menu.
+- [Private audio review](Kit/Studies/Sound%20review.md) works with local clips and leaves the speakers silent. Linked references have visual notes and proposed sound cues. Their mixes have yet to be heard.
+- [Team roles](Kit/Craft.md) explains how both apps use the same sources and timing without changing each other’s work.
 
-| You | What happens |
-|---|---|
-| type what should change | it makes the next version and asks again |
-| click **Next scene** | the same chat goes on with the next scene |
-| click **Continue with Animator** (or any other role) | the kit sends the assignment to the right app. A waiting chat can receive it directly. If a draft opens, check the project folder and press Enter. Claude may also ask you to confirm the folder |
-| click **Film is finished** | the agent joins the scenes, asks what you would do differently next time, and packs the kit for the next film |
+Extract the ZIP before opening the HTML file. The notes work offline and the original source links open their platforms.
 
-In Basic everything stays in the one chat.
+## Keep what works
 
-The app may ask whether it may run `python Kit/kit.py` and `python Kit/learn.py`, or open a chat. If you allow these for good, the buttons work without a stop.
+Explain what you like or dislike about a new example, including a time range when useful. Technical experiments are kept separate from your preferences. Tell the agent which choices should apply to later films. **Pack the kit** carries reusable material forward without the film’s `Studio/` folder. Ask for **learn from** and name a second kit to review lessons from another project.
 
-**Checking the connection.** Ask either agent for status. It shows the project folder and which assignments are waiting or received. If the app picks another folder, open the original one and ask the agent to reconnect the pending role. The same handoff can be retried without copying work or starting a second film.
-
-**Claude or Codex is out of tokens?** Say "only Opus from now on" (or Astra), and "both again" later. Open this folder in the other app and type the role. Or say "go on in Codex": the app opens with the message filled in, and you press Enter.
-
-## Make it smarter
-
-- Drop pictures, clips or links into a chat and say what you like about them. Or put files into the inbox of the role: `Library/Inbox` in its folder under `Kit/Roles` (Render: `inbox`, Sound: `battle-sound-design/inbox`), and tell that chat "look in the inbox".
-- Say what you like and what you don't. Your words are stored as rules, and every later film starts with them.
-- At the end say **"pack the kit"**. You get a new zip with everything learned. The film and `Studio/` stay out; only the example pictures and short clips that a lesson refers to go along. Use that zip for the next folder.
-- Two films at the same time? Say "learn from" and name the other folder or its zip. Then pack.
-
-## Good to know
-
-- First time on a computer: say "check the software". `Kit/Software setup.md` has the steps for Blender, Roblox Studio, Node.js and Python.
-- The folder already has a `CLAUDE.md` or `AGENTS.md`? Keep it and add the text of this kit's `AGENTS.md` below it.
-- Your film lives in `Studio/`. `Studio/Progress.md` shows what is done and approved.
-- Films with characters from games are for yourself. Think about the rights before you publish one.
+For setup see [Software setup](Kit/Software%20setup.md). If the destination already has project instructions, keep those and merge the workflow deliberately. Never overwrite a live film with a fresh extraction.

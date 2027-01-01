@@ -1,0 +1,3071 @@
+[
+  {
+    "key": "slash",
+    "title": "MIYABI Goes Hard in This Cutscene · Mori Industries",
+    "focus": "Priority study of sword slashes during movement, 0:49–0:53",
+    "url": "https://www.youtube.com/watch?v=7VSvU7R7Tto",
+    "start": 49,
+    "end": 53,
+    "observed": "The path itself carries the action when the fighter is too small or hidden. A wide blue ribbon bends through a field of targets. A thin earlier trace crosses it. A narrow blue line shrinks behind the reappearing fighter.",
+    "try": {
+      "keyframe": "Block A’s support and path, B’s changing depth or the target cluster, and a separate weapon track with grip, edge, tip and sweep breaks. Compare the last readable pose before the dash and the first one after it. Hidden contacts remain unknown.",
+      "camera": "Try a view that shows the destination before the dash. Let the eye follow the moving glint just long enough to find the exit. Test a second view across the path to expose any false depth.",
+      "animation": "The body travels while the sword changes direction. Drive the draw from the shoulder and wrist, keep the hilt in the hand and carry momentum through the exit. Test the whole action with trails muted.",
+      "vfx": "Build a swept 3D surface from successive world-space blade samples. A thin tip line can outlive the broad sweep. Keep old samples in space, separate the travel wake from each local contact and break the strip on a discontinuity. Inspect it with bloom off.",
+      "sound": "One continuous air pass can join a flurry. Add a short metal edge where the blade accelerates, hard ticks only at confirmed contacts and a thinner tail after the final change of direction. Pan the moving source. Let each hit decay at its own location.",
+      "render": "Hold the leading edge, dark gaps and the returning silhouette apart. Let reflected colour reach nearby forms before adding a restrained halo. Test recovery at full speed and on a small screen. A full-frame flash is optional.",
+      "world": "Layer a large distant form, smaller mid-distance targets and nearer silhouettes that can interrupt the blue path. Let some of the sky remain dark between them.",
+      "character": "When the figure reappears, separate the shoulder, head and raised hand from the warm shape behind them. Keep a narrow cool edge on the weapon.",
+      "type": "If text is requested, check the whole phrase across these changes on the existing timeline. Apply the picture finish before the type layer."
+    },
+    "frames": [
+      [
+        48.94,
+        "A figure is low, left of centre. A curved edge points forward beneath two large, warm-edged intersecting shapes."
+      ],
+      [
+        49.14,
+        "The crossing shapes persist. The foreground blade and sparks shift slightly."
+      ],
+      [
+        49.34,
+        "The centre stays legible while the glowing borders drift apart."
+      ],
+      [
+        49.54,
+        "The upper-right opening grows, exposing a dense field of much smaller silhouettes."
+      ],
+      [
+        49.74,
+        "The image contracts into a warm radial smear around the figure. A small cold streak is visible."
+      ],
+      [
+        49.94,
+        "A sharp change to near-black. Uneven blue lines converge near the centre."
+      ],
+      [
+        50.14,
+        "Thin spear-like wedges extend toward the upper right with dark gaps between them."
+      ],
+      [
+        50.34,
+        "A broad pale burst almost fills the frame. A tiny dark shape remains near the upper right."
+      ],
+      [
+        50.54,
+        "Many individual winged forms appear around a thick diagonal blue path. Pink points stay local."
+      ],
+      [
+        50.74,
+        "The blue path bends near upper centre. Its near branch is broad and its return leg is narrow. A target interrupts the band."
+      ],
+      [
+        50.94,
+        "A bright bend crosses the field left to right. Smaller local bursts and a much thinner diagonal coexist."
+      ],
+      [
+        51.14,
+        "A pale angled line breaks around overlapping forms. A narrow horizontal glint extends to the right."
+      ],
+      [
+        51.34,
+        "A heavy curving mark rises from the lower left and turns right across a thinner, older-looking diagonal. The marks have different weights."
+      ],
+      [
+        51.54,
+        "Most light is on the left. Dark forms are still readable to the right. Bits of reflected colour spread through the gap."
+      ],
+      [
+        51.62,
+        "The return from the blue elbow narrows toward the right. A near wing masks the path beside a concentrated bright point."
+      ],
+      [
+        51.74,
+        "White-blue and pink bursts cluster left of centre. Individual edges remain visible to the right."
+      ],
+      [
+        51.84,
+        "White dominates the middle and right, leaving a narrow purple-pink edge visible on the left."
+      ],
+      [
+        51.94,
+        "Almost the entire picture turns white with a pale cyan edge."
+      ],
+      [
+        52.02,
+        "Near-uniform dark interval."
+      ],
+      [
+        52.19,
+        "White-cyan diagonal bands fill the view again."
+      ],
+      [
+        52.39,
+        "A blue point with a narrow horizontal extension cuts through the blurred foreground and pink fragments."
+      ],
+      [
+        52.59,
+        "A small figure reappears high right, with a long fine line extending left. A nearer form overlaps the line."
+      ],
+      [
+        52.79,
+        "The figure is now distinct against a large red shape. The line is thinner and debris hangs behind."
+      ],
+      [
+        52.99,
+        "The raised weapon and its concentrated point separate from the larger opponent. Most of the path has faded."
+      ],
+      [
+        53.09,
+        "More of the environment is visible. Scattered pieces and the recovering figure carry the result."
+      ]
+    ],
+    "tracks": [
+      [
+        48.94,
+        "Low, just left of centre",
+        "Large warm shapes overlap ahead",
+        "Forward curved edge near the body"
+      ],
+      [
+        49.54,
+        "Centre stays legible",
+        "Small forms fill the upper-right opening",
+        "Grip not resolved"
+      ],
+      [
+        49.94,
+        "Hidden by the dark cut",
+        "Hidden",
+        "Blue converging lines only"
+      ],
+      [
+        50.54,
+        "Too small to locate reliably",
+        "Multiple silhouettes at different scales",
+        "Thick diagonal path, exact tip hidden"
+      ],
+      [
+        50.74,
+        "Location inferred only from the trail",
+        "One form masks the returning branch",
+        "Near leg broad, far leg narrow"
+      ],
+      [
+        51.34,
+        "No stable root visible",
+        "Dark forms occupy the intervening space",
+        "Heavy bend crosses a much finer diagonal"
+      ],
+      [
+        51.62,
+        "Too small to place",
+        "A near wing cuts through the route",
+        "One bright point at right beyond a fine turn"
+      ],
+      [
+        51.74,
+        "Unclear inside highlight",
+        "Shapes visible to right of cluster",
+        "Local points, exact blade contacts unknown"
+      ],
+      [
+        52.02,
+        "Hidden",
+        "Hidden",
+        "Almost no visible light"
+      ],
+      [
+        52.59,
+        "Reappears high right",
+        "Near form in front of the line",
+        "Thin trace extends left behind A"
+      ],
+      [
+        52.99,
+        "Raised arm above the body",
+        "Large opposing shape remains close",
+        "Point concentrated at raised weapon"
+      ]
+    ],
+    "stepped": {
+      "start": 49.00477,
+      "end": 52.987923,
+      "count": 240,
+      "after": 53.0046,
+      "method": "One muted pass through the player, advancing one step at a time. The first and last player times were about 49.005 and 52.988 seconds. Groups describe the visible change over adjacent steps, including held shapes. The full view and close crops were checked, with any steps covered by player controls revisited. IDs count this pass only. Multiple player steps may show a single drawn pose. The next step at 53.005 shows the raised weapon with an even smaller glint.",
+      "groups": [
+        [
+          1,
+          12,
+          "The figure stays low. The bright root of the curved foreground edge is steady while glints slide beside the warm crossing."
+        ],
+        [
+          13,
+          24,
+          "The warm border drifts relative to the head. The curved edge stays low and the dark objects behind it become clearer."
+        ],
+        [
+          25,
+          32,
+          "Two bright borders still frame a wedge of smaller forms. The movement is mostly in the surrounding layer."
+        ],
+        [
+          33,
+          34,
+          "The upper border clears quickly. The field opens and the figure starts to break into coloured fringes."
+        ],
+        [
+          35,
+          36,
+          "Fine red branches gather behind the grip as the broad edge lifts toward screen right."
+        ],
+        [
+          37,
+          40,
+          "White builds at the near end of the curved edge. Red shapes spread behind it. The large distant silhouette stays at upper right."
+        ],
+        [
+          41,
+          44,
+          "Blue-white runs along the leading edge. A dark curling line stands out above it as the background stretches outward."
+        ],
+        [
+          45,
+          48,
+          "A second red curve wraps around the left of the silhouette. The brightest edge narrows and continues right."
+        ],
+        [
+          49,
+          50,
+          "The red curve falls away and the forward blade becomes a dark arc against the streaked background."
+        ],
+        [
+          51,
+          53,
+          "The background drops to near-black. A hot silhouette lasts about three player steps, still pointing right."
+        ],
+        [
+          54,
+          55,
+          "The tones reverse to pale red with a dark diagonal. The body is difficult to locate."
+        ],
+        [
+          56,
+          56,
+          "Thin red branches converge on dark ground."
+        ],
+        [
+          57,
+          57,
+          "The same branching shape turns blue. Its position survives the abrupt colour change."
+        ],
+        [
+          58,
+          60,
+          "Pale cyan fills the crop. A dark shape at centre left narrows to an elongated point."
+        ],
+        [
+          61,
+          63,
+          "The dark shape breaks into pointed slivers that stream toward the upper right."
+        ],
+        [
+          64,
+          65,
+          "Pale pointed wedges on a dark field retain that direction."
+        ],
+        [
+          66,
+          68,
+          "A broad triangular wedge grows toward a far point in the upper right."
+        ],
+        [
+          69,
+          71,
+          "The wedge splits into thinner strokes with large dark gaps and a common destination."
+        ],
+        [
+          72,
+          74,
+          "A jagged dark ring appears on pale cyan at the end of the diagonal."
+        ],
+        [
+          75,
+          77,
+          "A longer, dark four-pointed mark with a bright inner axis covers the same area."
+        ],
+        [
+          78,
+          80,
+          "Light and dark reverse. A sharp pale star sits between broken incoming wedges."
+        ],
+        [
+          81,
+          83,
+          "A pale opening reveals a tiny dark shape in the upper right."
+        ],
+        [
+          84,
+          85,
+          "Edge marks recede toward the margins while the small shape holds."
+        ],
+        [
+          86,
+          87,
+          "The field of targets returns. A bright cross near lower centre has a broad tail reaching down left."
+        ],
+        [
+          88,
+          90,
+          "The bright point moves up and right. The path is wide behind it and small pink points appear lower down."
+        ],
+        [
+          91,
+          93,
+          "The broad wake fills the diagonal. Pink marks remain at several positions along it. A dark foreground shape cuts into the light."
+        ],
+        [
+          94,
+          95,
+          "A shallower, thinner line runs back toward the left. Both paths remain visible with a dark wedge between."
+        ],
+        [
+          96,
+          96,
+          "The return stroke widens across the upper half. The former branch is much less prominent."
+        ],
+        [
+          97,
+          99,
+          "The new band widens on the left. Dark forms overlap it while the right-hand section loses brightness."
+        ],
+        [
+          100,
+          101,
+          "Small pink bursts pass in front of the blue band. Larger wing shapes divide the band into visible sections."
+        ],
+        [
+          102,
+          103,
+          "A fine new stroke and small glint appear at upper left while the broad strip still crosses the lower field."
+        ],
+        [
+          104,
+          105,
+          "A high turn replaces the shallow line. One limb is broad, the other narrow, with a brilliant cross near its end."
+        ],
+        [
+          106,
+          107,
+          "The cross shifts left. A dark shape overlaps the bend, which brightens sharply."
+        ],
+        [
+          108,
+          109,
+          "A new rising blue path from lower left finishes in a horizontal glint near centre. An older band remains low in the view."
+        ],
+        [
+          110,
+          111,
+          "A wider core advances across the upper half. Pink light persists behind it and a fine diagonal enters from the left."
+        ],
+        [
+          112,
+          113,
+          "An angled corner forms at the upper right. A straight thinner line crosses it on a different slope."
+        ],
+        [
+          114,
+          115,
+          "A star-like point moves below that corner. Glare covers only part of the right side and silhouettes remain on the left."
+        ],
+        [
+          116,
+          117,
+          "Pink clusters brighten at different positions around the bent band. Several dark forms still interrupt the blue."
+        ],
+        [
+          118,
+          120,
+          "The bend resolves into three visible legs. The lower leg is narrow and passes behind a large foreground form."
+        ],
+        [
+          121,
+          123,
+          "The lit strip retreats toward the left. A narrow diagonal remains on the right across scattered pink particles."
+        ],
+        [
+          124,
+          125,
+          "A fine zigzag is visible behind the central forms. Its lower segment and the older straight diagonal are both readable."
+        ],
+        [
+          126,
+          127,
+          "A steep peak becomes bright on the left while a horizontal pinpoint starts near centre. The right is relatively dark."
+        ],
+        [
+          128,
+          129,
+          "The bright tip reaches right. Dark forms mask two sections of the nearly straight route to it."
+        ],
+        [
+          130,
+          130,
+          "A strong near-vertical band briefly crosses the horizontal source. The left half becomes overexposed."
+        ],
+        [
+          131,
+          133,
+          "A large pale foreground form clears the left edge. The blue route runs nearly horizontally through several smaller targets toward a glint on the right."
+        ],
+        [
+          134,
+          135,
+          "A thicker path slopes downward to the right and turns up. An independent thin diagonal enters across a pink patch on the left."
+        ],
+        [
+          136,
+          137,
+          "A lower stroke rises from left to right under the older diagonal. Local glints appear close to their projected crossing."
+        ],
+        [
+          138,
+          140,
+          "The new stroke broadens into a wedge, extending toward the right. Thin straight strokes remain visible across its width."
+        ],
+        [
+          141,
+          141,
+          "A broad strip turns upward through a fine descending diagonal, then becomes a narrow arc to the right. A dark target partly masks the turn."
+        ],
+        [
+          142,
+          143,
+          "The same change in width is now farther left. A bright pink patch grows under the narrow diagonal on the right."
+        ],
+        [
+          144,
+          145,
+          "An angular path sits low and left. A second diagonal appears through the earlier line, surrounded by local white and pink points."
+        ],
+        [
+          146,
+          147,
+          "A glint is low on the right. The angled stroke rises to the upper right through the field."
+        ],
+        [
+          148,
+          150,
+          "The brightest glint is now low on the left. A long diagonal narrows as the pink sparks disperse."
+        ],
+        [
+          151,
+          153,
+          "Blue illumination stays on the nearer left targets, while the long diagonal fades into the background and the right-hand shapes darken."
+        ],
+        [
+          154,
+          155,
+          "Another thick elbow appears on the left with a thinner upper edge. The right foreground wing remains dark."
+        ],
+        [
+          156,
+          157,
+          "A bright point advances to mid-frame from the high bend. The near shape now fills the right edge."
+        ],
+        [
+          158,
+          160,
+          "The point reaches the right, leaving a thin angled trace behind a large wing. Several smaller silhouettes still cut through it."
+        ],
+        [
+          161,
+          162,
+          "A horizontal flare grows across the wing. A second intense patch appears near the middle, with a dark triangular edge between them."
+        ],
+        [
+          163,
+          165,
+          "Several close shapes are rimmed by pink and cyan. One broad bright patch moves lower left while smaller points stay distinct on the right."
+        ],
+        [
+          166,
+          168,
+          "Separate white regions grow together. Only a few pink and blue shapes at the edge remain identifiable."
+        ],
+        [
+          169,
+          171,
+          "A violet edge briefly parts the glare. White advances from both sides. The source and body are no longer distinguishable."
+        ],
+        [
+          172,
+          173,
+          "Parallel blue slashes cut through the glare on a rising diagonal with a narrow dark strip between them."
+        ],
+        [
+          174,
+          175,
+          "The diagonal broadens and fills the view, leaving a narrow cyan fringe."
+        ],
+        [
+          176,
+          178,
+          "The centre is nearly uniform white, with very little directional information."
+        ],
+        [
+          179,
+          180,
+          "Pale cyan diagonals return at the upper and lower edges, preserving the previous direction."
+        ],
+        [
+          181,
+          181,
+          "A single blue-white line with a dimmer neighbour cuts up to the right against dark blue."
+        ],
+        [
+          182,
+          186,
+          "Near-uniform dark interval. No body or weapon position can be established in these five player steps."
+        ],
+        [
+          187,
+          187,
+          "A short fine blue line re-enters from the lower left."
+        ],
+        [
+          188,
+          188,
+          "The line extends and brightens. A second, paler segment is visible below it."
+        ],
+        [
+          189,
+          190,
+          "The lower band grows broad and white while thinner blue bands above it stay separate."
+        ],
+        [
+          191,
+          193,
+          "Parallel glowing diagonals occupy nearly the whole picture. Darker gaps narrow."
+        ],
+        [
+          194,
+          194,
+          "A dark blue blur briefly replaces the white field."
+        ],
+        [
+          195,
+          196,
+          "Broad out-of-focus blue shapes continue in the earlier direction."
+        ],
+        [
+          197,
+          200,
+          "The bright near shapes overlap in a soft blur, with darker channels between them. A moving body is still indistinct."
+        ],
+        [
+          201,
+          202,
+          "A narrow magenta opening becomes visible on the right between the blue bands."
+        ],
+        [
+          203,
+          205,
+          "A cyan point and a fine horizontal streak show through the opening over a dark red and purple background."
+        ],
+        [
+          206,
+          206,
+          "A small dark shape with a blue upper edge appears just above the point. A broad blurred layer crosses below."
+        ],
+        [
+          207,
+          208,
+          "Close blurred strips obscure most of the shape again, leaving a thinner line visible on the right."
+        ],
+        [
+          209,
+          210,
+          "The small figure becomes readable near the large red curve. A sharp cross overlaps it while soft bands trail off to the left."
+        ],
+        [
+          211,
+          214,
+          "The near streaks spread and thin. A continuous bright horizontal line and a dimmer diagonal wake remain. Small fragments travel past them."
+        ],
+        [
+          215,
+          216,
+          "A pale angular foreground form sweeps across the thin line, then clears the figure toward the left."
+        ],
+        [
+          217,
+          218,
+          "The figure holds high on the right. Two faint converging lines fall away to the left, with a much brighter point near the raised arm."
+        ],
+        [
+          219,
+          222,
+          "A small lit winged shape passes close to the figure, briefly sharing its highlight. The trail narrows behind them."
+        ],
+        [
+          223,
+          224,
+          "A much larger grey foreground form hides part of the trail. It moves rapidly across the picture while the upper body stays in nearly the same place."
+        ],
+        [
+          225,
+          228,
+          "The overlap clears. The silhouette reads against a large red curve. A small blue form at upper left is distinct from the fading line."
+        ],
+        [
+          229,
+          232,
+          "The figure and focal light remain high on the right. The diagonal wake becomes faint and a soft horizontal haze passes below."
+        ],
+        [
+          233,
+          235,
+          "The torso becomes more upright against the red shape. The bright point moves up relative to the legs."
+        ],
+        [
+          236,
+          237,
+          "A dark fragment passes close to the body as the arm and bright point lift. The long path continues to decay."
+        ],
+        [
+          238,
+          240,
+          "The weapon is raised, legs are apart, and only a thin blue glint and a few pale traces remain. More of the large opposing form is clear."
+        ]
+      ]
+    },
+    "comparisons": {
+      "world": [
+        {
+          "at": [
+            49.54,
+            50.74,
+            51.62
+          ],
+          "issue": "The swarm feels like wallpaper",
+          "check": "Check near, middle and distant forms at the size the audience will see. The large near wing should interrupt the path while tiny shapes survive in the opening. If the field reads as one wall, vary the spacing of the approved instances in depth."
+        }
+      ],
+      "character": [
+        {
+          "at": [
+            52.59,
+            52.79,
+            52.99
+          ],
+          "issue": "The returning fighter disappears against a red mass",
+          "check": "In the approved avatar, compare the head, outer shoulder and weapon hand in silhouette. Look at the spaces between accessories and the raised wrist. A visible notch can identify the hand even when the fingers are too small to read."
+        }
+      ],
+      "vfx": [
+        {
+          "at": [
+            50.74,
+            51.34,
+            51.62
+          ],
+          "issue": "Moving sword slashes look like a flat blue stripe",
+          "check": "Sample both edges of the blade in world space. Let the older strip narrow while a fresh sweep is broad. The near wing should hide both strips, with the narrow tip visible again past its edge. Turn off bloom to check the gaps."
+        },
+        {
+          "at": [
+            50.54,
+            50.94,
+            51.74
+          ],
+          "issue": "Every spark follows the sword instead of staying at the hit",
+          "check": "Keep the travelling tip, swept surface and short bursts on separate 3D objects. Leave each confirmed burst at its own receiver while the tip continues. A pink dot by itself is insufficient evidence of a hit."
+        },
+        {
+          "at": [
+            52.39,
+            52.59,
+            52.99
+          ],
+          "issue": "The tail outlives the blade and hides the character",
+          "check": "Inspect the fading surface and tip glint separately. The wide wake should clear the shoulder before the last point dies. Preserve depth through the crossing foreground piece and cut the strip at any discontinuity in the supplied track."
+        }
+      ],
+      "render": [
+        {
+          "at": [
+            51.34,
+            51.54,
+            51.62
+          ],
+          "issue": "Bright blue bloom wipes out depth and shadow",
+          "check": "Compare the broad bend, thin crossing and dark wing with bloom off, then on. Protect a dark gap under the wing. Put the strongest blue return on exposed near faces and taper it across distance. If both wings turn equally cyan, inspect light visibility first."
+        },
+        {
+          "at": [
+            51.94,
+            52.02,
+            52.59
+          ],
+          "issue": "Exposure pumps after a flash and the silhouette returns late",
+          "check": "Use the white field, dark break and returning silhouette as an exposure stress test. Compare with exposure held constant. Preserve the intended extremes and let the environment read on return without an accidental grey veil. No flash is required."
+        },
+        {
+          "at": [
+            52.39,
+            52.79,
+            52.99
+          ],
+          "issue": "A tiny hot tip swallows the hand at phone size",
+          "check": "Check a downscaled copy with the final line treatment. Separate the sharp point, broad soft foreground and warm backing shape. Reduce halo radius before reducing the core. The hand should stay distinct at the end."
+        }
+      ],
+      "sound": [
+        {
+          "at": [
+            50.54,
+            51.34,
+            51.74
+          ],
+          "issue": "Rapid sword flurry turns into a machine gun of hits",
+          "check": "Try a continuous air layer with short, differently textured edges. Keep the air on the moving source. Add stationary contact transients only where the supplied cue sheet confirms a receiver. First audition the air layer alone."
+        },
+        {
+          "at": [
+            51.94,
+            52.02,
+            52.39
+          ],
+          "issue": "Should the dark interval be silent",
+          "check": "The five dark player steps provide a visual boundary. They reveal nothing about the soundtrack. Try carrying a thin release across it and compare with a gap, protecting voices. Check the real track before adopting either idea."
+        }
+      ],
+      "type": [
+        {
+          "at": [
+            51.84,
+            52.02,
+            52.79
+          ],
+          "issue": "Subtitles flicker through a white to black flash",
+          "check": "If words are required, compare one steady plate or outline across the white, dark and red fields. Keep the caption stable and clear of the high right hand. Check the whole line at phone size after grading."
+        }
+      ]
+    }
+  },
+  {
+    "key": "sword",
+    "title": "Aero Rover vs Fleurdelys · Xafrel",
+    "focus": "Sword, from 3:06",
+    "url": "https://www.youtube.com/watch?v=p23BP0caz_U",
+    "start": 186,
+    "observed": "At 3:06 an overhead view shows the raised sword. A head turn and the floor pattern bring us back to a reaching hand. The bright crossing around 3:23 hides the exact contact. Two bodies become readable at different heights, then the camera follows the isolated blade.",
+    "try": {
+      "keyframe": "Keep A, B and the loose weapon on separate tracks. Record the moment the grip changes and the relative height of the two bodies.",
+      "camera": "Cut or swing from a directional detail back to the floor pattern. Check which way the threat comes from before the second body enters.",
+      "animation": "Give the reaching hand and closing fingers or block grip a lead into the wider body action. The weapon carries its own inertia after release.",
+      "world": "Use the repeating gold floor motif to connect the centre, perimeter and tall columns. A small figure at the edge makes the scale legible.",
+      "character": "Retain the silhouette of the fringe and the distinct eyes under the cool reflection. Compare the real avatar at both distances.",
+      "vfx": "Let the gathering source occupy the hilt and the moving edge follow the available 3D prop. Keep contact uncertain in the white crossing.",
+      "sound": "Try a rising grip resonance and a separate short release. Let the acoustics of the space carry the tail.",
+      "render": "A narrow highlight can reveal the eye without replacing its color. Restore the architectural edges as soon as the large source falls away.",
+      "type": "If text is requested, check the whole phrase across these changes on the existing timeline. Apply the picture finish before the type layer."
+    },
+    "frames": [
+      [
+        186,
+        "Overhead, the fighter spreads arms and legs above the radial floor, with the sword hand high and the blade extended to the upper left."
+      ],
+      [
+        187,
+        "One figure in cool light and profile. Fine highlights lead to her eyes."
+      ],
+      [
+        188,
+        "The head turns toward screen right. The strands and ornaments describe the turn."
+      ],
+      [
+        190,
+        "The floor takes over the view and a small figure at the edge gives it scale."
+      ],
+      [
+        191,
+        "The radial gold pattern locates a blue light in the middle of the arena."
+      ],
+      [
+        192.73,
+        "One leg bends and the floor spokes converge close to the feet. A long blue strand trails to the left."
+      ],
+      [
+        194,
+        "A second figure stands at the centre of the pattern. Blue light is concentrated near a lowered hand."
+      ],
+      [
+        194.75,
+        "A lowered head and an empty hanging hand flank concentrated blue light near the waist."
+      ],
+      [
+        195.6,
+        "The open hand reaches toward the bright shape of a hilt."
+      ],
+      [
+        196.4,
+        "A close insert puts the differing eye colours against dark hair."
+      ],
+      [
+        197.04,
+        "A bright blue streak runs through the eye on the right. The opposite iris remains warm."
+      ],
+      [
+        201.3,
+        "A slanted blade fills the frame. Its bright edge points upward."
+      ],
+      [
+        202.86,
+        "A sharp white centre and strong diagonal blue streaks hide the precise weapon positions."
+      ],
+      [
+        203.5,
+        "The view opens. One body hangs higher on the left, another leans back on the lower right. A broad glow still covers the upper third."
+      ],
+      [
+        203.57,
+        "The broad glow recedes to a thin arc. The weapon extends to the upper left, with trailing cloth pointing the other way below."
+      ],
+      [
+        203.64,
+        "Both bodies read against tall columns. The upper figure is braced with one bent leg while the lower one drifts back."
+      ],
+      [
+        203.7,
+        "A wide gap remains between the silhouettes. The long gold line above them is now separate from both bodies."
+      ],
+      [
+        204.13,
+        "A bright isolated blade appears almost vertical against a dark circular ceiling."
+      ],
+      [
+        204.43,
+        "The guard passes the lower left as a radial overhead pattern fills the view."
+      ],
+      [
+        205.55,
+        "The gold blade descends on a slant against warm architecture. Small dark pieces sit near its lower end."
+      ],
+      [
+        208,
+        "The nearer figure twists with trailing cloth. The far figure remains small across the floor."
+      ],
+      [
+        210,
+        "Backlight is intense beside the shoulder. The nearer face still reads."
+      ]
+    ],
+    "tracks": [
+      [
+        186,
+        "Central, limbs spread against floor",
+        "Outside this view",
+        "Sword raised over one side, tip upper left"
+      ],
+      [
+        194.75,
+        "Head lowered, one hand down",
+        "Outside this view",
+        "Cool point near waist"
+      ],
+      [
+        195.6,
+        "Hand reaches out",
+        "Outside this view",
+        "Bright hilt near open fingers"
+      ],
+      [
+        202.86,
+        "Obscured",
+        "Obscured",
+        "Crossing obscured by white centre"
+      ],
+      [
+        203.57,
+        "Lower right, leaning back",
+        "Higher left with trailing cloth",
+        "Long edge points upper left"
+      ],
+      [
+        203.7,
+        "Lower right, still separated",
+        "High left, leg bent",
+        "Gold line over the gap"
+      ],
+      [
+        204.13,
+        "Outside this view",
+        "Outside this view",
+        "Blade alone against the ceiling"
+      ]
+    ],
+    "comparisons": {
+      "world": [
+        {
+          "at": [
+            190,
+            191,
+            203.64
+          ],
+          "issue": "A huge gold arena has no sense of scale",
+          "check": "Use the floor spokes, their centre and the tall columns as one spatial reference. Check the floor pattern against the small figure at the edge, then confirm the column bases still agree with the floor after the glare clears."
+        }
+      ],
+      "character": [
+        {
+          "at": [
+            187,
+            196.4,
+            197.04
+          ],
+          "issue": "Blue highlights erase the eyes and hair ornaments",
+          "check": "Inspect the actual face, hairline and ornaments at close and small sizes. Preserve the different iris values beneath reflected blue. Check both eyes against the dark fringe before adding extra detail."
+        }
+      ],
+      "vfx": [
+        {
+          "at": [
+            194,
+            195.6,
+            202.86
+          ],
+          "issue": "A summoned hilt glows through the fingers",
+          "check": "Attach a small 3D source to the approved prop, test finger occlusion and let the light catch the nearby palm. A later white crossing hides the exact meeting point. Use the supplied contact cue to place any burst."
+        }
+      ],
+      "render": [
+        {
+          "at": [
+            203.5,
+            203.57,
+            203.64
+          ],
+          "issue": "A bright sword arc washes out the columns",
+          "check": "Compare the broad upper glow, thinner arc and restored pillars. Separate the emitter from glare in the composite. Recover the spaces between bodies and columns as the source dies, without brightening the entire hall."
+        }
+      ],
+      "sound": [
+        {
+          "at": [
+            194,
+            195.6,
+            202.86
+          ],
+          "issue": "Distinguish drawing a summoned weapon from impact",
+          "check": "Try a small resonant tone by the grip and a narrow metal release when the prop comes free. Reserve weight for a verified collision. Check that the hall reflection decays away from the source."
+        }
+      ],
+      "type": [
+        {
+          "at": [
+            196.4,
+            197.04,
+            210
+          ],
+          "issue": "A close-up caption competes with the eyes",
+          "check": "Keep the eye line and bright shoulder clear. Test a stable caption band against both cool shadow and strong backlight. Keep existing words, timing and approved placement."
+        }
+      ]
+    }
+  },
+  {
+    "key": "aerial",
+    "title": "Cartethyia vs Arsinosa · Headstart Gaming",
+    "focus": "Aerial sword fight",
+    "url": "https://www.youtube.com/watch?v=qNvXPVo-VkQ",
+    "observed": "About 0:03–0:04, 0:13–0:16 and 0:22–0:26 · A red sweep crosses a cool contact. A stark graphic accent gives way to a distant silhouette. Blue loops near a raised foot lead into a wide view with a dark figure low in front, a bright figure high between two towers.",
+    "try": {
+      "keyframe": "Place one body low and near, the other high and far. Check blade reach and closest approach separately from the distance between roots.",
+      "camera": "Use the towers or a new landmark to make the height change measurable. Explore a brief wider lens at takeoff, and settle the aim as the next threat enters.",
+      "animation": "Connect the push, clearance, redirected flight and reaction. Test whether the foot motion and the airborne path agree when the accent is hidden.",
+      "world": "Connect the air to the ground using the two towers, low horizon and textured surface. Keep a recognizable span of negative space between landmarks.",
+      "character": "Preserve the shape of the eye opening and the face under overlapping hair, hands and the luminous outline.",
+      "vfx": "Use separated 3D loops rather than one frontal halo. Keep the high source distinguishable from the ground response.",
+      "sound": "Try close, textured ground detail and a thinner sustained air layer. Let distance change the amount of detail.",
+      "render": "Keep cool cores distinct from the thin red sweep. Let the distant sky and horizon recover between bright accents.",
+      "type": "If text is requested, check the whole phrase across these changes on the existing timeline. Apply the picture finish before the type layer."
+    },
+    "frames": [
+      [
+        3.1,
+        "A red diagonal cuts past a concentrated cool contact."
+      ],
+      [
+        3.5,
+        "The head and trailing hair reappear in front of a thin red stroke."
+      ],
+      [
+        13,
+        "The eyes take the frame, with tiny streaks over the face."
+      ],
+      [
+        14,
+        "Light wedges close on a black field."
+      ],
+      [
+        15,
+        "A few distant sparks and a low horizon give distance after the graphic beat."
+      ],
+      [
+        22.2,
+        "The toe lifts above the textured ground. Two bright loops cross at different apparent depths."
+      ],
+      [
+        23.1,
+        "A low dark figure and its vertical weapon frame a high central figure between two towers."
+      ],
+      [
+        24.7,
+        "Both arms rise against a very dark sky. Two blue arcs travel behind the body."
+      ],
+      [
+        26.2,
+        "Hands cross before the face with the halo and eyes still separate."
+      ]
+    ],
+    "tracks": [
+      [
+        22.2,
+        "Raised toe over ground",
+        "Outside this detail",
+        "Two bright loops, grip unclear"
+      ],
+      [
+        23.1,
+        "Low in front",
+        "High between towers",
+        "Upright near weapon"
+      ],
+      [
+        24.7,
+        "Both arms lifted",
+        "Outside this detail",
+        "Two arcs behind the body"
+      ]
+    ],
+    "comparisons": {
+      "world": [
+        {
+          "at": [
+            15,
+            22.2,
+            23.1
+          ],
+          "issue": "The airborne figure floats in an empty sky",
+          "check": "Use the low horizon, textured ground and paired towers to establish the difference between near ground and distant air. At thumbnail size the gap between the towers should still surround the distant figure."
+        }
+      ],
+      "character": [
+        {
+          "at": [
+            3.5,
+            13,
+            26.2
+          ],
+          "issue": "Hair hands and halo merge into the face",
+          "check": "Compare the eye opening with the outside contour of the fringe and hands. Check the silhouette of the approved accessories against the halo and retain a visible break beside the cheek."
+        }
+      ],
+      "vfx": [
+        {
+          "at": [
+            22.2,
+            24.7,
+            26.2
+          ],
+          "issue": "Magic loops sit like flat stickers on the body",
+          "check": "Use two 3D loops with distinct depth around the emitter. Check what passes behind the body and what clears the surface near the foot. Preserve the opening around the eyes when the halo is close."
+        }
+      ],
+      "render": [
+        {
+          "at": [
+            3.1,
+            3.5,
+            15
+          ],
+          "issue": "A red sweep overwhelms the cool source",
+          "check": "Separate the thin warm line from the cold core. Protect the return of the hair edge after the overlap. Let scattered distant sparks stay small against the horizon, with no global red wash."
+        }
+      ],
+      "sound": [
+        {
+          "at": [
+            15,
+            22.2,
+            24.7
+          ],
+          "issue": "An airborne skill loses its sense of distance",
+          "check": "Try a distant, softened residual rush against a close textured foot cue and a higher continuous air tone for the loops. Follow the approved positions. Preserve distance in mono before widening the mix."
+        }
+      ],
+      "type": [
+        {
+          "at": [
+            14,
+            15,
+            23.1
+          ],
+          "issue": "A subtitle covers the low horizon and ground figure",
+          "check": "Check a single stable caption position against the empty graphic interval and both returning depth cues. Protect the low silhouette and avoid moving the text just because the background changes."
+        }
+      ]
+    }
+  },
+  {
+    "key": "matrix",
+    "title": "The Tsaritsa vs Matrix · Shirokatx",
+    "focus": "VFX only. Choreography rejected.",
+    "url": "https://www.youtube.com/watch?v=X47qsnRk6-E",
+    "observed": "At 3:29–3:32 the flat violet disc thins while dark fragments still cut into the orange core. Falling points separate in size and depth. At 4:57 a cooler source has angular shards, a faint rainbow fringe and isolated coloured streaks.",
+    "try": {
+      "vfx": "Test a hot core with a broken outer shell of dark pieces, fine suspended 3D particles and glints at different distances. Keep silhouette holes through the bright patch. No choreography inference."
+    },
+    "frames": [
+      [
+        85,
+        "Cool angular highlights with bright edges against a blue field. Small crystal planes read separately."
+      ],
+      [
+        209.12,
+        "A flattened violet disc crosses a white-orange core at left. Dark chunks break the centre. Much smaller flames hang separately to the right."
+      ],
+      [
+        209.19,
+        "The largest dark shapes still interrupt the brightest region. The outer circle stays purple against the blue field."
+      ],
+      [
+        209.27,
+        "Small flecks separate outside the disc. The thicker edge of the disc is still visible on the right."
+      ],
+      [
+        209.37,
+        "The outer purple wash thins. A red-orange ellipse and a vertical streak remain around the bright centre."
+      ],
+      [
+        209.51,
+        "An orange band spans the picture. Small distant flames remain individually legible above the right edge."
+      ],
+      [
+        209.66,
+        "The dark pieces still hold their silhouettes across the bright area while the lower edge of the disc recedes."
+      ],
+      [
+        209.79,
+        "A narrow band remains across the core. The dark blue gap below the band has grown."
+      ],
+      [
+        210.12,
+        "Three isolated warm flames read clearly to the right of the remaining near-horizontal streak."
+      ],
+      [
+        210.62,
+        "A fireball appears high in the centre and another lower on the right. The central debris still reads against white."
+      ],
+      [
+        211.62,
+        "The nearer falling flames have become much larger. Faint hard shapes remain in the original saturated light, now off to the left."
+      ],
+      [
+        296.6,
+        "A cool starburst has a faint multicoloured fringe underneath. A much closer violet diagonal cuts across the lower frame."
+      ],
+      [
+        297.6,
+        "A row of smaller coloured points enters from the left below a bright horizontal line. Angular blue pieces fan out to the right."
+      ]
+    ],
+    "comparisons": {
+      "vfx": [
+        {
+          "at": [
+            209.12,
+            209.79,
+            211.62
+          ],
+          "issue": "A violet blast disc looks solid and debris vanishes",
+          "check": "Build an oblique open shell around a smaller orange core in 3D. Hold a few dark chunks across the light while the outer shell thins. Give the falling fragments real depth so nearer pieces grow in projection. Check silhouettes without bloom."
+        },
+        {
+          "at": [
+            296.6,
+            297.6
+          ],
+          "issue": "Rainbow fringing muddies the crystal shards",
+          "check": "Separate the angular fan, isolated glints and nearer diagonal in 3D. Try a very narrow spectral edge on a few bright facets. The planes should still separate with the fringe disabled."
+        }
+      ]
+    }
+  },
+  {
+    "key": "ronova",
+    "title": "Ronova · Rubhen925",
+    "focus": "Accepted for VFX only.",
+    "url": "https://www.youtube.com/watch?v=mKVHhzm-r3A",
+    "observed": "At 6:22–6:23 the light briefly hides the overlapping planes, then gaps return. By 6:25 a sharp moving point reads clearly against several marked rings. Near 7:17 a gold formation is brightest at its crown and fades into red haze.",
+    "try": {
+      "vfx": "Layer rings as spaced 3D objects around a moving tip. Let near and far edges alternately hide the core. On stone, keep the lit crest stronger than the hazy base. Use original patterns."
+    },
+    "frames": [
+      [
+        1,
+        "Red haze falls off toward a pale floor. Small dark particles appear at several scales."
+      ],
+      [
+        217,
+        "A gold-green floating outline has a dark open centre. Its narrow lit edges remain distinct."
+      ],
+      [
+        382.02,
+        "A slim hard diagonal crosses a pale field. A dark blue mass and bright cyan flecks sit at different apparent depths."
+      ],
+      [
+        382.14,
+        "Cyan specks dot the pale field around the narrow, darker line."
+      ],
+      [
+        382.22,
+        "The palette shifts to white and magenta. Hard-edged shapes partially cover each other."
+      ],
+      [
+        382.29,
+        "White planes overlap at angles, leaving deep violet slots around their joints."
+      ],
+      [
+        382.4,
+        "The dominant diagonal continues across the view. A small triangular gap remains at mid-height."
+      ],
+      [
+        382.55,
+        "Bloom obscures most of the lower planes while magenta edges still define a narrow gap at the top."
+      ],
+      [
+        382.74,
+        "White fills almost the whole centre. A curved violet boundary opens at lower left."
+      ],
+      [
+        382.94,
+        "A sharp slanted panel returns on the left. A rounded opening becomes visible through the glare to the right."
+      ],
+      [
+        383.09,
+        "Large cool facets intersect at steep angles. A concentrated light stays to the right."
+      ],
+      [
+        385.08,
+        "A pointed violet core is now visible against concentric marked rings with gaps, a fine horizontal glint and small luminous fragments."
+      ],
+      [
+        385.74,
+        "A wide, pale, tapering streak cuts across the rings. The near side is much broader than the point on the right."
+      ],
+      [
+        387.69,
+        "Hard blue planes and fine white bevels cross in front of a smaller patch of magenta."
+      ],
+      [
+        437,
+        "The crown of a faceted gold mass is brighter than the lower faces, which disappear into red haze."
+      ]
+    ],
+    "comparisons": {
+      "vfx": [
+        {
+          "at": [
+            382.29,
+            382.55,
+            382.94
+          ],
+          "issue": "Bright overlapping magic panels lose their joints",
+          "check": "Model offset panels with real slots. Compare the open violet joint, apparent closure and returning gap. Test the geometry alone, then raise local glare until the slot briefly softens without filling every hole."
+        },
+        {
+          "at": [
+            385.08,
+            385.74,
+            387.69
+          ],
+          "issue": "A pointed spell disappears inside concentric rings",
+          "check": "Give the rings different radii and depth and pass the core through their openings. Inspect the glint separately from the tapered near streak. The point and segmented rim should survive when the glow is off."
+        },
+        {
+          "at": [
+            387.69,
+            437
+          ],
+          "issue": "A gold formation glows uniformly from top to base",
+          "check": "Compare the sharp earlier facets with the crown against red haze. For an original 3D formation, weight emission toward exposed upper facets. Let the base disappear progressively into a local volume while keeping a crisp crest."
+        }
+      ]
+    }
+  },
+  {
+    "key": "pan",
+    "title": "Saber vs Lancer · AtoM",
+    "focus": "Accepted with exception. The pan is too close.",
+    "url": "https://www.youtube.com/watch?v=9IkRE7miK3I",
+    "observed": "A very tight foreground shape hides much of the exchange. The wider view shows a low body underneath a long reach. A later wider view separates the fighters vertically.",
+    "try": {
+      "keyframe": "Separate a low evasion, a wide support leg and the far end of the attacking weapon. Check clearances even when the shot is tight.",
+      "camera": "The owner finds this pan too close. Keep its energy, back the camera away during travel and recover both bodies before the change of advantage.",
+      "animation": "Make the low passing action lead into a change of height. Time the defender’s movement against the attack’s reach.",
+      "world": "The wider views are useful for judging contact and depth through dust. The tight pan is excluded as a positive example.",
+      "character": "Separate the hand and face from the saturated shaft. Check large costume values in the wider evidence.",
+      "vfx": "Keep an open path through low dust, with a compact 3D response at each verified height.",
+      "sound": "Try quieter handling sounds against a short ground contact. Use verified cues for offscreen sources.",
+      "render": "Light the upper and lower receivers separately. Check how the dust scatters each source. Respect the exception for the close pan.",
+      "type": "If text is requested, check the whole phrase across these changes on the existing timeline. Apply the picture finish before the type layer."
+    },
+    "frames": [
+      [
+        33,
+        "The upper body and a red edge fill the view. The other fighter and the ground are lost."
+      ],
+      [
+        37,
+        "A low fighter passes close to a wide, planted stance. The bright weapon projects above them. Dust separates the figures from the background."
+      ],
+      [
+        40,
+        "Two hands and a near-vertical shaft dominate the frame. Only part of the opponent can be inferred."
+      ],
+      [
+        42,
+        "An expression beside the red shaft is clear, but distance to the opponent is still unclear."
+      ],
+      [
+        44,
+        "A wider view reveals separated heights, a red floor contact and blue light above."
+      ]
+    ],
+    "tracks": [
+      [
+        33,
+        "Upper body cropped",
+        "Outside crop",
+        "Red edge close to camera"
+      ],
+      [
+        37,
+        "Moving low",
+        "Legs planted wide above A",
+        "Bright extension above both"
+      ],
+      [
+        40,
+        "Hands tight in view",
+        "Mostly hidden",
+        "Steep shaft"
+      ],
+      [
+        44,
+        "Low near red floor light",
+        "Higher by blue light",
+        "Floor contact visible, grip unclear"
+      ]
+    ],
+    "comparisons": {
+      "world": [
+        {
+          "at": [
+            33,
+            37,
+            44
+          ],
+          "issue": "Dust hides the ground and the gap between fighters",
+          "check": "Use the wider evidence at 0:37 and 0:44 to check the support surface and the lower contact. Let dust leave a visible strip of ground. The tight pan is a counterexample for judging distance."
+        }
+      ],
+      "character": [
+        {
+          "at": [
+            37,
+            42,
+            44
+          ],
+          "issue": "A red shaft blends into the hand and face",
+          "check": "Check glove, grip and cheek values separately. Use the wider views to judge costume separation. The tight insert is evidence for material contrast only."
+        }
+      ],
+      "vfx": [
+        {
+          "at": [
+            37,
+            44
+          ],
+          "issue": "Dust and bright contact blend into a single cloud",
+          "check": "Use a low 3D dust volume with an open centre near the feet. Keep the upper blue source and red ground response at distinct heights. Check that the dust remains anchored to the surface when the upper glow fades."
+        }
+      ],
+      "render": [
+        {
+          "at": [
+            37,
+            42,
+            44
+          ],
+          "issue": "Red and blue light flatten the opposing silhouettes",
+          "check": "Compare the dust separation, the face beside the shaft and the two light heights. Keep red bounce low on the exposed ground and blue on the higher form. Avoid using the rejected close pan as a framing target."
+        }
+      ],
+      "sound": [
+        {
+          "at": [
+            37,
+            40,
+            44
+          ],
+          "issue": "The shaft and ground contact sound equally heavy",
+          "check": "Try a light sliding grip texture and a short, lower contact with a small dust release. The close view conceals the other fighter. Confirm the source before assigning an offscreen impact."
+        }
+      ],
+      "type": [
+        {
+          "at": [
+            37,
+            42,
+            44
+          ],
+          "issue": "Words cover the dust line or the expression",
+          "check": "Check the caption against the low stance, close face and floor response. Keep one readable position for the line where possible. Leave the shot and timing intact."
+        }
+      ]
+    }
+  },
+  {
+    "key": "wolves",
+    "title": "House of Wolves · KIERU",
+    "focus": "Accepted for sustained tension. The action changes often between scenes.",
+    "url": "https://www.youtube.com/watch?v=9VD7rcbDk10",
+    "observed": "The imagery changes abruptly, but many arrivals already contain an unresolved threat. A change in relative height or reach keeps the question open.",
+    "try": {
+      "keyframe": "Map the threat that remains live at the end of each exchange. Preserve its range or direction across the next setup.",
+      "camera": "Let a strong shape or a clear direction carry momentum across a change of view. The location can stay the same in an original 3D version.",
+      "animation": "Sustain tension through unanswered actions. A raised guard, a slip out of reach or a short reaction can hold pressure without another location change.",
+      "world": "Give each location a dominant, simple structural shape that survives a rapid change of view.",
+      "character": "Compare distinct profiles and weapon silhouettes at both intimate and crowd scale.",
+      "vfx": "Use sparse 3D shards to frame a dominant edge. Keep the blade readable through a change of density.",
+      "sound": "Try letting one material release persist while the environmental layer changes. Sustain tension through contrast.",
+      "render": "Preserve tension through the relative value of the dominant form against the environment as each location takes over.",
+      "type": "If text is requested, check the whole phrase across these changes on the existing timeline. Apply the picture finish before the type layer."
+    },
+    "frames": [
+      [
+        39,
+        "A dark round shield or canopy punctured by blades hangs above a burning street. The camera looks down past it."
+      ],
+      [
+        41,
+        "A pale shape sweeps over almost all the view. The coloured details disappear."
+      ],
+      [
+        42.5,
+        "An airborne fighter already has a weapon raised between two large curving landmarks."
+      ],
+      [
+        50.53,
+        "Opposing profiles are jammed into one narrow space. The nearer arm is raised while the other hand stays low."
+      ],
+      [
+        63.16,
+        "One figure with a horizontal polearm faces a much larger one with its weapon above shoulder height."
+      ],
+      [
+        75.8,
+        "A long blade shape and separated shards stand out against a nearly empty light field."
+      ],
+      [
+        88.43,
+        "The view opens on a still crowd and symmetrical streets. The pressure changes to anticipation."
+      ]
+    ],
+    "tracks": [
+      [
+        42.5,
+        "Airborne between curved landmarks",
+        "Unresolved off screen",
+        "Already raised"
+      ],
+      [
+        50.53,
+        "Forearm high in front",
+        "Other hand down close by",
+        "Reach compressed by the view"
+      ],
+      [
+        63.16,
+        "Smaller body in profile",
+        "Larger figure facing A",
+        "Horizontal reach opposed by high guard"
+      ]
+    ],
+    "comparisons": {
+      "world": [
+        {
+          "at": [
+            39,
+            42.5,
+            88.43
+          ],
+          "issue": "Rapid location changes make streets hard to recognize",
+          "check": "Identify a large repeated form in each location. Compare the burning street under a round mass, the two curving landmarks and the orderly final street. Give each place one strong outline before adding small props."
+        }
+      ],
+      "character": [
+        {
+          "at": [
+            50.53,
+            63.16,
+            88.43
+          ],
+          "issue": "Overlapping profiles lose their identities in a crowd",
+          "check": "Use the leading edges of hair, collar and weapon to separate the close profiles. Check the same identity cues against the height difference and the still crowd at reduced size."
+        }
+      ],
+      "vfx": [
+        {
+          "at": [
+            39,
+            75.8
+          ],
+          "issue": "Shards obscure the main long blade",
+          "check": "Compare the dense punctured canopy with isolated shards on a light field. Place irregular 3D fragments at different depths and preserve an uninterrupted part of the main edge. Test a smaller number of larger fragments."
+        }
+      ],
+      "render": [
+        {
+          "at": [
+            39,
+            41,
+            42.5
+          ],
+          "issue": "Tension drops when the background turns pale",
+          "check": "Compare warm street detail, the pale interval and the returning landmark shapes. Preserve a distinct dark value on the first readable form after the change. Check the source of light within each location rather than averaging all grades."
+        }
+      ],
+      "sound": [
+        {
+          "at": [
+            39,
+            75.8,
+            88.43
+          ],
+          "issue": "Tension disappears between locations",
+          "check": "Try carrying a short material residue across one change while the environment changes underneath. Test the crowd with restrained, distant room tone. Keep space for speech instead of adding a hit at every cut."
+        }
+      ],
+      "type": [
+        {
+          "at": [
+            41,
+            42.5,
+            88.43
+          ],
+          "issue": "Caption placement jumps between crowded and pale shots",
+          "check": "Compare a single line across the pale field and the ordered street. Hold the baseline steady, preserve contrast with a local backing where needed and leave silhouettes clear."
+        }
+      ]
+    }
+  },
+  {
+    "key": "ultimate",
+    "title": "Silver Palace · All 19 Characters Ultimates · MELOO",
+    "focus": "Ultimate abilities, spell silhouettes and render quality",
+    "url": "https://www.youtube.com/watch?v=MlppPR5U1ZU",
+    "observed": "Sampled at five-second intervals. Floor fields, body-sized sources, airborne volumes and distant impacts have markedly different proportions. Closing overlays partly cover the last four samples. The samples do not identify every character.",
+    "try": {
+      "keyframe": "Mark the caster, the target group and the tool or source separately. Check how the affected volume relates to the nearest and farthest target.",
+      "camera": "Choose how much room the skill needs. An overhead volume may need a lower view. A floor field may read better from above.",
+      "animation": "Let the source gesture establish the direction and the scale before the wider payoff. Give the body time to respond to its own cast.",
+      "vfx": "Try distinct volumes for ground, airborne and travelling powers. Sweep a ring over the ground, unfurl curved petals around a point, or advance a small emitter with a separate tail.",
+      "sound": "Give each family a recognisable attack and release. Try grit spreading under a field, an airy unfolding bloom, or a narrow whistle that ends on the target material.",
+      "render": "Compare the face, floor reflection and edge of the cast in the same view. Watch the brightest samples for a lost hand or washed-out eyes.",
+      "world": "Use a floor pattern or horizon as a scale reference for the difference between a local aura and a large volume.",
+      "character": "Separate the source on the costume or held object from the surrounding luminous area. Verify face and hair under the brightest spell.",
+      "type": "If text is requested, check the whole phrase across these changes on the existing timeline. Apply the picture finish before the type layer."
+    },
+    "frames": [
+      [
+        0,
+        "A half-turned head, bent elbow and armoured shoulder sit between narrow blue strands and floating chips."
+      ],
+      [
+        5,
+        "A braced silhouette is surrounded by a purple ring of rising fragments. The floor glows beneath the affected area."
+      ],
+      [
+        10,
+        "Vertical purple strokes rise along a circular rim. Small separate flares mark three targets."
+      ],
+      [
+        15,
+        "A long weapon crosses the low foreground while a cool point hangs by the far group. The gap between caster and target stays visible."
+      ],
+      [
+        20,
+        "A large open form with translucent petal-like lobes sits over the targets, with a narrow luminous stalk below."
+      ],
+      [
+        25,
+        "A wider view preserves the overhead form and its relationship to the street and caster."
+      ],
+      [
+        30,
+        "A gold pattern follows the paving. Strong motion at the edge surrounds a smaller braced body."
+      ],
+      [
+        35,
+        "Large pale forms overlap the foreground. Thin, converging lines still identify the ground contact."
+      ],
+      [
+        40,
+        "A dark transition leaves pale drifting scraps and very little else."
+      ],
+      [
+        45,
+        "Cool metal catches hard highlights while warmer skin and eyes remain legible."
+      ],
+      [
+        50,
+        "Uneven lengths of gold light converge at a concentrated bright point, surrounded by dark space."
+      ],
+      [
+        55,
+        "A very bright right-hand emission competes with the face on the left. Useful as an exposure stress case."
+      ],
+      [
+        60,
+        "The figure crosses the foreground with a purple effect behind, and the distant wall lights remain warm."
+      ],
+      [
+        65,
+        "A red trace is concentrated near the raised weapon. Its line plays against the twist of the costume."
+      ],
+      [
+        70,
+        "A strong radial blur and coloured fringes obscure several silhouettes. Check clarity independently of brightness."
+      ],
+      [
+        75,
+        "A warm green cloud expands around a distant group while a figure ducks near the left edge."
+      ],
+      [
+        80,
+        "Green residue and broken flecks pick out several individual targets by the steps."
+      ],
+      [
+        85,
+        "A near-dark interval has a few fine horizontal lines to the right."
+      ],
+      [
+        90,
+        "The plaza and paving are clear again. A small effect is confined to the farthest figure."
+      ],
+      [
+        95,
+        "A lifted arm carries a bright gold form. A few electrical lines separate from a softer puff."
+      ],
+      [
+        100,
+        "Bent legs and loose rectangular pieces separate against open sky. Warm electric edges hold the focal point."
+      ],
+      [
+        105,
+        "Red light outlines the upper body against surrounding cool green shapes."
+      ],
+      [
+        110,
+        "Orange backlight rims the hair and arm. Part of the frame is covered by end cards."
+      ],
+      [
+        115,
+        "An orange floor response and dark shapes are visible through the end cards."
+      ],
+      [
+        120,
+        "An oversized hard-surface form crosses diagonally with a warm core. The sides are obscured."
+      ],
+      [
+        125,
+        "A concentrated orange-pink impact illuminates the near floor behind the player. Overlays remain."
+      ]
+    ],
+    "tracks": [
+      [
+        5,
+        "Braced in purple ring",
+        "Outside visible centre",
+        "Rising fragments and lit floor"
+      ],
+      [
+        15,
+        "Near lower foreground",
+        "Far group",
+        "Long edge in front, cool point beyond"
+      ],
+      [
+        25,
+        "Separated from overhead source",
+        "Below the open form",
+        "Large source above street"
+      ],
+      [
+        75,
+        "Ducking at left",
+        "Distant group",
+        "Green expanding cloud"
+      ],
+      [
+        95,
+        "Arm raised",
+        "Outside this detail",
+        "Gold form over arm"
+      ]
+    ],
+    "comparisons": {
+      "world": [
+        {
+          "at": [
+            5,
+            20,
+            25
+          ],
+          "issue": "An ultimate has no scale against the street",
+          "check": "Compare the body-sized ring and the suspended flower to the same kind of surface reference. Keep the street width and the gap below the bloom visible. Check the size against a nearby figure before adding detail."
+        }
+      ],
+      "character": [
+        {
+          "at": [
+            45,
+            55,
+            65
+          ],
+          "issue": "Bright hands and weapons erase costume materials",
+          "check": "Look at cool metal, warmer skin and the costume edge under strong emission. Check the actual glove and weapon against the shoulder in grayscale. Preserve a distinct hair or collar shape after the glow is added."
+        }
+      ],
+      "vfx": [
+        {
+          "at": [
+            5,
+            10,
+            20
+          ],
+          "issue": "All ultimates use the same glowing circle",
+          "check": "Try a rising 3D rim with separate target flares for an area skill. For a suspended spell use translucent curved lobes, a thin support and empty air below. Compare each effect in silhouette with its colors removed."
+        },
+        {
+          "at": [
+            75,
+            80,
+            90
+          ],
+          "issue": "Cloud effects never clear individual targets",
+          "check": "Divide a soft, expanding 3D volume from hard flecks anchored to affected targets. Let the steps show through as the volume recedes. Keep the last residue near its receiver."
+        }
+      ],
+      "render": [
+        {
+          "at": [
+            45,
+            55,
+            70
+          ],
+          "issue": "Radial blur and bright hands hide the face",
+          "check": "Compare the visible skin and steel against the bright emission and severe blur. Hold the face exposure and limit color fringes to the source. Check the clean pass before trying to sharpen the finished image."
+        }
+      ],
+      "sound": [
+        {
+          "at": [
+            5,
+            10,
+            20
+          ],
+          "issue": "Spells lack distinct sound identities",
+          "check": "Try a low grain spreading along the floor with individual short ticks at confirmed targets. Contrast this with a breathier opening sound and a sustained upper texture for a suspended volume. Compare at equal loudness."
+        }
+      ],
+      "type": [
+        {
+          "at": [
+            55,
+            110,
+            125
+          ],
+          "issue": "End cards and skill titles obscure the action",
+          "check": "The closing overlays hide parts of the last samples. Treat those areas as unknown. If a skill title is requested, test its widest characters against the hand and floor response before compositing it after the grade."
+        }
+      ]
+    }
+  },
+  {
+    "key": "coach",
+    "title": "Cinderella boss fight · Rubhen925",
+    "focus": "Boss encounter, weapon and arena scale",
+    "url": "https://www.youtube.com/watch?v=3DLzEsYbnD4",
+    "observed": "The weapon can fill a frame or become a diagonal in a much larger room. The floor and lit arches make the gap readable.",
+    "try": {
+      "keyframe": "Map the near fighter, the leading horse and the vehicle separately. Use the wheel and blade tip to judge clearance.",
+      "camera": "Compare the long room view with a strong silhouette against a round light. Keep the wheel as a visual anchor when returning to the floor.",
+      "animation": "Carry the diagonal lift into a strike and a lateral escape. Check when the knee loads again.",
+      "vfx": "Build a descending volume into a separate expanding ground ring. The wheel and horses can mask parts of it.",
+      "sound": "Try a mechanical click, moving air, and a resonant floor hit. Place a wider room reflection after the direct strike.",
+      "render": "Control polished surfaces separately from the main glow. Check how much purple reaches the warm rim of the vehicle.",
+      "world": "Repeat the arches in depth. Let material changes on the floor show distance between near steel and the far side of the room.",
+      "character": "Look at glove, guard and metal values together. Reserve a distinct highlight for the edge so the hand still reads.",
+      "type": "If text is requested, check the whole phrase across these changes on the existing timeline. Apply the picture finish before the type layer."
+    },
+    "frames": [
+      [
+        13,
+        "A long mechanical weapon points left across the seat and table. Warm highlights pick out its contours against small purple details."
+      ],
+      [
+        136.3,
+        "A moving figure low left carries a long weapon trailing right. The distant bright vehicle sits between two fire-lit arches on reflective ground."
+      ],
+      [
+        204,
+        "An airborne figure and a long weapon make a slanted silhouette against a bright circular background. Several dark birds surround the body."
+      ],
+      [
+        204.5,
+        "The view returns to ground level with a purple vertical strike next to the horses and a bright orange wheel."
+      ],
+      [
+        206,
+        "The figure crosses the near side of the horses. Purple light recedes into a floor ring. The wheel is still on the right."
+      ]
+    ],
+    "tracks": [
+      [
+        136.3,
+        "Low left, travelling",
+        "Vehicle far between lit arches",
+        "Long weapon trailing right"
+      ],
+      [
+        204,
+        "Airborne before circular light",
+        "Not clear in this view",
+        "Long diagonal weapon"
+      ],
+      [
+        204.5,
+        "Near floor",
+        "Horses and wheel nearby",
+        "Vertical purple strike"
+      ],
+      [
+        206,
+        "Passing in front of horses",
+        "Wheel on right",
+        "Purple ground ring remains"
+      ]
+    ],
+    "comparisons": {
+      "world": [
+        {
+          "at": [
+            136.3,
+            204.5,
+            206
+          ],
+          "issue": "The carriage feels detached from the arena",
+          "check": "Use the illuminated arches and orange wheel as independent checks of scale. Maintain a readable strip of paving from the foreground to the far vehicle. Inspect where the wheels meet the reflective floor."
+        }
+      ],
+      "character": [
+        {
+          "at": [
+            13,
+            204,
+            206
+          ],
+          "issue": "A mechanical weapon hides the hand and reads as one block",
+          "check": "Compare grip, guard and shaft against the seated figure and the bright circular backing. A small difference in value at the glove should preserve the attachment even when the weapon dominates the silhouette."
+        }
+      ],
+      "vfx": [
+        {
+          "at": [
+            204,
+            204.5,
+            206
+          ],
+          "issue": "The purple strike and floor ring feel disconnected",
+          "check": "Keep the vertical 3D source and shallow ring on one confirmed ground position. Let the wheel and horses mask parts of the ring. Test the ground intersection on the far side as well as the near edge."
+        }
+      ],
+      "render": [
+        {
+          "at": [
+            136.3,
+            204.5,
+            206
+          ],
+          "issue": "Purple reflections flood the warm wheel and wet floor",
+          "check": "Compare the fire-lit floor with the vertical strike and residual ring. Hold the wheel color stable away from the effect. Let the floor pick up a broken, rougher reflection rather than a second equally sharp source."
+        }
+      ],
+      "sound": [
+        {
+          "at": [
+            13,
+            204.5,
+            206
+          ],
+          "issue": "A large hall sounds small and dry",
+          "check": "Try a short mechanical release and a defined direct floor contact. Let the hall answer later with a wider, darker reflection. Compare the tail against the next cue so it leaves room for the ring."
+        }
+      ],
+      "type": [
+        {
+          "at": [
+            136.3,
+            204.5,
+            206
+          ],
+          "issue": "Lower captions cover the wheel and ring",
+          "check": "Check the longest line against both the reflected floor and the ring. Protect the low foreground figure. Keep any backing local so the rest of the paving remains visible."
+        }
+      ]
+    }
+  },
+  {
+    "key": "bait",
+    "title": "Arknights Endfield · Rhodes Island · Streetwise Rhapsody",
+    "focus": "Weapon as camera bait, 0:59–1:16",
+    "url": "https://www.youtube.com/watch?v=xgbGysAD3q0",
+    "start": 59,
+    "end": 76,
+    "observed": "About 1:00–1:16 · After a scramble, the shaft grows large near the lens. It cuts across the lower frame between hand and opponent. The framing finds the wielder’s face, then opens to a green arc and the larger opponent. By 1:15 the scene has changed.",
+    "try": {
+      "camera": "Let a foreground weapon pull the gaze from its tip along the shaft to the grip, eyes or next threat. Release the framing before the next hit. Try the move without the luminous trail. A letter or other moving prop can serve the same purpose in quiet acting."
+    },
+    "frames": [
+      [
+        58.94,
+        "Two standing figures are framed side by side. This is the outgoing view before the requested section."
+      ],
+      [
+        59.66,
+        "Closing dark panels leave a narrow opening near the centre, briefly isolating the earlier movement."
+      ],
+      [
+        60,
+        "A fast close action places one figure at left and cold light near the opponent at right."
+      ],
+      [
+        62,
+        "A low wider view separates the moving shapes with a large tree trunk."
+      ],
+      [
+        64,
+        "A curved green stroke ties the small moving figure to the target."
+      ],
+      [
+        64.71,
+        "The treetops streak diagonally. The centre opens ahead of a green shape at the bottom."
+      ],
+      [
+        65.32,
+        "A steep shaft now dominates the near frame. The trees streak behind it and its head is partly out of view."
+      ],
+      [
+        65.93,
+        "The shaft stays nearly in place as distant branches move past it. Its silver and green surface is now clear."
+      ],
+      [
+        66.23,
+        "A large hand enters around the grip. The direction carried by the shaft survives the change of scale."
+      ],
+      [
+        66.53,
+        "The shaft joins the hand at right to a large target at left. A green accent marks its far end."
+      ],
+      [
+        67.14,
+        "The back of the wielder fills the right half. The shaft and hand still point across the same diagonal."
+      ],
+      [
+        67.75,
+        "The weapon is now nearly horizontal at the bottom. A large dark mass occupies the left side."
+      ],
+      [
+        68.66,
+        "The larger opponent’s face becomes readable above the weapon. The nearer shoulder anchors the lower right."
+      ],
+      [
+        70,
+        "The framing reaches the shoulder with the hand low in front."
+      ],
+      [
+        70.79,
+        "The eyes face the camera. Shallow background detail keeps the gaze clear."
+      ],
+      [
+        71.7,
+        "The face is still close to centre. Hair and small specks change around the steady gaze."
+      ],
+      [
+        72.31,
+        "A brighter lower edge enters below the chin while the eyes still hold attention."
+      ],
+      [
+        72.61,
+        "The view widens to both bodies, with the weapon already diagonal at the right."
+      ],
+      [
+        73.22,
+        "A green curve crosses the larger opponent. The wielder holds on the right of the frame."
+      ],
+      [
+        74.13,
+        "A narrow diagonal leads out to the upper right. Both figures remain distinguishable behind the branching light."
+      ],
+      [
+        75.04,
+        "The next shot shows a rocky passage with a dark tilted beam."
+      ],
+      [
+        76.26,
+        "The rocky passage continues past the end of the requested interval."
+      ]
+    ]
+  },
+  {
+    "key": "reel",
+    "title": "Sword reel · asanno_ · Joel Ho animation credit in caption",
+    "focus": "Sword handling and the separation between movement and effects",
+    "url": "https://www.instagram.com/reel/Dhk9qCLhj64/",
+    "observed": "The stacked views show related stages at slightly different poses. The long reach, change of support and cloth motion can be read in the cleaner view. Directional accents amplify the silhouette in the finished one.",
+    "try": {
+      "keyframe": "Track the support foot, shoulder, grip, tip and scabbard separately. Compare similar poses across the two panels. Their clocks are not necessarily aligned.",
+      "camera": "Check the reach from overhead and the weight of the landing from a low angle. The weapon crossing the lens can motivate a new view.",
+      "animation": "Look for the reversal in the shoulders, the delayed sash and the loaded knee. Check their order in clean motion.",
+      "vfx": "Use projected 3D ribbons, broken cones or curved strips for the sharp graphical accent. Hide and reveal the body with actual depth. Compare clean and finished views at the same pose.",
+      "world": "Use the clean panel to identify planted shadows and the frame of reference for floor clearance. The stacked views are approximate comparisons.",
+      "character": "Give fabric, scabbard and steel distinct edge qualities. Check that the real costume does not consume the weapon outline.",
+      "sound": "Try close cloth, a dry scabbard detail and a brighter edge. Keep one cue per verified event across the two views.",
+      "render": "Keep a dark figure readable against the large graphic shapes. Inspect the clean and finished versions at the same supplied time.",
+      "type": "If text is requested, check the whole phrase across these changes on the existing timeline. Apply the picture finish before the type layer."
+    },
+    "frames": [
+      [
+        0.7,
+        "The lower figure leans into a broad stance while graphic circular shapes fill the other panel."
+      ],
+      [
+        1.1,
+        "The arm reaches back against the forward step. The blade is an extended bright curve."
+      ],
+      [
+        1.8,
+        "A near blade cuts across the frame and the low view exaggerates the step toward camera."
+      ],
+      [
+        4.9,
+        "An accent curls above the hand in the upper view. Below, an extended arm and thin edge describe a turn."
+      ],
+      [
+        6.2,
+        "One arm is above the head, the other controls the scabbard. The sash has a different curve from the weapon."
+      ],
+      [
+        7,
+        "A broad purple and gold mass flares behind a readable figure."
+      ],
+      [
+        7.7,
+        "An overhead view separates the turning body from the extended blade."
+      ],
+      [
+        8.5,
+        "A high view catches a bright trailing blade, planted shadow and a torso already leaning out of the pose."
+      ],
+      [
+        9.4,
+        "A low stride puts a passing foot and the hilt close to the lens."
+      ],
+      [
+        10.3,
+        "A radial pink accent appears behind the moving figure. The lower panel preserves the stride."
+      ],
+      [
+        10.6,
+        "The upper figure becomes a dark silhouette against a white diagonal."
+      ],
+      [
+        11.5,
+        "A low blade has short yellow streaks near the ground. The clean view gives the wrist direction."
+      ],
+      [
+        12.4,
+        "Crossing lines converge at a broken white burst. A separate wide pose shows the travel distance."
+      ],
+      [
+        13.3,
+        "The upper panel is largely filled by the blade. Below, the body has risen with the loose sash still moving."
+      ]
+    ],
+    "tracks": [
+      [
+        1.1,
+        "Forward step, reaching back",
+        "No distinct opponent in the detail",
+        "Long bright curve"
+      ],
+      [
+        6.2,
+        "One arm raised",
+        "Outside view",
+        "Other hand at scabbard"
+      ],
+      [
+        8.5,
+        "Leans out of turn",
+        "Outside view",
+        "Blade trails behind"
+      ],
+      [
+        11.5,
+        "Wrist low",
+        "Outside view",
+        "Short yellow marks near the ground"
+      ],
+      [
+        13.3,
+        "Body has risen in lower panel",
+        "Outside view",
+        "Near blade fills upper panel"
+      ]
+    ],
+    "comparisons": {
+      "world": [
+        {
+          "at": [
+            1.8,
+            8.5,
+            11.5
+          ],
+          "issue": "A clean figure appears to float over the floor",
+          "check": "Use the planted shadow and brief low streaks to identify the support plane. Compare the floor contact across the supplied passes. The stacked panels can show different moments, so avoid reading their offsets as measured distances."
+        }
+      ],
+      "character": [
+        {
+          "at": [
+            6.2,
+            8.5,
+            13.3
+          ],
+          "issue": "Sash scabbard and blade share the same contour",
+          "check": "Check the cloth ribbon, the hard scabbard and the narrow blade separately on the approved avatar. Use material and edge contrast to keep the soft sash distinct from the hard weapon at small size."
+        }
+      ],
+      "vfx": [
+        {
+          "at": [
+            4.9,
+            10.3,
+            11.5
+          ],
+          "issue": "Graphic sword accents hide the physical blade",
+          "check": "Compare the curl by the hand, burst behind the body and short ground streaks. Use separate curved 3D strips and a ground emitter. Keep the accent behind the relevant silhouette and check actual depth against the supplied weapon."
+        }
+      ],
+      "render": [
+        {
+          "at": [
+            7,
+            10.3,
+            10.6
+          ],
+          "issue": "A graphic white diagonal destroys silhouette contrast",
+          "check": "Compare the purple mass, pink radial accent and white diagonal. Keep an identifiable shape boundary through the change. Judge matched frames from the approved source, since the two panels do not exactly align."
+        }
+      ],
+      "sound": [
+        {
+          "at": [
+            6.2,
+            11.5,
+            12.4
+          ],
+          "issue": "Cloth and metal sound like the same movement",
+          "check": "Try soft cloth rustle, a narrow scabbard texture and a brighter moving edge. The stacked views describe one idea. Do not double the event count or invent ground contact from a yellow streak."
+        }
+      ],
+      "type": [
+        {
+          "at": [
+            4.9,
+            8.5,
+            13.3
+          ],
+          "issue": "Labels block the comparison between two panels",
+          "check": "If a comparison needs labels, keep them on the margin and preserve the hand, foot and sword in both panels. A tiny stable label can identify the pass without suggesting exact synchronization."
+        }
+      ]
+    }
+  },
+  {
+    "key": "finish",
+    "title": "Miyabi Deals the Final Blow · Gaming with Abyss",
+    "focus": "Sword finish and its effect on the environment",
+    "url": "https://www.youtube.com/watch?v=QoCJfd2RDY0",
+    "observed": "A fine blue stroke ends at a concentrated point. A much wider shot shows light crossing a surface, and the scale changes again when a distant observer is in frame.",
+    "try": {
+      "keyframe": "Compare the low skid, raised weapon and vertical separation. Keep contact, the far response and the observer’s line of sight distinct.",
+      "camera": "Try a low floor view, a tight point of contact and a longer view from the object that receives the wave. Carry the original direction across them.",
+      "animation": "Let braking force compress the stance. Show the change in balance before the large environmental response.",
+      "vfx": "Emit a compact strike and an expanding 3D disturbance with different lifetimes. Test a secondary ring against real occluders and let slow pieces fall out of the field.",
+      "sound": "Pair a brief sharp edge with a lower, slower pressure change. Add surface-specific debris and return to room air once the source disappears.",
+      "render": "Let a single source affect several surfaces at different strengths. Keep the late environment recognisable after the bright beat fades.",
+      "world": "Check that the distant surface has relief and enough value range to carry a travelling reflection. Keep the observer distinct from the far horizon.",
+      "character": "Test the silhouette at the smallest visible scale. Place the strongest reflected color near the lit side and preserve the quiet side.",
+      "type": "If text is requested, check the whole phrase across these changes on the existing timeline. Apply the picture finish before the type layer."
+    },
+    "frames": [
+      [
+        0,
+        "A low skid leaves thin hot scratches near the floor against cold light."
+      ],
+      [
+        1,
+        "The figure recedes along floor seams. The sparks have already given way to softer dust."
+      ],
+      [
+        33,
+        "A narrow blue wedge aims at a single star-like point against near-black."
+      ],
+      [
+        35,
+        "A much wider view shows reflected light leading along a hard surface to the distant point."
+      ],
+      [
+        44,
+        "Two figures occupy very different heights above a blue pool of light on the floor."
+      ],
+      [
+        55,
+        "Fine vertical trails and falling specks surround a large violet cloud."
+      ],
+      [
+        66,
+        "An observer and industrial structures give a luminous arc its scale."
+      ],
+      [
+        78,
+        "The architecture is visible in cool beams again. Warm fissures remain on the edges."
+      ]
+    ],
+    "tracks": [
+      [
+        0,
+        "Skid close to floor",
+        "Not resolved",
+        "Short orange ground traces"
+      ],
+      [
+        1,
+        "Receding along floor",
+        "Not resolved",
+        "Dust replaces the hot scratches"
+      ],
+      [
+        33,
+        "Indistinct in darkness",
+        "Not resolved",
+        "Narrow wedge ends at a point"
+      ],
+      [
+        44,
+        "One figure low in the view",
+        "Other figure well above",
+        "Light pool below them"
+      ],
+      [
+        66,
+        "Observer visible",
+        "Distance given by structures",
+        "Large luminous arc"
+      ]
+    ],
+    "comparisons": {
+      "world": [
+        {
+          "at": [
+            35,
+            66,
+            78
+          ],
+          "issue": "A distant energy wave has no scale",
+          "check": "Use a seam in the hard receiving surface, a distant observer and the industrial skyline as three scale checks. Preserve the skyline breaks when haze returns. Check that the light path follows the surface."
+        }
+      ],
+      "character": [
+        {
+          "at": [
+            0,
+            44,
+            66
+          ],
+          "issue": "The observer disappears when the shot is wide",
+          "check": "Check the actual outline of the outer garment against the pool and industrial shapes. Reserve one clear negative space near the shoulder or head. Compare the silhouette at delivery size with emissive effects off."
+        }
+      ],
+      "vfx": [
+        {
+          "at": [
+            0,
+            1,
+            55
+          ],
+          "issue": "Hot skid sparks and slow dust expire together",
+          "check": "Give the short, bright 3D scratches a shallow surface path. Let dust expand and settle independently, with slower falling specks in the volume. Keep emission anchored to verified surface proximity."
+        }
+      ],
+      "render": [
+        {
+          "at": [
+            33,
+            35,
+            78
+          ],
+          "issue": "The ground stays bright after the moving source leaves",
+          "check": "Compare a concentrated point, its long reflected path and the cooler returning architecture. Keep reflected light narrower on polished seams and broader on rough areas. Retain warm fissures as separate local sources."
+        }
+      ],
+      "sound": [
+        {
+          "at": [
+            0,
+            1,
+            35
+          ],
+          "issue": "A skid lacks material and decay",
+          "check": "Try a brief grit attack turning into softer friction and a quieter granular tail. Keep the distant surface response lower and later than the close texture. Check releases in isolation before hearing the combined mix."
+        }
+      ],
+      "type": [
+        {
+          "at": [
+            33,
+            44,
+            66
+          ],
+          "issue": "Text crowds the small observer or bright point",
+          "check": "Inspect the title area at both the dark wedge and the wide industrial view. Keep the small human scale cue visible. Preserve sharp text against the violet haze."
+        }
+      ]
+    }
+  },
+  {
+    "key": "paraffin",
+    "title": "Paraffin · playlist 1",
+    "focus": "Cool weapon energy in a hot arena",
+    "url": "https://www.youtube.com/watch?v=KTdQw6FfOjo",
+    "playlist": "https://www.youtube.com/playlist?list=PLL7ItQyB9Zsg",
+    "observed": "The local violet energy stays distinct from the much broader orange field. Exiting the clash restores the floor and the gap.",
+    "try": {
+      "keyframe": "Set the near weapon arc and the target relative to the distant furnace, then measure the gap on the retreat.",
+      "camera": "Preserve a bright fixed landmark through the low lateral movement. A tighter view can then identify the new source.",
+      "animation": "Give the outward movement a low recovery, then a clear redirection before another cast.",
+      "vfx": "Use a short bright core near the edge and sparse violet fragments at the hit. Let them move independently of the stationary fire.",
+      "sound": "Try a steady low furnace texture, a rising blade pass and a brief hard strike. Leave a gap before the new charge.",
+      "render": "Keep the hot environment and cool energy separable on metal. Give skin a broader light transition than armour.",
+      "world": "Treat the orange field as environmental light. Preserve stone texture underneath and recover the floor when the violet source recedes.",
+      "character": "Separate violet weapon response from orange ambient light on nearby costume materials.",
+      "type": "If text is requested, check the whole phrase across these changes on the existing timeline. Apply the picture finish before the type layer."
+    },
+    "frames": [
+      [
+        21.68,
+        "Warm edge lighting separates an expression, a hand and polished armour against a dark background."
+      ],
+      [
+        130.69,
+        "A bright curved blade spans from low right to high left. Short violet lines mark the target on the left against the orange arena."
+      ],
+      [
+        133,
+        "The view opens as a dark figure travels low across the floor. Bright vertical heat sources still mark the far wall."
+      ],
+      [
+        136,
+        "Cool light gathers around the nearer figure, with an unobstructed band of ground between the fighters."
+      ],
+      [
+        141,
+        "A much cooler tight view pairs a tilted face with a curved guard in front. A dark bird shape sits high in the background."
+      ]
+    ],
+    "tracks": [
+      [
+        130.69,
+        "Near end of diagonal",
+        "Left beside violet marks",
+        "Broad curved edge rising left"
+      ],
+      [
+        133,
+        "Travelling low",
+        "Distant fire behind",
+        "Tip difficult to resolve"
+      ],
+      [
+        136,
+        "Near cool source",
+        "Across visible floor gap",
+        "Gathering light"
+      ],
+      [
+        141,
+        "Face in close view",
+        "Out of shot",
+        "Curved guard in front"
+      ]
+    ],
+    "comparisons": {
+      "world": [
+        {
+          "at": [
+            130.69,
+            133,
+            136
+          ],
+          "issue": "The furnace loses its floor when the spell fills the room",
+          "check": "Use the standing heat sources at the wall and a band of exposed stone to describe the room. Check that a patch of patterned floor remains visible between the near violet edge and the distant orange light."
+        }
+      ],
+      "character": [
+        {
+          "at": [
+            21.68,
+            130.69,
+            141
+          ],
+          "issue": "A polished guard competes with a warm face",
+          "check": "Compare warmth on skin with the tighter glint on the guard. Keep the face outline independent of the bright weapon. Check that the glove still separates the hand from the metal in the cooler view."
+        }
+      ],
+      "vfx": [
+        {
+          "at": [
+            130.69,
+            133,
+            136
+          ],
+          "issue": "Blade energy reads as part of the fire",
+          "check": "Anchor a short violet 3D edge to the supplied prop and detach sparse impact fragments at the receiver. Compare with the fixed flame sources separately. Confirm the old fragments stay in the room when the blade moves away."
+        }
+      ],
+      "render": [
+        {
+          "at": [
+            21.68,
+            130.69,
+            136
+          ],
+          "issue": "Orange ambient light contaminates a violet weapon",
+          "check": "Use the skin and armor transition as a control. Keep orange fill broad, place the cool reflection on exposed metal and check for a neutral band of floor. Inspect skin separately before changing saturation across the frame."
+        }
+      ],
+      "sound": [
+        {
+          "at": [
+            130.69,
+            133,
+            136
+          ],
+          "issue": "Environmental fire masks a new charge",
+          "check": "Try a low continuous furnace bed and a thinner passing blade. Cut a small opening in the bed for the charge, then check at low volume whether it reads without an overall level jump."
+        }
+      ],
+      "type": [
+        {
+          "at": [
+            130.69,
+            133,
+            141
+          ],
+          "issue": "Orange subtitles vanish near furnace flames",
+          "check": "Compare light and dark backing under a steady line, with both the orange wall and cool portrait behind it. Keep a neutral edge and avoid relying on hue alone."
+        }
+      ]
+    }
+  },
+  {
+    "key": "carriage",
+    "title": "Cinderella · playlist 2",
+    "focus": "A close exchange inside a hazard area",
+    "url": "https://www.youtube.com/watch?v=MwOqmQNOm-k",
+    "playlist": "https://www.youtube.com/playlist?list=PLL7ItQyB9Zsg",
+    "observed": "A low line marks dangerous ground separately from the small bright contact. Fire and purple traces have different directions and scales.",
+    "try": {
+      "keyframe": "Map the planted foot, close target, curved hazard boundary and point of intersection separately.",
+      "camera": "Check which side of the hazard the foot lands on. Restore the ground line after the close exchange.",
+      "animation": "Drive the low body across the rim with a visible weight transfer. Let the weapon continue after the stop.",
+      "vfx": "Use a shallow 3D rim conforming to the paving and a separate moving edge and spark source above it.",
+      "sound": "Give the area a sustained texture, then accent the blade crossing and the material hit independently.",
+      "render": "Compare the reflection of the compact purple effect with the broad orange band. Keep bright marks out of the face.",
+      "world": "Separate the ground hazard from the airborne traces. Keep the set visible where the two light sources overlap.",
+      "character": "Keep feet and hem distinguishable from the low hazard line. Avoid flattening the whole outfit into a single glowing hue.",
+      "type": "If text is requested, check the whole phrase across these changes on the existing timeline. Apply the picture finish before the type layer."
+    },
+    "frames": [
+      [
+        112,
+        "A low purple-white streak travels between the near body and the orange point to the right. A lit arch remains behind."
+      ],
+      [
+        114,
+        "A bent knee and grounded foot sit at the rim of a red floor arc. The opponent is close behind."
+      ],
+      [
+        115,
+        "A concentrated pink-white cross appears left of the crouched figure. Haze is confined to the contact."
+      ],
+      [
+        117,
+        "The light stretches into a narrow horizontal line. Small pockets of fire remain down on the paving."
+      ],
+      [
+        119.25,
+        "A tight purple curve wraps the opponent and is reflected in the polished floor. The distant orange band stays separate."
+      ]
+    ],
+    "tracks": [
+      [
+        112,
+        "Near edge",
+        "Across short gap to right",
+        "Low purple-white streak"
+      ],
+      [
+        114,
+        "Knee bent, foot down",
+        "Close behind",
+        "Red rim on the ground"
+      ],
+      [
+        115,
+        "Low and close",
+        "Near the cross",
+        "Bright cross to the left"
+      ],
+      [
+        119.25,
+        "Outside the curve",
+        "Inside tight curve",
+        "Purple mark above its reflection"
+      ]
+    ],
+    "comparisons": {
+      "world": [
+        {
+          "at": [
+            112,
+            114,
+            119.25
+          ],
+          "issue": "A floor hazard looks like a floating decal",
+          "check": "Check the relation of the warning rim to the foot, paving and distant arch. Preserve joints in the stone under the rim and separate the real edge from the reflection in polished sections."
+        }
+      ],
+      "character": [
+        {
+          "at": [
+            114,
+            115,
+            119.25
+          ],
+          "issue": "A red floor warning erases the boots and hem",
+          "check": "Compare the planted boot, bent knee and lower garment against the hazard. Preserve the darker outside edge of the boot. Check the outfit against the later purple curve as well as the red rim."
+        }
+      ],
+      "vfx": [
+        {
+          "at": [
+            114,
+            115,
+            117
+          ],
+          "issue": "Ground warning and hit become one oversized flare",
+          "check": "Fit a low 3D ring to the paving and place a separate compact cross at confirmed contact above it. Give the residual streak its own falloff. Inspect the gap under the knee and keep haze local to the strike."
+        }
+      ],
+      "render": [
+        {
+          "at": [
+            112,
+            117,
+            119.25
+          ],
+          "issue": "Wet paving mirrors every effect at full strength",
+          "check": "Compare the narrow streak with the curved reflection and small pockets of fire. Break the reflection at surface changes. Preserve the warmer far band instead of tinting the whole floor purple."
+        }
+      ],
+      "sound": [
+        {
+          "at": [
+            114,
+            115,
+            117
+          ],
+          "issue": "Warning loop masks a short impact",
+          "check": "Try a steady thin warning texture underneath a short contact tick and restrained release. Compare in mono at low level. A warning must stay recognizable between strikes."
+        }
+      ],
+      "type": [
+        {
+          "at": [
+            114,
+            115,
+            119.25
+          ],
+          "issue": "A warning overlaps the lower subtitle line",
+          "check": "Check the caption against the ring, pink cross and wet reflection together. Keep the lower hazard boundary readable through the entire phrase, even on a small screen."
+        }
+      ]
+    }
+  },
+  {
+    "key": "pair",
+    "title": "Leaf & Clot · playlist 3",
+    "focus": "Several opponents on one floor",
+    "url": "https://www.youtube.com/watch?v=Vkd4tUp6HGI",
+    "playlist": "https://www.youtube.com/playlist?list=PLL7ItQyB9Zsg",
+    "observed": "The near clash, a distant threat and the ground disturbance are readable at different depths. Electrical light travels farther across the floor than the short hit sparks.",
+    "try": {
+      "keyframe": "Track both opponents even while one is far away. Check when the nearer weapon can reach the moving body.",
+      "camera": "Let empty floor carry the distance to the next attacker. Retain a gap that reveals the second opponent.",
+      "animation": "Make the exit of one dodge set up the approach to the other. Land the low movement before a new push.",
+      "vfx": "Emit dense local sparks, a low moving dust front and branching 3D arcs that follow the floor. Let them expire separately.",
+      "sound": "Use different materials for the two threats. Place the floor crackle after the narrow strike and let it widen with distance.",
+      "render": "Check red highlights on the near body and gold branches on the floor. Keep the far silhouette distinct through the dust.",
+      "world": "Use a near surface, shared ground plane and a distant landmark to separate the three depths. Limit how far each spark can illuminate.",
+      "character": "Compare all silhouettes on the same ground. Give each a readable value pattern even without colored effects.",
+      "type": "If text is requested, check the whole phrase across these changes on the existing timeline. Apply the picture finish before the type layer."
+    },
+    "frames": [
+      [
+        109,
+        "The red contact is near centre left. A pale second opponent is separated at upper right. Metal grating gives a clear floor."
+      ],
+      [
+        110,
+        "The near figure is low at right. Thin gold branches split from the tall figure at left above the red trace."
+      ],
+      [
+        111,
+        "A large shape enters on the right while dust follows the low movement on the left."
+      ],
+      [
+        112,
+        "A white disturbance spreads along the floor rather than filling the whole view."
+      ],
+      [
+        113,
+        "The fighters close again. Red light sits near the bodies as a separate plume of grey persists behind."
+      ],
+      [
+        114.48,
+        "Gold branches run toward the lower edge of the frame. Red sparks stay around the central contact."
+      ]
+    ],
+    "tracks": [
+      [
+        109,
+        "Near clash",
+        "Second figure upper right",
+        "Red at centre left"
+      ],
+      [
+        110,
+        "Low on right",
+        "Tall figure at left",
+        "Gold branches above red trace"
+      ],
+      [
+        111,
+        "Low left with dust",
+        "New shape enters from right",
+        "Tip hidden by motion"
+      ],
+      [
+        113,
+        "Closing in again",
+        "Near A",
+        "Red local light in front of older dust"
+      ]
+    ],
+    "comparisons": {
+      "world": [
+        {
+          "at": [
+            109,
+            111,
+            112
+          ],
+          "issue": "Three figures appear to occupy a single plane",
+          "check": "Use the grating as a shared scale and depth cue. Verify the near edge, gap and far opponent through the expanding disturbance. Include recognizable slivers of bare grate on either side."
+        }
+      ],
+      "character": [
+        {
+          "at": [
+            109,
+            110,
+            113
+          ],
+          "issue": "Multiple opponents blend together through dust",
+          "check": "Compare the light far silhouette with the taller branching source and the low foreground figure. Keep each outfit readable by large light and dark shapes when the red and gold effects are absent."
+        }
+      ],
+      "vfx": [
+        {
+          "at": [
+            110,
+            112,
+            114.48
+          ],
+          "issue": "Electrical branches float above the grating",
+          "check": "Project branching 3D paths onto the received surface and allow short raised forks between contact points. Keep the red sparks in a tight volume and the travelling front lower and wider. Check the far target through the remaining dust."
+        }
+      ],
+      "render": [
+        {
+          "at": [
+            109,
+            113,
+            114.48
+          ],
+          "issue": "Gold floor light hides a second opponent",
+          "check": "Compare red near spill, persistent grey plume and wider gold response. Keep the pale far figure distinct through haze. Check the falloff along the metal slats and the shadowed gaps under them."
+        }
+      ],
+      "sound": [
+        {
+          "at": [
+            109,
+            112,
+            114.48
+          ],
+          "issue": "Multiple threats sound like one electrical hit",
+          "check": "Try a compact dry red contact and a spreading, lower grating response with finer electric edges. Let the room carry the second source. Compare in mono for distinct textures when the directions collapse."
+        }
+      ],
+      "type": [
+        {
+          "at": [
+            109,
+            111,
+            114.48
+          ],
+          "issue": "Labels conceal the second threat",
+          "check": "Protect the far silhouette high on the right and the branch that reaches the lower edge. Compare one short steady caption across both conditions. Reflow a long line before covering a threat."
+        }
+      ]
+    }
+  },
+  {
+    "key": "longblade",
+    "title": "Longblade Specialist Maid-8345 · playlist 4",
+    "focus": "Long blade and intersecting cuts",
+    "url": "https://www.youtube.com/watch?v=TdWmqIrvYL4",
+    "playlist": "https://www.youtube.com/playlist?list=PLL7ItQyB9Zsg",
+    "observed": "Several fine, straight lines remain visible at once across the street. The foreground figure changes position relative to them.",
+    "try": {
+      "keyframe": "Pick out the wielder, opposing target and endpoints of each cut. A crossing in the image alone does not establish contact.",
+      "camera": "Use the curb or lamp to anchor the side change. Try a lateral move through the gaps between cuts.",
+      "animation": "Separate the first planted exchange from the movement through the lingering field. The body can change position while an earlier line holds.",
+      "vfx": "Make retained cuts as separate 3D strokes at different depths. Compare their parallax with a live sweeping blade. Avoid joining unrelated strokes.",
+      "sound": "Try one initial slash followed by a restrained high-pressure texture. Give a true crossing a distinct snap. Keep silent marks silent.",
+      "render": "Keep gaps between fine emissive lines at delivery resolution. Inspect the paving for a faint, distinct local response.",
+      "world": "Let the street retain dark sections beneath the intersecting lines. Check their occlusion on real foreground forms and nearby edges.",
+      "character": "Keep the weapon grip legible where the long crossing lines touch the foreground silhouette.",
+      "type": "If text is requested, check the whole phrase across these changes on the existing timeline. Apply the picture finish before the type layer."
+    },
+    "frames": [
+      [
+        68.4,
+        "The bright contact is left of the upright opponent. The curb and lamp base give a depth cue."
+      ],
+      [
+        69.1,
+        "A red cloak moves left near the ground. A green silhouette remains on the right at the lamp."
+      ],
+      [
+        70.96,
+        "A lattice of pink lines now crosses the street at different angles. Reflected light sits under it on the paving."
+      ],
+      [
+        71.59,
+        "A red shape appears through the lines. A broad pale curve frames their base while a figure stands left."
+      ],
+      [
+        73.01,
+        "The near actor shifts beside a wall while the far target remains between lines. The largest gaps show the street."
+      ]
+    ],
+    "tracks": [
+      [
+        68.4,
+        "Left near the light",
+        "Upright by curb",
+        "Bright point left of target"
+      ],
+      [
+        69.1,
+        "Low red silhouette at left",
+        "Green at right by lamp",
+        "Tip unresolved"
+      ],
+      [
+        70.96,
+        "Partly obscured",
+        "Beyond the crossings",
+        "Lines at distinct angles over paving"
+      ],
+      [
+        71.59,
+        "Red shape returning",
+        "Other body at left",
+        "Broad curve under straight lines"
+      ],
+      [
+        73.01,
+        "Near wall",
+        "Farther back between gaps",
+        "Thin lines persist"
+      ]
+    ],
+    "comparisons": {
+      "world": [
+        {
+          "at": [
+            68.4,
+            70.96,
+            73.01
+          ],
+          "issue": "A lattice of cuts hides the street",
+          "check": "Keep the curb, lamp base and end wall readable through separate gaps. Confirm that the bright traces occupy real space in front of some surfaces and behind others. Inspect the paving under the lattice."
+        }
+      ],
+      "character": [
+        {
+          "at": [
+            69.1,
+            71.59,
+            73.01
+          ],
+          "issue": "A red cloak merges into pink cut lines",
+          "check": "Check the long uninterrupted outer edge of the cloak and the distant figure at the lamp. Preserve the dark fabric mass and a distinct grip against the crossing lights. Compare a grayscale copy."
+        }
+      ],
+      "vfx": [
+        {
+          "at": [
+            70.96,
+            71.59,
+            73.01
+          ],
+          "issue": "Lingering intersecting cuts move with the weapon",
+          "check": "Store each cut in 3D world coordinates when emitted. Treat the live curved edge as a new source. Let the earlier lines remain at their own depths and keep separate caps so unrelated cuts never join."
+        }
+      ],
+      "render": [
+        {
+          "at": [
+            68.4,
+            70.96,
+            73.01
+          ],
+          "issue": "Fine pink lines merge or shimmer after encoding",
+          "check": "Compare the lamp base through the open spaces at full size and on the decoded phone version. Test temporal sampling and core width before adding glow. Reduce the reflected band on the street if gaps close."
+        }
+      ],
+      "sound": [
+        {
+          "at": [
+            69.1,
+            70.96,
+            73.01
+          ],
+          "issue": "Persistent lines produce endless repeated whooshes",
+          "check": "Try one attack per confirmed emission with a quiet, thinning resonance on retained cuts. Compare with the tail muted. A visible line can persist after its initiating sound has ended."
+        }
+      ],
+      "type": [
+        {
+          "at": [
+            70.96,
+            71.59,
+            73.01
+          ],
+          "issue": "Thin lettering tangles with bright crossing lines",
+          "check": "Use a plain steady word shape with local separation from the lattice. Check the smallest counters in the decoded result. Keep line effects out of the text layer."
+        }
+      ]
+    }
+  },
+  {
+    "key": "rex",
+    "title": "Detective vs Superintendent Rex · playlist 5",
+    "focus": "Ranged attack, camera handoff and recovery",
+    "url": "https://www.youtube.com/watch?v=IdKK4BsjhrQ",
+    "playlist": "https://www.youtube.com/playlist?list=PLL7ItQyB9Zsg",
+    "observed": "The same stone arch reappears when the framing moves in to the near weapon and when the fighters separate. Red and violet identify opposite sides.",
+    "try": {
+      "keyframe": "Use the arch, far figure, near wrist and projectile origin to measure the initial gap and the recovered gap.",
+      "camera": "Move from the shoulder to the wider arena and back. Use the arch to check that range and screen direction survive.",
+      "animation": "Let the far warning prompt a change of aim. Check the direction of the near body when the attack clears.",
+      "vfx": "Separate the source glint, curled 3D launch trail and residual particles. Keep lingering damage at the target.",
+      "sound": "Try a small near draw, a moving band of air and a distant sharp return. Shorten the tail before recovery.",
+      "render": "Compare the violet source, red return and neutral stone before and after. The architecture should keep its form through the flash.",
+      "world": "Keep the stone arch and its material features consistent in every view. Check that colored light falls off toward the back of the arch.",
+      "character": "Keep the two sides readable through costume shape and value as well as red and violet accents.",
+      "type": "If text is requested, check the whole phrase across these changes on the existing timeline. Apply the picture finish before the type layer."
+    },
+    "frames": [
+      [
+        119,
+        "The near figure fills the right foreground, turned toward the opponent by a stone arch on the left."
+      ],
+      [
+        120,
+        "A wider view reveals both feet, the grass strip and the weapon angled down."
+      ],
+      [
+        121,
+        "The far fighter has a red source near the ground as the near figure approaches."
+      ],
+      [
+        122.2,
+        "A closer view over the shoulder lines up a purple point and curved tracer with a red arc near the distant target."
+      ],
+      [
+        123.1,
+        "A bright pink point interrupts the gap while the red light stays at the far side."
+      ],
+      [
+        124.54,
+        "The near figure is low on the right, well separated again. Particles hang in the open space and the arch is visible."
+      ]
+    ],
+    "tracks": [
+      [
+        119,
+        "Near right",
+        "By arch at left",
+        "Origin outside this crop"
+      ],
+      [
+        120,
+        "Feet visible",
+        "Across the grass strip",
+        "Weapon angled down"
+      ],
+      [
+        122.2,
+        "Close shoulder, facing left",
+        "Far by red arc",
+        "Purple point and curling tracer"
+      ],
+      [
+        123.1,
+        "Near side of gap",
+        "Red light far side",
+        "Pink point between"
+      ],
+      [
+        124.54,
+        "Low right",
+        "Across open space",
+        "Suspended particles near arch"
+      ]
+    ],
+    "comparisons": {
+      "world": [
+        {
+          "at": [
+            119,
+            120,
+            124.54
+          ],
+          "issue": "A stone arch changes scale between views",
+          "check": "Check the arch opening, grass edge and both ground contacts against the same approved set. Use the restored wide gap as a continuity check. Keep the far side of the arch readable through residual particles."
+        }
+      ],
+      "character": [
+        {
+          "at": [
+            119,
+            121,
+            124.54
+          ],
+          "issue": "Opponents are recognizable only by team colors",
+          "check": "Compare the near shoulder shape, far outline and low recovery silhouette in grayscale. Keep one distinctive large costume feature on each approved figure so the red and violet accents can disappear."
+        }
+      ],
+      "vfx": [
+        {
+          "at": [
+            121,
+            122.2,
+            124.54
+          ],
+          "issue": "A ranged tracer drags target residue back to the muzzle",
+          "check": "Separate the source point, a curling 3D trail and particles left at the receiving end. Compare the red source and violet emission against the arch. Leave residual points at their last confirmed world positions."
+        }
+      ],
+      "render": [
+        {
+          "at": [
+            119,
+            122.2,
+            124.54
+          ],
+          "issue": "Two colored sources turn neutral stone pink",
+          "check": "Sample the same visible part of the arch before, during and after the exchange. Keep the cool and red responses on their exposed sides. A shadowed recess gives a control for accidental global tint."
+        }
+      ],
+      "sound": [
+        {
+          "at": [
+            121,
+            122.2,
+            123.1
+          ],
+          "issue": "Shooter and target are hard to localize",
+          "check": "Try a close narrow release and a more diffuse distant reply. Keep any confirmed response anchored to the target. Check stereo direction and compare with mono level and texture cues."
+        }
+      ],
+      "type": [
+        {
+          "at": [
+            119,
+            122.2,
+            124.54
+          ],
+          "issue": "A name tag blocks the distant target",
+          "check": "Check the gap between the shoulder and the arch as the tracer crosses it. Keep important words clear of both endpoints and preserve a stable line across the exchange."
+        }
+      ]
+    }
+  }
+]

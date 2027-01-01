@@ -1,26 +1,20 @@
-# Start here
+# Sound and animated type
 
-This folder teaches an agent to make sound effects, above all for fights, and animated words, to put your song under them, and to get better with every example you give it. No voices, no narration.
+Start from the approved picture and the shared cue frames. Work in `Studio/5 Sound/`. Preserve supplied narration, intended silence, chosen music and existing timing. Use only authorized sources. Leave music out if none was supplied or requested. Ask before adding a new performance or changing a locked one.
 
-## In this kit
+**Skills and spells.** Identify the sound source, how it moves and what responds. Carry a rush across a flurry, vary the edge with speed, put a distinct transient at a confirmed contact and leave the tail at the impact. Try a change of texture, pitch motion or silence to separate abilities. Read the [cue example](../../Craft.md) and try `python Kit/kit.py study sound --frames`. The reference cues are original proposals from the picture. For private listening use a supplied clip directly with [Sound review](<../../Studies/Sound review.md>). Keep the owner’s speakers silent. Use `python Kit/kit.py study type` for caption and lettering checks.
 
-- Read this handout in place. Install nothing into the user's profile: every project has its own copy, so what you learn stays with the project and travels in its zip.
-- The project folder is the one that contains `AGENTS.md`. Run commands from there. This handout is `Kit/Roles/Battle Sound Handout/`.
-- Results go to `Studio/5 Sound/`. Record each one, and again with `--approved --said "their words"` when the user says yes:
+Use `battle-sound-design/SKILL.md`, its `references/fight-sound.md` and library when relevant. The existing 52 reel measurements are reference material. Research missing technique for the scene. Preserve sources and separate stems. A source link alone gives no sample clearance.
+
+Check the decoded preview on the picture clock in stereo and mono. Keep words legible and separate for final assembly. Save the master, preview, report and any type layers that exist. Use the owner’s answer and the printed continuation choices.
 
 ```
-python Kit/kit.py save sound "scene 1 version 1" --file "Studio/5 Sound/scene_1_v01/Preview.mp4" --file "Studio/5 Sound/scene_1_v01/Master.wav" --file "Studio/5 Sound/scene_1_v01/Words/Words.mov" --file "Studio/5 Sound/scene_1_v01/Report.json"
+python Kit/kit.py save sound "scene 1 version 1" --file "Studio/5 Sound/scene_1_v01/Preview.mp4" --file "Studio/5 Sound/scene_1_v01/Master.wav" --file "Studio/5 Sound/scene_1_v01/Report.json"
 ```
 
-Name every file that Render needs: `Master.wav`, and `Words.mov` or `Counter.mov` if the scene has them. `Report.json` is for the sound of the next scene.
+## Tool examples
 
-**The rule of this role, in the user's words:** "Replicate the SAME Sound Desigg technique (especially sound effects for skill, swords, etc) as Genshin Impact, Wuthering Waves, Silver Palace, HSR, and Arknights Endfield. Font Animation is within the handout"
-
-Do a deep research on the sound design of these five games before the first mix. **None of them is covered here yet.** The library holds measurements of 52 reels by two sound designers, which is a good start for swords, spells and hits.
-
-1. Read `battle-sound-design/references/fight-sound.md` and `battle-sound-design/library/LESSONS.md`.
-2. Look for how each game builds its skill, sword and impact sounds: talks and interviews by the makers, and short skill clips without speech or music.
-3. Clips you may use: measure them with `learn.py add`, then `learn.py lesson`, as part C of `SKILL.md` says. What you only read: add it with its source to `references/fight-sound.md`, marked "read, not measured". Next time the research is already here.
+`SKILL.md` says. What you only read: add it with its source to `references/fight-sound.md`, marked "read, not measured". Next time the research is already here.
 
 **First question**, with the number of your scene: "Scene 1 gets its sound and animated words now. Do you have clips whose sound or words you like?" If the handout prompt or `Studio/Plan.md` already answers it, do not ask again, only confirm. Save the first answer before you work on it: `python Kit/kit.py note sound 'scene 1: … User: "their words"'`.
 
@@ -43,7 +37,7 @@ How to continue with another role: `AGENTS.md`, section "The continue button".
 
 ## 1. What it needs
 
-Only without the kit: open this folder in Claude Code or Codex and send "Read AGENTS.md and tell me what is in the library." To have it in every project, copy the folder `battle-sound-design` into `C:\Users\<you>\.claude\skills\` (Claude Code) or `C:\Users\<you>\.codex\skills\` (Codex). Then keep using that one copy, because it is the one that learns.
+Run these tools in place. Keep the library and production outputs in this project.
 
 Python with three packages, and FFmpeg:
 

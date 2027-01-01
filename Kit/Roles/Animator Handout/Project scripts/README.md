@@ -1,6 +1,6 @@
 # Project scripts
 
-The scripts behind the approved flying fight, the spell battle, the ending and the crowd scenes. **They are here for reading.** They need the owner's world, characters and motion data, so they do not run from this folder. To make something new, use `Fight engine/`.
+The scripts behind the approved flying fight, the spell battle, the ending, the crowd scenes, the approved test fight and the two approved ultimates. **They are here for reading.** They need the owner's world, characters and motion data, so they do not run from this folder. To make something new, use `Fight engine/`.
 
 - `PROJECT` in a path stands for the owner's project folder.
 - Missing on purpose: characters, world, spell kit, and a few files by others. `kitfilm.mjs` and `kitanime.mjs` load `/spells.mjs`, which is one of them. `endfilm.mjs` gets `endspells.mjs` under that name; it is in `3 Ending/`.
@@ -17,6 +17,8 @@ The scripts behind the approved flying fight, the spell battle, the ending and t
 | How a fight crosses and destroys a whole map | `2 Spell battle/SP3.py`, then `breakmap.py`, `fallmap.py` |
 | How a crowd wanders without lines | `4 Crowd and puppets/wander.py`, `roam.py`, `armyC.py` |
 | How avatars move without Blender | `4 Crowd and puppets/puppet.py` |
+| How a whole fight is written as keys on one clock | `5 Test fight and ultimates/Shared/engine.py`, then `1 Test fight/fight.py` |
+| How an ultimate fits into 1.6 s of cast and one shot | `5 Test fight and ultimates/3 Fire ultimate/ult.py` and its `Cue note.md` |
 
 ## 1 General
 
@@ -75,3 +77,28 @@ The scripts behind the approved flying fight, the spell battle, the ending and t
 | `stageA.mjs`, `stageB.mjs`, `filmstageB.mjs`, `showC.mjs`, `thingsB.mjs`, `mond.mjs`, `blurB.mjs` | Film stages, props, motion blur |
 | `spellsA.mjs`, `spellsB.mjs` | Simple stand-in spells |
 | `filmA.cjs`, `filmB.cjs`, `filmC.cjs`, `join.py`, `take.py` | Recording, joining, Blender scene |
+
+## 5 Test fight and ultimates
+
+All three are approved. Films: `Films/3`, `4` and `5`. Furina is fighter A (rigid R6 body, sword), femme is fighter B (R15 body, polearm). Each folder needs the files from `Shared/` beside its own.
+
+| File | What |
+|---|---|
+| `Shared/engine.py` | Key channels with easing, arm and leg solvers, poses for both bodies |
+| `Shared/draw.cjs`, `view.html`, `view.mjs` in each folder | Silent grey viewport in the browser: stills or video |
+| `Shared/sheet.py`, `wait.sh`, `boxes.json` | Contact sheet; waits until no other render runs; landmarks of the arena |
+| `1 Test fight/fight.py`, `camera.py`, `cues.py` | Keys of both fighters, the camera in one take, the cue list |
+| `1 Test fight/frame.py`, `report.py` | Whole bodies in the picture; weapon gaps at every contact |
+| `2 Water ultimate/ult.py`, `3 Fire ultimate/ult.py` | Keys, camera and the power world that grows out of the ground |
+| `bake.py`, `blend.py`, `check.py` | Bake every frame; build the `.blend` with markers and tracks; facing, range, weapons through bodies, things in front of faces, camera jumps |
+| `label.py`, `mark.py`, `marks.json` | The picture with a number on every placeholder |
+| `Cue note.md` | The note for the effects role: model for your own `scene_…_for_vfx.md` |
+
+**How an ultimate is built**
+
+1. Write down personality and power, and choose the world from them: water means sea animals and bubbles, fire means meteorites and a throne.
+2. Put the fighters about 29 studs (8 m) apart. The caster faces the opponent.
+3. Cast, at most 2.2 s: signature move, world rises out of the ground, close-up of about 1 s. The last move of the cast is the order to attack.
+4. Move the camera round to the front instead of turning the caster. Where you would cut, move faster and open the shutter up to .9.
+5. Straight back into action: hits, a short quiet, one big impact, the world drains away, the fight goes on.
+6. Mark every stand-in as PLACEHOLDER with the real model it needs and how that model should move.

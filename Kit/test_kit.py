@@ -19,6 +19,7 @@ from urllib.parse import parse_qs, urlsplit
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 CLAUDE = {'CLAUDECODE': '1', 'CLAUDE_CODE_ENTRYPOINT': 'claude-desktop'}
+CODEX = {'CODEX_THREAD_ID': 'codex-A'}
 
 
 class Kit(unittest.TestCase):
@@ -27,9 +28,15 @@ class Kit(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name).resolve() / 'Film with a long name & spaces, ä'
         roles = self.root / 'Kit' / 'Roles'
-        for f in ('kit.py', 'carry.py', 'learn.py'):
+        for f in ('kit.py', 'carry.py', 'learn.py', 'listen.py', 'reference_match.py'):
             roles.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(HERE / f, roles.parent / f)
+        if (HERE / 'study.py').is_file():
+            shutil.copyfile(HERE / 'study.py', roles.parent / 'study.py')
+            (roles.parent / 'Studies').mkdir()
+            shutil.copyfile(HERE / 'Studies/frames.json', roles.parent / 'Studies/frames.json')
+            shutil.copyfile(HERE / 'Studies/match.json', roles.parent / 'Studies/match.json')
+            self.addCleanup(sys.modules.pop, 'study', None)
         for role in (HERE / 'Roles').iterdir():  # the guides and the lessons, without the big files
             for f in role.rglob('*'):
                 if f.name in ('START HERE.md', 'Plan template.md', 'lessons.json'):
@@ -57,9 +64,9 @@ class Kit(unittest.TestCase):
             self.kit.main()
         return out.getvalue()
 
-    def refused(self, *args):
+    def refused(self, *args, **opts):
         with self.assertRaises(SystemExit) as e:
-            self.run_kit(*args)
+            self.run_kit(*args, **opts)
         return str(e.exception.code)
 
     def start(self, mode='performance'):
@@ -83,6 +90,8 @@ class Kit(unittest.TestCase):
         self.assertEqual(len(pairs), 8)
         for sender, role in pairs:
             title = self.kit.ROLES[role]['title']
+            if (sender, role) == ('character', 'animator'):
+                self.ok('animator', 'scene 1 version 1')  # finish the earlier World → Animator assignment
             self.run_kit('save', sender, 'version 1', '--approved', '--said', f'Continue with {title}')
             text = self.run_kit('handoff', f'continue with {title}', '--from', sender)
             self.assertIn('OPEN THE NEW CHAT NOW', text)
@@ -127,9 +136,10 @@ class Kit(unittest.TestCase):
         self.assertIn('--handoff ', prompt)
         return re.search(r'python Kit/kit.py (open [^\x60]+)', prompt)[1].split()
 
-    def run_at(self, folder, args, script=None):
+    def run_at(self, folder, args, script=None, env=CLAUDE):
+        clean = {k: v for k, v in os.environ.items() if not k.startswith(('CLAUDE', 'CODEX_'))}
         return subprocess.run([sys.executable, '-B', str((script or folder) / 'Kit/kit.py'), *args],
-                              cwd=folder, capture_output=True, encoding='utf-8', timeout=15)
+                              cwd=folder, env={**clean, **env}, capture_output=True, encoding='utf-8', timeout=15)
 
     def test_wrong_workspace_cannot_consume_a_handoff_even_if_copied(self):
         self.start()
@@ -145,7 +155,7 @@ class Kit(unittest.TestCase):
                 self.assertEqual(before, (script / 'Studio/project.json').read_bytes())
             self.assertIn('Awaiting pickup', self.run_kit('status'))
             for _ in range(2):
-                r = self.run_at(self.root, args)
+                r = self.run_at(self.root, args, env=CODEX if app == 'codex' else CLAUDE)
                 self.assertEqual(r.returncode, 0, r.stderr)
                 self.assertIn('Verified project folder', r.stdout)
                 self.assertIn('# Handout: Animator', r.stdout)
@@ -169,11 +179,11 @@ class Kit(unittest.TestCase):
         args = self.draft('world', '--from', 'director', '--also', 'character')
         self.assertFalse(self.links)
         self.assertEqual(len(self.kit.read()['handoffs']), 2)
-        first = self.run_at(self.root, args)
+        first = self.run_at(self.root, args, env=CODEX)
         self.assertEqual(first.returncode, 0, first.stderr)
         self.assertIn('mcp__codex_app__create_thread', first.stdout)
         self.assertIn('open character --handoff ', first.stdout)
-        self.assertNotIn('create_thread', self.run_at(self.root, args).stdout)
+        self.assertNotIn('create_thread', self.run_at(self.root, args, env=CODEX).stdout)
         self.run_kit('reconnect', '2', '--app', 'codex')
         self.assertEqual(len(self.links), 1)
         self.assertEqual(len(self.kit.read()['handoffs']), 2)
@@ -213,6 +223,61 @@ class Kit(unittest.TestCase):
         self.assertEqual([h['received'] for h in self.kit.read()['handoffs']], ['codex', 'claude'])
         self.assertIn('Nothing pending', self.run_kit('wait', 'animator', '--seconds', '0'))
 
+    def test_native_waiter_prevents_duplicate_thread(self):
+        self.start()
+        env = {k:v for k,v in os.environ.items() if not k.startswith(('CODEX_', 'CLAUDE'))}
+        with subprocess.Popen([sys.executable, '-B', 'Kit/kit.py', 'wait', 'vfx', '--seconds', '10'],
+                              cwd=self.root, env={**env, **CODEX}, stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE, encoding='utf-8') as receiver:
+            self.assertIn('Ready', receiver.stdout.readline())
+            text = self.run_kit('handoff', 'vfx', '--scene', '1', env={'CODEX_THREAD_ID':'sender'})
+            out, err = receiver.communicate(timeout=15)
+            self.assertEqual(receiver.returncode, 0, err)
+            self.assertIn('Verified project folder', out)
+            self.assertIn('Received by codex', text)
+            self.assertNotIn('create_thread', text)
+            self.assertFalse(self.links)
+
+    def test_role_wide_and_parent_assignments_survive_scene_shortcuts(self):
+        self.start()
+        args = self.draft('animator', '--app', 'codex')
+        self.run_kit(*args, env=CODEX)
+        rival = {'CODEX_THREAD_ID': 'competitor'}
+        before = self.kit.read()
+        self.assertIn('already', self.refused('open', 'animator', '--scene', '2', env=rival))
+        self.assertEqual(before, self.kit.read())
+        self.assertIn('Verified', self.run_kit('open', 'animator', '--scene', '2', env=CODEX))
+        self.assertEqual(len(self.kit.read()['handoffs']), 1)
+        args = self.draft('vfx', '--scene', '1', '--app', 'codex')
+        self.run_kit(*args, env=CODEX)
+        before = self.kit.read()
+        self.assertIn('already', self.refused('open', 'vfx', '--scene', '1a', env=rival))
+        self.assertIn('already', self.refused('save', 'vfx', 'new sparks', env=rival))
+        self.assertEqual(before, self.kit.read())
+        self.assertIn('Saved', self.run_kit('save', 'vfx', 'scene 1a version 1', env=CODEX))
+
+    def test_an_unidentified_local_pickup_can_reopen_in_place(self):
+        self.start()
+        self.run_kit('handoff', 'animator', '--scene', '1', env={})
+        self.assertIn('Verified', self.run_kit('open', 'animator', env={}))
+        self.assertIn('Verified', self.run_kit('open', 'animator', env={}))
+        self.assertIn('Saved', self.run_kit('save', 'animator', 'scene 1 version 1', env={}))
+
+    def test_switching_the_first_design_role_keeps_the_second_reachable(self):
+        self.start()
+        old = self.draft('world', '--from', 'director', '--also', 'character', '--app', 'codex')
+        self.run_kit('reconnect', '1', '--app', 'claude')
+        self.links.clear()
+        self.assertIn('wrong', self.refused(*old, env=CODEX))
+        response = self.run_kit('open','world')
+        self.assertIn('Verified', response)
+        self.assertEqual(len(self.links), 1)
+        self.assertEqual(urlsplit(self.links[0]).scheme, 'codex')
+        self.assertIn('open character --handoff', parse_qs(urlsplit(self.links[0]).query)['prompt'][0])
+        self.assertEqual(len(self.kit.read()['handoffs']), 2)
+        self.run_kit('open','world')
+        self.assertEqual(len(self.links), 1)
+
     def test_handoff_requires_the_handout_and_plan_before_receipt(self):
         self.start()
         args = self.draft('vfx', '--app', 'codex')
@@ -220,10 +285,102 @@ class Kit(unittest.TestCase):
         for path in (handout, self.root / 'Studio/Plan.md'):
             contents = path.read_bytes()
             path.unlink()
-            self.assertIn('missing', self.refused(*args))
+            self.assertIn('missing', self.refused(*args, env=CODEX))
             self.assertNotIn('received', self.kit.read()['handoffs'][-1])
             path.write_bytes(contents)
-        self.assertIn('Verified project folder', self.run_kit(*args))
+        self.assertIn('Verified project folder', self.run_kit(*args, env=CODEX))
+
+    def test_receipt_requires_the_expected_app_and_one_chat(self):
+        self.start()
+        a = self.draft('world', '--app', 'codex')
+        before = self.kit.read()
+        for env in (CLAUDE, {}):
+            self.assertIn('Codex', self.refused(*a, env=env))
+            self.assertEqual(before, self.kit.read())
+        self.assertIn('Verified', self.run_kit(*a, env=CODEX))
+        self.assertIn('Verified', self.run_kit(*a, env=CODEX))
+        before = self.kit.read()
+        self.assertNotIn('codex-A', json.dumps(before))
+        other = {'CODEX_THREAD_ID': 'codex-B'}
+        for args in (a, ('open', 'world'), ('save', 'world', 'background 1 version 1')):
+            self.assertIn('already', self.refused(*args, env=other))
+            self.assertEqual(before, self.kit.read())
+        self.assertIn('take-over', self.refused('reconnect', '1', '--app', 'claude'))
+        self.run_kit('reconnect', '1', '--app', 'claude', '--take-over')
+        self.assertIn('wrong', self.refused(*a, env=CODEX))
+        self.assertIn('Verified', self.run_kit('open', 'world'))
+        self.assertEqual(len(self.kit.read()['handoffs']), 1)
+
+    def test_retarget_pending_with_companion_and_a_waiting_cli(self):
+        self.start()
+        old = self.draft('world', '--from', 'director', '--also', 'character', '--app', 'codex')
+        self.run_kit('reconnect', '2', '--app', 'claude')
+        self.assertNotIn('create_thread', self.run_kit(*old, env=CODEX))
+        self.assertIn('Verified', self.run_kit('wait', 'character', '--seconds', '0',
+                                              env={'CLAUDECODE': '1', 'CLAUDE_CODE_SESSION_ID': 'c-one'}))
+        self.assertIn('already', self.refused('open', 'character', env={**CLAUDE, 'CLAUDE_CODE_SESSION_ID': 'c-two'}))
+        self.assertNotIn('c-one', json.dumps(self.kit.read()))
+
+    def test_receipt_includes_late_notes_and_approvals_but_keeps_dispatch_copy(self):
+        self.start()
+        a = self.draft('animator', '--app', 'claude', '--scene', '2')
+        path = self.root / self.kit.read()['handoffs'][0]['file']
+        original = path.read_bytes()
+        self.run_kit('note', 'director', 'Use the flooded courtyard')
+        self.ok('world', 'background 1 version 1')
+        pending = (self.root / 'Studio/Progress.md').read_text(encoding='utf-8')
+        self.assertIn('Awaiting pickup', pending)
+        self.assertNotIn('Started, nothing saved', pending)
+        self.assertIn('Awaiting pickup', self.run_kit('status'))
+        self.assertNotIn('started, nothing saved', self.run_kit('status'))
+        text = self.run_kit(*a)
+        self.assertIn('Use the flooded courtyard', text)
+        self.assertIn('background 1 version 1', text)
+        self.assertNotIn('was opened before', text)
+        self.assertEqual(path.read_bytes(), original)
+        self.assertIn('Received', (self.root / 'Studio/Progress.md').read_text(encoding='utf-8'))
+        self.run_kit('save', 'animator', 'scene 2 version 1')
+        self.assertEqual(self.kit.read()['results']['animator'][0]['base'], 1)
+
+    def test_world_and_character_deliver_to_one_animator(self):
+        self.start()
+        self.ok('world', 'background 1 version 1')
+        a = self.draft('animator', '--app', 'claude', '--from', 'world')
+        self.ok('character', 'Kai version 1')
+        response = self.run_kit('handoff', 'animator', '--app', 'claude', '--from', 'character')
+        self.assertIn('same Animator', response)
+        self.assertNotIn('takes over', response)
+        self.assertEqual(len(self.kit.read()['handoffs']), 1)
+        self.assertFalse(self.links)
+        self.assertIn('Kai version 1', self.run_kit(*a))
+        self.run_kit('handoff', 'animator', '--app', 'claude', '--from', 'character')
+        self.assertFalse(self.links)
+
+    def test_replacing_only_one_scene_of_a_group(self):
+        self.start()
+        self.plan(1, 2, 3)
+        self.ok('animator', 'scene 1 version 1', 'scene 2 version 1')
+        grouped = self.draft('vfx', '--app', 'codex', '--from', 'animator')
+        scene2 = self.draft('vfx', '--app', 'codex', '--scene', '2')
+        before = self.kit.read()
+        self.assertIn('--scene', self.refused('wait', 'vfx', '--seconds', '0', env=CODEX))
+        self.assertEqual(before, self.kit.read())
+        self.assertIn('# Handout: VFX, scene 1\n', self.run_kit(*grouped, env=CODEX))
+        self.assertIn('# Handout: VFX, scene 2\n', self.run_kit(*scene2, env={'CODEX_THREAD_ID': 'codex-B'}))
+        self.assertIn('already', self.refused('save', 'vfx', 'scene 2 version 1', env=CODEX))
+        self.draft('vfx', '--app', 'codex', '--scene', '1')
+        self.assertIn('replaced', self.refused(*grouped, env=CODEX))
+
+    def test_two_chats_of_one_role_cannot_share_or_release_a_live_window(self):
+        self.start()
+        self.run_kit('use', 'blender', 'animator', env=CODEX)
+        other = {'CODEX_THREAD_ID': 'codex-B'}
+        self.assertIn('Blender', self.refused('use', 'blender', 'animator', env=other))
+        self.assertIn('Blender', self.refused('free', 'blender', env=other))
+        self.run_kit('handoff', 'vfx', '--from', 'animator', env=other)
+        self.assertIn('blender', self.kit.read()['in_use'])
+        self.run_kit('free', 'blender', env=CODEX)
+        self.assertFalse(self.kit.read()['in_use'])
 
     def test_one_agent_does_every_role_in_its_own_app(self):
         codex = {'CODEX_THREAD_ID': 'x'}
@@ -234,6 +391,87 @@ class Kit(unittest.TestCase):
                 self.assertIn(tool, text)
                 self.assertNotIn('usually gives', text)
         self.assertFalse(self.links)
+
+    def test_animator_switch_protects_the_gap_before_pickup(self):
+        self.run_kit('start', '--mode', 'performance', '--agents', 'both')
+        old = self.draft('animator', '--app', 'codex')
+        self.run_kit(*old, env=CODEX)
+        self.run_kit('save', 'animator', 'scene 1 version 1', env=CODEX)
+        self.run_kit('reconnect', '1', '--app', 'claude', '--take-over', env=CODEX)
+        before = self.kit.read()
+        self.assertNotIn('received', before['handoffs'][-1])
+        self.assertIn('wrong', self.refused(*old, env=CODEX))
+        self.assertIn('Claude', self.refused('open', 'animator', env=CODEX))
+        self.assertIn('Claude', self.refused('save', 'animator', 'scene 1 version 2', env=CODEX))
+        self.assertIn('Claude', self.refused('save', 'animator', 'film version 2', '--approved', '--said', 'yes', env=CODEX))
+        self.assertIn('Claude', self.refused('use', 'blender', 'animation', env=CODEX))
+        self.assertEqual(before, self.kit.read())
+        self.assertIn('Saved', self.run_kit('save', 'vfx', 'scene 1 version 1', env=CODEX))
+        self.assertIn('Verified', self.run_kit('open', 'animator', env=CLAUDE))
+        self.assertIn('Saved', self.run_kit('save', 'animator', 'scene 1 version 2', env=CLAUDE))
+        self.assertIn('already', self.refused('save', 'animator', 'scene 1 version 3', env=CODEX))
+        self.assertEqual('claude', self.kit.read()['handoffs'][-1]['received'])
+
+    def test_no_implicit_animator_takeover_in_two_app_mode(self):
+        self.run_kit('start', '--mode', 'performance', '--agents', 'both')
+        before = self.kit.read()
+        for action in [('open', 'animation'), ('save', 'animator', 'scene 1 version 1'), ('use', 'studio', 'animator')]:
+            self.assertIn('Claude', self.refused(*action, env=CODEX))
+        self.assertEqual(before, self.kit.read())
+        for role in ('sound', 'render'):
+            self.assertIn('Saved', self.run_kit('save', role, 'test version 1', env=CODEX))
+        self.run_kit('agents', 'astra')
+        self.assertIn('Saved', self.run_kit('save', 'animator', 'scene 1 version 1', env=CODEX))
+
+    def test_animator_override_is_limited_to_the_assigned_scene(self):
+        self.run_kit('start', '--mode', 'performance', '--agents', 'both')
+        ticket = self.draft('animator', '--scene', '2', '--app', 'codex')
+        self.assertIn('Verified', self.run_kit(*ticket, env=CODEX))
+        self.assertIn('Saved', self.run_kit('save', 'animator', 'scene 2a version 1', env=CODEX))
+        self.assertIn('Claude', self.refused('save', 'animator', 'scene 3 version 1', env=CODEX))
+        self.assertIn('Saved', self.run_kit('save', 'animator', 'scene 3 version 1', env=CLAUDE))
+        self.run_kit('start', '--mode', 'basic')
+        self.assertIn('Saved', self.run_kit('save', 'animator', 'scene 3 version 2', env=CODEX))
+
+    def test_existing_claude_animator_can_receive_on_a_verified_save(self):
+        self.run_kit('start', '--mode', 'performance', '--agents', 'both')
+        old = self.draft('animator', '--app', 'codex')
+        self.run_kit(*old, env=CODEX)
+        self.run_kit('reconnect', '1', '--app', 'claude', '--take-over', env=CODEX)
+        new = self.kit.read()['handoffs'][-1]
+        actor = {'CLAUDECODE':'1','CLAUDE_CODE_SESSION_ID':'claude-1'}
+        other = {'CLAUDECODE':'1','CLAUDE_CODE_SESSION_ID':'claude-2'}
+        args = ['save', 'animator', 'scene 6 version 5']
+        before = self.kit.read()
+        elsewhere = self.root.parent / 'Misrouted project'
+        shutil.copytree(self.root, elsewhere)
+        r = self.run_at(elsewhere, args, env=actor)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn('folder', r.stderr)
+        self.assertEqual(self.kit.read(), before)
+        self.assertNotIn('received', json.loads((elsewhere/'Studio/project.json').read_text(encoding='utf8'))['handoffs'][-1])
+        self.assertIn('file not found', self.refused(*args, '--file', 'missing.mp4', env=actor))
+        self.assertEqual(self.kit.read(), before)
+        self.assertIn('Verified project folder', self.run_kit(*args, env=actor))
+        h = self.kit.read()['handoffs'][-1]
+        self.assertEqual(h['ticket'], new['ticket'])
+        self.assertEqual(h['received'], 'terminal')
+        self.assertIn('owner', h)
+        self.assertEqual(len(self.kit.read()['handoffs']), 1)
+        self.assertIn('already', self.refused(*args, env=other))
+        self.assertIn('already', self.refused(*args, env=CODEX))
+        self.assertIn('Verified', self.run_kit('open', 'animator', env=actor))
+
+    def test_ambiguous_animator_save_does_not_claim_two_scenes(self):
+        self.run_kit('start', '--mode', 'performance', '--agents', 'both')
+        self.draft('animator', '--scene', '1', '--app', 'claude')
+        self.draft('animator', '--scene', '2', '--app', 'claude')
+        before = self.kit.read()
+        self.assertIn('pickup', self.refused('save', 'animator', 'film version 1'))
+        self.assertEqual(self.kit.read(), before)
+        self.assertIn('Verified', self.run_kit('save', 'animator', 'scene 2 version 1'))
+        self.assertNotIn('received', self.kit.read()['handoffs'][0])
+        self.assertEqual('claude', self.kit.read()['handoffs'][1]['received'])
 
     def test_both_agents_work_side_by_side(self):
         codex = {'CODEX_THREAD_ID': 'x'}
@@ -305,15 +543,15 @@ class Kit(unittest.TestCase):
     def test_open_by_hand_shows_the_state_of_now(self):
         self.start()
         self.run_kit('handoff', 'animator', '--from', 'world', '--app', 'codex')
-        first = self.run_kit('open', 'animator')
+        first = self.run_kit('open', 'animator', env=CODEX)
         self.assertIn('Studio/Handoffs/01 Animator.md', first)  # the one made for this chat
         self.assertNotIn('was opened before', first)
-        self.run_kit('save', 'animator', 'scene 1 version 1')
-        again = self.run_kit('open', 'Continue with Animator')
-        self.assertIn('Studio/Handoffs/02 Animator.md', again)
+        self.run_kit('save', 'animator', 'scene 1 version 1', env=CODEX)
+        again = self.run_kit('open', 'Continue with Animator', env=CODEX)
+        self.assertIn('Studio/Handoffs/01 Animator.md', again)
         self.assertIn('scene 1 version 1', again)
         self.assertIn('your own role, made so far', again)
-        self.assertIn('was opened before (`Studio/Handoffs/01 Animator.md`)', again)
+        self.assertEqual(len(self.kit.read()['handoffs']), 1)
 
     def test_handout_carries_what_the_next_role_needs(self):
         self.start()
@@ -348,6 +586,40 @@ class Kit(unittest.TestCase):
         self.assertIn('is yours, VFX', self.run_kit('use', 'blender', 'vfx'))
         self.run_kit('free', 'blender')
         self.assertNotIn('in use: Blender', self.run_kit('status'))
+
+    def test_reader_waits_for_windows_to_finish_replacing_project_json(self):
+        self.start()
+        expected = self.kit.read()
+        with mock.patch.object(Path, 'read_text', side_effect=[PermissionError('replacing'), json.dumps(expected)]):
+            self.assertEqual(expected, self.kit.read())
+
+    def test_the_frame_study_keeps_the_owners_exceptions_by_department(self):
+        for name in ('animator', 'keyframe', 'camera', 'animation', 'sound', 'render'):
+            text = self.run_kit('study', name)
+            self.assertNotIn('X47qsnRk6-E', text)
+            self.assertNotIn('mKVHhzm-r3A', text)
+            self.assertIn('7VSvU7R7Tto', text)
+        vfx = self.run_kit('study', 'vfx')
+        for marker in ('X47qsnRk6-E', 'mKVHhzm-r3A', 'VFX only'):
+            self.assertIn(marker, vfx)
+        self.assertNotIn('xgbGysAD3q0', vfx)
+        self.assertIn('too close', self.run_kit('study', 'camera', '--find', 'pan'))
+        self.assertIn('0:59', self.run_kit('study', 'camera', '--find', 'bait'))
+        self.assertIn('1:16', self.run_kit('study', 'camera', '--find', 'bait'))
+        self.assertIn('3:06', self.run_kit('study', 'keyframe', '--find', 'p23BP0caz_U'))
+        self.assertIn('0:51.34', self.run_kit('study', 'vfx', '--find', '7VSvU7R7Tto', '--frames'))
+        self.assertIn('original', self.run_kit('study', 'sound').lower())
+        self.assertIn('5 entries', self.run_kit('study', '--find', 'PLL7ItQyB9Zsg'))
+
+    def test_handoffs_do_not_dump_old_creative_rules_or_repeat_intake(self):
+        self.start()
+        for role in ('animator', 'vfx', 'sound', 'render'):
+            text = self.run_kit('open', role)
+            self.assertIn(f'kit.py study {role}', text)
+            self.assertNotIn('whether you may start', text)
+            self.assertNotIn('end your turn', text)
+            self.assertNotIn('No close-ups', text)
+        self.assertIn('3D', self.run_kit('open', 'vfx'))
 
     def test_many_chats_save_at_the_same_time(self):
         self.start()
@@ -715,7 +987,10 @@ class Kit(unittest.TestCase):
         self.run_kit('handoff', 'vfx', '--from', 'animator')
         self.ok('animator', 'scene 2 version 1')
         self.run_kit('handoff', 'vfx', '--from', 'animator')
-        text = self.run_kit('open', 'vfx')
+        before = self.kit.read()
+        self.assertIn('--scene', self.refused('open', 'vfx'))
+        self.assertEqual(before, self.kit.read())
+        text = self.run_kit('open', 'vfx', '--scene', '2')
         self.assertIn('# Handout: VFX, scene 2', text)
         self.assertIn('Another chat of this role has scene 1', text)
         self.assertRegex(text, r'scene 2\D')

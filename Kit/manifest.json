@@ -1,21 +1,29 @@
 {
- "version": 3,
- "made": "2027-01-01",
+ "version": 8,
+ "made": "2027-01-02",
  "files": {
-  "START HERE.md": "aedf2992b0ed7bace74b884c81c878b72910f1f774cbf5689b0155ef01e90485",
-  "AGENTS.md": "fdb29812614737bea56ec0ebb93697078a0f4c8c06b16516573abf77de562b6a",
+  "START HERE.md": "f328a7ea947e84223319a37c05f9123e2b7dbca5f287f58aacacb429d2102948",
+  "AGENTS.md": "dc57777fe2214ad752b878017a4783f9de7794e0d4fb851ed122a84ecd0a0776",
   "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+  "Kit/Craft.md": "e834adb884dd1e4550df7f08f8ee99bb264018d9aea20c021bb71bcf33b52738",
   "Kit/Software setup.md": "667b8deccd88effe53e60010730438b4b590def7d4b08e199f39d804c694d365",
   "Kit/Starting prompt.md": "6584a404ba9e12e696761776842f2231b1b5c12e2f5605a2e132d969a1c66b1a",
-  "Kit/carry.py": "3565707c2c8d367baf49a53c9c535d3d1c8885d9172d3318259a26afc4f51a9c",
-  "Kit/kit.py": "bba7de886c416e9ea80e5f91c4e79471b0cca0134db6435a84026c3d2b41c388",
+  "Kit/carry.py": "c2e919e0d4c1d1e3700722b44e80a615137b1ccb2262cbeb872f21b90d70ce2b",
+  "Kit/kit.py": "6507e895c760c875b89991fd672de7fcaeaf7757973e21592ef9ae558ea577cd",
   "Kit/learn.py": "70fba9da70f59d370621b849d5ce9354a04b0dfbaa443aba429df68fe26561f5",
+  "Kit/listen.py": "60baade2876cbd5729976b793e40245a517911be3ebbbe60af3fe8d76841ea0f",
+  "Kit/reference_match.py": "06006f4abf17d25aabde0b48df975e7caee7dbf5ddb3ff2ab7f63e6c11d42cc1",
+  "Kit/study.py": "93766267928c759f05aff06ab6637d03ef54f83bb375d3f1cc17591d35492a2a",
+  "Kit/sweep.py": "9f7eef8bea8093175a0f8aedb700c5d65dec666723b6a2b0b8117f0647ca2612",
   "Kit/test_carry.py": "e242efabd3b6c77a11aadfef940b2fa5b6d5724d0b5b417f7e0b81d3d6905833",
-  "Kit/test_kit.py": "e95c9d5da9d37f533d43424c87c2ffdda324501841901c1b70ee25e8e359d1cf",
-  "Kit/Roles/Animator Handout/Animation and Camera Rules.md": "74846891e746f38d47394240cef7ed8a8ad0df8ed84e6329d3791e9bb4307e5a",
-  "Kit/Roles/Animator Handout/START HERE.md": "943a38b4bc8ac8b11be2989966245ebbac08641e4c452091e75407e9e607e92f",
+  "Kit/test_departments.py": "db40ec993f5d248f74b5aa4e94ea864e8d1521869bcffd3e9d90ee6aba301c1c",
+  "Kit/test_kit.py": "23893fd5d2b1e5482e5058ebebb1e59b040d2f27f739137230935b84a5b7fba3",
+  "Kit/test_study.py": "b4387482e22f7f15b6b2e9e7616f772491a057622f04f9022b933fc38636a92a",
+  "Kit/test_sweep.py": "ad7661605ba540aaa2d4637cd9978df47665892d9af1a7af3d99e2f39aaeef1c",
+  "Kit/Roles/Animator Handout/Animation and Camera Rules.md": "3136f26b5ed9b7b29a46491c48bb6ba67b0d351b6654a228904821dd29d85c7d",
+  "Kit/Roles/Animator Handout/START HERE.md": "6bd131bee81dcc3c2dfe797ae7a7b9b8fd1723e6fe6a742ee0b28ad01c397358",
   "Kit/Roles/Animator Handout/Fight engine/Approved fight.blend": "0bc950dcc88ac1bacc27ac4e2f0cec6d1710fb67f0609ae153eca1d6e93a8e6e",
-  "Kit/Roles/Animator Handout/Fight engine/START HERE.md": "4a5d3a7ade98137953056af2e3173c021116877175c7489dc28cc7e6f5752695",
+  "Kit/Roles/Animator Handout/Fight engine/START HERE.md": "6224a463b351a85e2c862e14b4ea65b2f5d936ce92723c8b5446cb7a6fc83651",
   "Kit/Roles/Animator Handout/Fight engine/run.py": "cf0c01b7aa521e4721c23c5c015357230e1b851d4b589623dbc4500d02f68e06",
   "Kit/Roles/Animator Handout/Fight engine/settings.json": "4d18592a095f87d924f3d668ad8fb5a6ba9379b64b752d9b73bcec817ad9aff2",
   "Kit/Roles/Animator Handout/Fight engine/Engine/browser.cjs": "be7cc78304416963078145c0f943e05efe9b0f617d4f68e1bcf8bba4b15642fe",
@@ -48,13 +56,18 @@
   "Kit/Roles/Animator Handout/Fight engine/Videos/5 Build-up camera reference - test in Studio.mp4": "a1cb727877704c7fbec6d72e721f0186e9a579c9c129cd1a06febd2cdd60d5da",
   "Kit/Roles/Animator Handout/Films/1 Introduction and spell battle.mp4": "b5dc7cba1d346458258e9c3f27171de65700c5ed6aa7fe2bec01265da2567140",
   "Kit/Roles/Animator Handout/Films/2 Ending.mp4": "98e6a527664ae08e0cb5de065b21251cb9ae50caa9da1ab2795ee1a5d1b7f107",
+  "Kit/Roles/Animator Handout/Films/3 Test fight.mp4": "d2d0a84c06dbc92a4224ec4e4936e098b97c527c24f5346315951b33bcdb02de",
+  "Kit/Roles/Animator Handout/Films/4 Water ultimate.mp4": "fac6c500029934a2052454be2c4f8128f28bfb166742e998618b7ac99f678c22",
+  "Kit/Roles/Animator Handout/Films/5 Fire ultimate.mp4": "b3ea8f29a9fdc9daf58d5fbae48f2dd098dea19313f19f4ec71d8f19ff47dde7",
   "Kit/Roles/Animator Handout/Films/Charge reference.jpg": "8aef8aa6c8e086e44b005540d556b0aa85742c51fd2bc43c200c72845f90e282",
-  "Kit/Roles/Animator Handout/Library/Index.md": "75fe3f2efac3c864ed782ddfc87019432f97fb6bdea49a43fb531b1dbc049ddd",
-  "Kit/Roles/Animator Handout/Library/Lessons.md": "4924516dfdf108487c9a907a60bf48af186bd06a78411f2b400d4c14a3f35f16",
-  "Kit/Roles/Animator Handout/Library/lessons.json": "1109ce0bab7f5b7670d7c07f59b366fed15a0ff013a04262c38932caaad3337c",
+  "Kit/Roles/Animator Handout/Library/Index.md": "6b862531395ea33b9b7f035364d002d3ed29acdf40a249fdb3b7af7e675c2986",
+  "Kit/Roles/Animator Handout/Library/Lessons.md": "267e5e5fbd45a9469f928fee870a7d79bdb23ab70594bd8b8c8c22fe62f698e7",
+  "Kit/Roles/Animator Handout/Library/lessons.json": "6cb5666c9888711d667e33c45bf2d5e946224905ffbe5bf9266ed70db1064a72",
   "Kit/Roles/Animator Handout/Library/Inbox/README.md": "5e84625fa47127e8edd4101686024bf7ffeec7577ed0e2f2c4bd396e01bad3cc",
   "Kit/Roles/Animator Handout/Library/Studies/fern-and-stark-vs-luegner-and-linie/note.md": "cb138a87ec6e33bda66617fb0825cb0e8e1c8edb3b602e3e83dc9660e16b68a1",
   "Kit/Roles/Animator Handout/Library/Studies/fern-and-stark-vs-luegner-and-linie/study.json": "64165c366fc6e9462abeab52843db7efffea959572b69cb0fd4e3515471e1aca",
+  "Kit/Roles/Animator Handout/Library/Studies/fight-and-ultimate-references/note.md": "8c86273f50a0494f52936b168d0f1621d6c321c37c4686f52fba24939e04c743",
+  "Kit/Roles/Animator Handout/Library/Studies/fight-and-ultimate-references/study.json": "d0573413b7286de444d7aa67f91d779068168fddb9ae71f565be46abeef8617b",
   "Kit/Roles/Animator Handout/Library/Studies/frieren-and-fern-vs-clone/note.md": "952b4c55745466e977c136201f34edbc5dbfe062b0920c6f5a644c5d8d7a0849",
   "Kit/Roles/Animator Handout/Library/Studies/frieren-and-fern-vs-clone/study.json": "23a9892600ad14371f735bcfbcfee7c733d1a2aa31effe833879eb59e4f48c94",
   "Kit/Roles/Animator Handout/Library/Studies/nixon-vs-the-demon-king/note.md": "ff0ff0846c2ef7d2e1a09d976ea0c34460a5edfcc5e7e359a5f29619240ac4b3",
@@ -63,14 +76,14 @@
   "Kit/Roles/Animator Handout/Library/Studies/thalazydog-fast-fights/study.json": "197b3652e30f894bde6d698af1c204933976bc1f16aacad2d6b186da0bfec49f",
   "Kit/Roles/Animator Handout/Library/Studies/word-of-the-user/note.md": "56c0a7cab782b51bee130fae934289d6703836cbb3fb50175d063ef77f8f3b73",
   "Kit/Roles/Animator Handout/Library/Studies/word-of-the-user/study.json": "89b745a0ffc5b0ec604003b0fc35fb4677f64bb8f52a692e43c19432a9418fd0",
-  "Kit/Roles/Animator Handout/Notes/Animation scripts.md": "95f6def4e8803e9e02a2caf412aa7aba5b833cde3390f1e1b48e0fd55f23f6af",
+  "Kit/Roles/Animator Handout/Notes/Animation scripts.md": "11874f48fa750fbf8b9892a7c5b6b10dec1b10982d244ebf26919ce66361466b",
   "Kit/Roles/Animator Handout/Notes/Animation.md": "6846c939fef6a304a96478c029cbf87c7f43eb5c7986bfb1f0e5be9a607cbdcb",
   "Kit/Roles/Animator Handout/Notes/Camera.md": "3ba20448f39d48b8cf31ad6589f0243ce2a88d833fbb6cc2c375a764182163cb",
   "Kit/Roles/Animator Handout/Notes/Castle and forest, picture by picture.md": "0a322f947dc677d962bee804244d4fa60d3d068cda8fc801d5b238cd5d49859c",
   "Kit/Roles/Animator Handout/Notes/Clone fight, camera.md": "642efd94e75c13aea3513dac554aca1996497ae6f017941761a83805a155fce9",
   "Kit/Roles/Animator Handout/Notes/Clone fight, picture by picture.md": "6f8975a73d7aa8d818c92ff35074101dfac02313bb441fb41db8d8fc19c9df0f",
   "Kit/Roles/Animator Handout/Notes/Fast flying fight.md": "521a0bf2fc194478c41185d807c99d356a7db02c731337ae8879629f82732a5b",
-  "Kit/Roles/Animator Handout/Project scripts/README.md": "e3e7bf6a7292f00d98fd24bb3b81a81f0bd17b6a4d665e4da4a68abddd0d5832",
+  "Kit/Roles/Animator Handout/Project scripts/README.md": "c8716c95ebb37b9de0453410eafeded282aaa215bae22422324a11cc81fad971",
   "Kit/Roles/Animator Handout/Project scripts/1 General/BG1.py": "08b32799275dee6a46e530f9645030d9f9cb0ce24374658c5261fa1a734eede8",
   "Kit/Roles/Animator Handout/Project scripts/1 General/BG4.py": "3ee63c73611270251098725cf622f141603d1ffccf9d8d8e15ca715250c4ea6c",
   "Kit/Roles/Animator Handout/Project scripts/1 General/BG4fx.mjs": "1594833267656eb739a506a6e3c70cea09c5cb2c4ee03fe35773fb754969c7f3",
@@ -182,7 +195,46 @@
   "Kit/Roles/Animator Handout/Project scripts/4 Crowd and puppets/tint.py": "298a01cf6a8efa2cb1e6bb2abe685882c77686c6a746486f43ae8cedf0c6a72f",
   "Kit/Roles/Animator Handout/Project scripts/4 Crowd and puppets/townA.py": "86d4570ca3093e0b3dd4ceb8b51eb8ebd7f351c70c0839d5e4cad8b492558335",
   "Kit/Roles/Animator Handout/Project scripts/4 Crowd and puppets/wander.py": "0fee12abdaa01693fb96302d4959421145f9a4deeb900cc0e84810df4340d407",
-  "Kit/Roles/Animator Handout/Skills/anime-fight-style/RULES.md": "fce61dc7569c055bb5454a0bb344df6bd139b696c7cac04e2301479097d1d5c3",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/1 Test fight/Cue note.md": "65af1e6e36e93a5579f52ec1072e5ecb1546914dde08fb44dfd98d21f2298886",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/1 Test fight/bake.py": "096f1a5c5cee5075649b4a351a4d3d849c3a6b6ad672a00cb9436ff5ba97f062",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/1 Test fight/blend.py": "9e635193865c4d40aa711b06a95de3f9f320ea9dad824709afb1f2e1eee55079",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/1 Test fight/camera.py": "684eb8217fda08e7f2ffc265504bbc4e224d84a01d71e6cefe90a68fdf59e0f9",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/1 Test fight/check.py": "c15013ba53d6c720bab815a3b19c566614fdb7b16ad9f0863dc4b8f570d55b02",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/1 Test fight/cues.py": "7521cb602d77ab892435ba38a95fa4e9d2c9518f4c385da89dc89f7274a76dd9",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/1 Test fight/fight.py": "312f8b7b5f69491b81283b2bc9ffdeca930ed0b3dbc64d49dda07b8611eb0059",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/1 Test fight/frame.py": "873911ea01796b73ac7abeb23d5610324cb4ec4b1a737b2790314ddb367dcaa5",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/1 Test fight/go.sh": "96b4335136151042f01336764021262b0b8d68a5504aa73ab42aa525215d0fab",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/1 Test fight/report.py": "2a159d1956dfa6729c3e2841b46691b3cf16403a41b1272327166a1a5f3dbae1",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/1 Test fight/view.mjs": "db5fde2ae29c0fb530784f20ecff10f06a6f893c97b70d796edcf07ec11bccdb",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/2 Water ultimate/Cue note.md": "4e374aaa0ba6d0972b160d5decb742329a8c754817a1ae6832545b804106f1b1",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/2 Water ultimate/Placeholders to replace.jpg": "cc2924650823348af4a2f3c4a8cd78dcadfafb7affcdaf97641f7e534ad50430",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/2 Water ultimate/bake.py": "eb94b0ffaf9b19558c48de9e28e99f3f0bb3aefdb5f4174af72f0f01d43fb10d",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/2 Water ultimate/blend.py": "8b505b99688c0d8b34c26c104d3fee075aa38e6c200007743f7a990122b30118",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/2 Water ultimate/check.py": "337c8253741b534d55ee28a5753d1f96b42ca1a448e76458bb9977d13fa4e610",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/2 Water ultimate/go.sh": "d88ba2a82a30d5d446c83f695bb7c006f94c4d8d2f8a7f1937c679a2829de255",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/2 Water ultimate/label.py": "1344185f99324a50eb6248ae0f3aa1d3e390313f81382b62c2be4854e1f32567",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/2 Water ultimate/mark.py": "a216e78fe51611b433bf0c82e13e915c328358fe149dfa951157f54f932bb8b1",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/2 Water ultimate/marks.json": "09be4b1e65a16633362aa79cd7d655892a0163448fe72a883272ce742d067df8",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/2 Water ultimate/ult.py": "c3be06b43c561db3a8776b0a0ea5de39cd504cfd11c508f6e9636ae56cca735a",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/2 Water ultimate/view.mjs": "9620d17f69c9d45a01fb65878242db9b6ac01a80725b4babce24841ffbda4414",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/3 Fire ultimate/Cue note.md": "af6683c2697eff1d6cd584a8379595acea8364ed9519b115efef8dda5cd12ce5",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/3 Fire ultimate/Placeholders to replace.jpg": "ca92da9ccf3619eb0fb68838467f9b617e8b3635e27a28d3976595703857a288",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/3 Fire ultimate/bake.py": "49d2bd44f73750cf1c642239ecdf2486caf4065ad617704e4f30469f5df95b73",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/3 Fire ultimate/blend.py": "52c5081297885a2a9283d3b714dcc3a5046c003810b5a6b715a8994531336bbc",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/3 Fire ultimate/check.py": "52fa27c2a49fd17c1da9d7efc24fd9896c8142e8b81889642d0bc22075937f70",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/3 Fire ultimate/go.sh": "d88ba2a82a30d5d446c83f695bb7c006f94c4d8d2f8a7f1937c679a2829de255",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/3 Fire ultimate/label.py": "5b83a073796a8ed4736622a36fd6a25e5acad8b0ffc39183e52e99245fe35e57",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/3 Fire ultimate/mark.py": "c7054d99e61c064feb9eb5821d782b528e5061bfd58d4e3d5be64192d6710ec3",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/3 Fire ultimate/marks.json": "4f622870619061f980a0ce399dd55910b78ca94cdc6f1e50ed39a81ae4fbd786",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/3 Fire ultimate/ult.py": "8881bcf83a4b917b1bc8bb174acc2f15e48c7b06b48018fba86d86a840ea0b35",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/3 Fire ultimate/view.mjs": "134d6f3b49fecb4487db315638958e01ad46a227903776fd9b39d678357d4293",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/Shared/boxes.json": "3a3a0962c6c94be7e3eff18eb8de870d162af1ef88c08898964fc98b4af309f1",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/Shared/draw.cjs": "55c849008031a3749060dd60476be7954c47cacfcd05a11fbf081d3601863a74",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/Shared/engine.py": "91cf6ca1c1d477328de5a44c1318fc61cc67fdd16872ff3b50771f168c5c27d0",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/Shared/sheet.py": "08bb4e2b5be1c7ef0832b13baa71f217fcc773d13fa54ba6140ec9bf34757eac",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/Shared/view.html": "7aca07470c955ccdc639ae0dbac7a7d4010f63596a757b95470c16883d369de0",
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/Shared/wait.sh": "ba39aefe4f1956fb9d1e0a2ac87d74ab570ed1e65ecba352d0df6297cd6538e5",
+  "Kit/Roles/Animator Handout/Skills/anime-fight-style/RULES.md": "706dfdb24ebe5582d592c1ca05fcfbc0b71ffb34fa8145362163e38deda70c2d",
   "Kit/Roles/Animator Handout/Skills/anime-fight-style/SKILL.md": "6cebbe58c8eb9db600e3f607a3f2491f88b3ef2eaa67a7ccafd12e6b4aae762d",
   "Kit/Roles/Animator Handout/Skills/anime-fight-style/tools/camera_check.py": "2677dc53d2c2e83b64fb4c8868e701dce43f4e2ab371f48dbef339047119522e",
   "Kit/Roles/Animator Handout/Skills/fast-flying-fight/RECIPES.md": "cec0d3b2a60d81c4797d68aba992d5d1e5f6f7ed9d2c0800a16ef6c2612931f3",
@@ -201,8 +253,8 @@
   "Kit/Roles/Animator Handout/Skills/fast-flying-fight/tools/reel_sheet.js": "d898ce2dc50ce44ef8eddd9f70fe37a100fbe952b5d071d8f02d22dc7024a262",
   "Kit/Roles/Battle Sound Handout/AGENTS.md": "6426ab7dc216169d1255a1c34f8ab9c087e3020c103f4b35b7cd0097f4c10f20",
   "Kit/Roles/Battle Sound Handout/CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
-  "Kit/Roles/Battle Sound Handout/START HERE.md": "16110b3d30a10c94663571cedbc0a8678c79269d0f73f2df22389f024332e86c",
-  "Kit/Roles/Battle Sound Handout/battle-sound-design/SKILL.md": "f920c7b057b16ac291050a937ce979a282e90be12668ccf61485e5c2e15f723f",
+  "Kit/Roles/Battle Sound Handout/START HERE.md": "ed3a22c711c8469d342cca27128e9e65b0d1f6de914dd025a644e782c1187fbd",
+  "Kit/Roles/Battle Sound Handout/battle-sound-design/SKILL.md": "7838933c1d3b76d8a431b2b3e6be53ca8d3e2637141bbc88a5a9cd786114d8b7",
   "Kit/Roles/Battle Sound Handout/battle-sound-design/bank/CREDITS.md": "2902ad4470c9a74488de04e9d13bae31fcd32631c45d67771c588705bbcb2a2a",
   "Kit/Roles/Battle Sound Handout/battle-sound-design/bank/mixed/bell_01.ogg": "b29cf8f3885eb2a266a16455227288dd3e004ea0414d2823b1a8677915f862d1",
   "Kit/Roles/Battle Sound Handout/battle-sound-design/bank/mixed/bell_02.ogg": "ea47ae29d3fe87c82414881084cf5dfa4a0a43c6def7437fcafbc21ffbf3ec72",
@@ -521,7 +573,7 @@
   "Kit/Roles/Battle Sound Handout/battle-sound-design/scripts/test_build.py": "3b995526572bd9f09156de0c14391af1e0837845b4e51d09da32e0382658c2f3",
   "Kit/Roles/Battle Sound Handout/battle-sound-design/scripts/test_learn.py": "03e109e8641d86d0f37db292e9fc8b270f79dcbc66fbb188108a680dddd5d506",
   "Kit/Roles/Battle Sound Handout/battle-sound-design/scripts/textscan.py": "71d3d1f78e7c65b8f346d08a2edd2a6815b8f943334564ae7d6a2b8edc5a6140",
-  "Kit/Roles/Character Design Handout/START HERE.md": "3a939fa69b1f6b4b8d6f31f2fa5236799e23793b8bd7228c6b5b4ea25c36785e",
+  "Kit/Roles/Character Design Handout/START HERE.md": "9c3e7e3a6d5136db2bc4a1a98d7c153220947eac8825b741f4bf789569d3815a",
   "Kit/Roles/Character Design Handout/Library/Index.md": "d79b7d404d55f5ab2d78af0733e4ddf4674d8e83dd34f9021a71b5f8b1fc56bf",
   "Kit/Roles/Character Design Handout/Library/Lessons.md": "1ec00da8772c6a72e6ab48ec6c63befa11d49aaa8f6c71240c2b0999b53706cc",
   "Kit/Roles/Character Design Handout/Library/Rules.md": "9705d62576b1f082a3e86a785e830f729bbbc58e06d8ae43006c42d4bb5f5e5a",
@@ -548,10 +600,10 @@
   "Kit/Roles/Director Handout/Library/Inbox/README.md": "d147b857f227b6aeb254969e47e2e85772e7623ec4d6191c3c33c64c2eca74dd",
   "Kit/Roles/Director Handout/Library/Studies/word-of-the-user/note.md": "56c0a7cab782b51bee130fae934289d6703836cbb3fb50175d063ef77f8f3b73",
   "Kit/Roles/Director Handout/Library/Studies/word-of-the-user/study.json": "89b745a0ffc5b0ec604003b0fc35fb4677f64bb8f52a692e43c19432a9418fd0",
-  "Kit/Roles/Render Agent Handout/AGENTS.md": "01bfac8a783809a0d7742f8730121aea8846b900f1540a7db7ffa86e790a6979",
+  "Kit/Roles/Render Agent Handout/AGENTS.md": "0a435721c7094143066eab76dcb88afc08c86a722292eec3ddb39c51650906ea",
   "Kit/Roles/Render Agent Handout/CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
   "Kit/Roles/Render Agent Handout/LESSONS.md": "7760d3546ad0559ba770702a38c9b4e952b5c827c67b1e06d2a449fa5784c651",
-  "Kit/Roles/Render Agent Handout/START HERE.md": "c162eadc6db79520d5814f7a83f64a17b2517d4231632b3845619701166f6096",
+  "Kit/Roles/Render Agent Handout/START HERE.md": "e0399eb3ff0a8ef762a835e2bb081d6b0b2f959711af318ecb6463db1136e6d3",
   "Kit/Roles/Render Agent Handout/join.py": "b505857b5b30854bb2c907f41b95dcbc6cbaf69f10f3e6b74096ba42c8862f8e",
   "Kit/Roles/Render Agent Handout/lessons.json": "ac39c68d0b04884bcccf3397f0058fb0c0b1b98105d1a4da737ae95ece72e397",
   "Kit/Roles/Render Agent Handout/look.py": "4a3ae5555b6fef09718218c334c6a862334e2fe00b7553a815f4a76c48f1552a",
@@ -617,7 +669,7 @@
   "Kit/Roles/Render Agent Handout/examples/wildfire-001/source/04 Femme - First seal.jpg": "06170ae50d229ac73b413bdb6b5783c9ce9d9f72c52e74c3c0c6dc57c7573c8e",
   "Kit/Roles/Render Agent Handout/examples/wildfire-001/source/05 Femme - Rose seal.jpg": "91059219b7072ec3a10e7b2912ce88d4f96130ba344a4f1aade7ee82125f267a",
   "Kit/Roles/Render Agent Handout/kit/moonrise.glsl": "399f1c7fc1662b4dbd867ac0b586fadfc3e55c862322074f4f1c12073d88b5e2",
-  "Kit/Roles/Render Agent Handout/kit/recipe.md": "e19fbffad45eb30b0acf8e8bc7ead5bd19b30a88688c56ec3539f0a25cbd67e0",
+  "Kit/Roles/Render Agent Handout/kit/recipe.md": "89347eb10011f07ca8c752d3c827187bdfdb7a7e0810bc4f4edd30cc95da1b78",
   "Kit/Roles/Render Agent Handout/kit/soft-lines.ffgraph": "fe2d55c574f18b9e07deec3fc559fb8d1c6034bdb40ab71b5d1783b5998526ee",
   "Kit/Roles/Render Agent Handout/kit/wave.py": "861a57387835bdd35c8d3017d3a9f27972d32fb7c4c48dfff0e4b692a4b8c964",
   "Kit/Roles/Render Agent Handout/kit/pictures/before-after characters.jpg": "2faa8f7e6f286a4ca38d57e75626c3866c30fbd17031b60aff06484858ee6592",
@@ -639,14 +691,14 @@
   "Kit/Roles/Render Agent Handout/styles/wildfire/shaders/cinderlight.glsl": "2d6d13007bf96594edfff732fba9967a8746383f003b78dbb09f49dbdad7a790",
   "Kit/Roles/Render Agent Handout/styles/wildfire/shaders/combustion.glsl": "5c1cb63896721a6baba106b334777c7ca8582be58c1cbd53ba3be84163fdb0b2",
   "Kit/Roles/Render Agent Handout/styles/wildfire/shaders/pressure.glsl": "12a9de83008fdb23d9b803a952ba671400b718bdcc4f1d1d006fc8d897a5c975",
-  "Kit/Roles/VFX Agent Handout/START HERE.md": "68eeedaebf889f2c2c947710b39604b4137b749249a360c42f742ec194eb4e54",
+  "Kit/Roles/VFX Agent Handout/START HERE.md": "d88c5a190f7c48bfb3e40e86c4bea742d948e7cd5fbdf6d2614d71ebba5f3761",
   "Kit/Roles/VFX Agent Handout/install.py": "2e5f79fac985792eeb76f2432bca7e7d363aebf452009d86a989d88a49748143",
   "Kit/Roles/VFX Agent Handout/Library/Casters.md": "975ef43475a0cae898bcede78d591feea0f0c05f5e7c6a29916d22b14f0d7de7",
   "Kit/Roles/VFX Agent Handout/Library/Defects.md": "717cdd8a0f07e715268b42b87b6dba7340f333adf86962209c60f44106498d28",
-  "Kit/Roles/VFX Agent Handout/Library/Index.md": "9988362991ff739b3acf329318e145f9caee256599a08d367c45bc910b21f617",
-  "Kit/Roles/VFX Agent Handout/Library/Lessons.md": "66859e6b425a917a37b50466f921ac3e5c6011816b866bd4c03cfdcce3272c50",
-  "Kit/Roles/VFX Agent Handout/Library/Rules.md": "52f906a96dec07246b7c37fcd5c008e309d0a182aff0d5f4148d63b6578300ac",
-  "Kit/Roles/VFX Agent Handout/Library/lessons.json": "0290446f0669d2cdd31b212d73120be36e3772d4be3192c1d6c7536c12192128",
+  "Kit/Roles/VFX Agent Handout/Library/Index.md": "21b4173f6595be7068fe31f0271b925517da3ca8c31113c4067ce2a5d36fc8b6",
+  "Kit/Roles/VFX Agent Handout/Library/Lessons.md": "2219b5440584ecc88846aefa391d9e64929fe7e49dda5a8651d20be5cfc09066",
+  "Kit/Roles/VFX Agent Handout/Library/Rules.md": "01f70665bf0977b13fbc454d6928498126b5637142eb171d60eb1c451ddbfc88",
+  "Kit/Roles/VFX Agent Handout/Library/lessons.json": "858c60d7c57c1025a97762b73a1ae3e88a015258ca223d518bcaea80fb1e30ab",
   "Kit/Roles/VFX Agent Handout/Library/Comparisons/explosion-beam-1.75s vs last-light-battle-100.95s.jpg": "6047838c29fb66bfa5f97b35622f16461ae1f4fdeb99c5d7b5191cb16f52c7c3",
   "Kit/Roles/VFX Agent Handout/Library/Comparisons/explosion-beam-1.75s vs last-light-battle-100.95s.md": "f8cc5ad148f69d27b559d94f2a9fa7a3bd844fc20b13a7153efbc3b22b5e4986",
   "Kit/Roles/VFX Agent Handout/Library/Inbox/README.md": "253808e18a7fb453bae8bc02272d8260d467edd99fc88b22e50c071ea28d30fe",
@@ -683,9 +735,14 @@
   "Kit/Roles/VFX Agent Handout/Library/Studies/last-light-battle/note.md": "60afabf5c9e78615fbe3283ad32cb12efac456e12b212fcc58d9592dacca6afc",
   "Kit/Roles/VFX Agent Handout/Library/Studies/last-light-battle/overview.jpg": "3b56ede39528909b9dd079da34d3c276bf8ca374655a1293935042d419ff6969",
   "Kit/Roles/VFX Agent Handout/Library/Studies/last-light-battle/study.json": "fbb5049db7aa1f335cc531fecbbfc13771028a591a7135804c795b0b65f62471",
+  "Kit/Roles/VFX Agent Handout/Library/Studies/nineteen-ultimate-effects/note.md": "5983cace407b344c1edcc511d90186c24f91681736d6628d2ae2fde8b75b959a",
+  "Kit/Roles/VFX Agent Handout/Library/Studies/nineteen-ultimate-effects/overview.jpg": "e6472cc5a85bb96832be6d240b96f1638b389a65c0d5aa0068b2450209bdf53d",
+  "Kit/Roles/VFX Agent Handout/Library/Studies/nineteen-ultimate-effects/study.json": "3d5809da4d46f2c0a1515bc6c6234b6fb7e92bc75f579a6ac24a871b1d837add",
   "Kit/Roles/VFX Agent Handout/Library/Studies/thalazydog-fast-fights/note.md": "15fa7ddd6d816a307f83e21915a3af0cd51080c6021146456c95ab9285a104d6",
   "Kit/Roles/VFX Agent Handout/Library/Studies/thalazydog-fast-fights/study.json": "76236a445e8bb06c5c506faa0c83863744d72fe51e9f610fce584e89e331d8e3",
-  "Kit/Roles/VFX Agent Handout/skill/vfx-agent/SKILL.md": "43980351ca670174a78ea0d0aeb4a1c29cc9e9abeddd51eb3b23bf3e65df5882",
+  "Kit/Roles/VFX Agent Handout/Library/Studies/word-of-the-user/note.md": "56c0a7cab782b51bee130fae934289d6703836cbb3fb50175d063ef77f8f3b73",
+  "Kit/Roles/VFX Agent Handout/Library/Studies/word-of-the-user/study.json": "167f9037435567cfb34027f73d4f7a376dd251fd9587683874215b3f82b39df6",
+  "Kit/Roles/VFX Agent Handout/skill/vfx-agent/SKILL.md": "976cb682460a5a2e9b801530a7beb5f88daa9cc359f9442015b4251b12155011",
   "Kit/Roles/VFX Agent Handout/skill/vfx-agent/agents/openai.yaml": "d39868d8ccfb0d877f4432544e4b15ea5f889e6fe12baa98c48e049f76930f6d",
   "Kit/Roles/VFX Agent Handout/skill/vfx-agent/assets/moonrise.glsl": "399f1c7fc1662b4dbd867ac0b586fadfc3e55c862322074f4f1c12073d88b5e2",
   "Kit/Roles/VFX Agent Handout/skill/vfx-agent/assets/soft-lines.ffgraph": "fe2d55c574f18b9e07deec3fc559fb8d1c6034bdb40ab71b5d1783b5998526ee",
@@ -701,7 +758,7 @@
   "Kit/Roles/VFX Agent Handout/skill/vfx-agent/scripts/learn.py": "337235e43e4a1dc369d8e36320dcf44f5350f94766c0f6fc8f0d9ce8fd501b75",
   "Kit/Roles/VFX Agent Handout/skill/vfx-agent/scripts/reel_sheet.js": "d898ce2dc50ce44ef8eddd9f70fe37a100fbe952b5d071d8f02d22dc7024a262",
   "Kit/Roles/VFX Agent Handout/skill/vfx-agent/scripts/wave.py": "861a57387835bdd35c8d3017d3a9f27972d32fb7c4c48dfff0e4b692a4b8c964",
-  "Kit/Roles/World Building Handout/START HERE.md": "5fc119d3d7f039ac14cf33e7c750330bbe7535a02267e85c39ecfed18554537f",
+  "Kit/Roles/World Building Handout/START HERE.md": "a501159adea8b862cab1f4f600ba71255d37c5118396efc6f99d4a26b9232996",
   "Kit/Roles/World Building Handout/Library/Index.md": "d79b7d404d55f5ab2d78af0733e4ddf4674d8e83dd34f9021a71b5f8b1fc56bf",
   "Kit/Roles/World Building Handout/Library/Lessons.md": "742a056492a5051b5772a67fee71acd01683392e9fb6e737071c98497a4332af",
   "Kit/Roles/World Building Handout/Library/Rules.md": "2ef149ad50c335d546875994b8279e3f1a9f2624e9c7412d17808c6bf16d2876",
@@ -713,31 +770,332 @@
   "Kit/Roles/World Building Handout/References/Finding assets.md": "ab1a26fb8448d58e4a3b3f2ee1cb9d1595358fd20056961ccc307bec716af462",
   "Kit/Roles/World Building Handout/References/Frame analysis.md": "79610ca1955d44435a07fed88efa398f69ed733d1122fbd213f2a8d3ebe89500",
   "Kit/Roles/World Building Handout/Tools/board.py": "6eddd4209a674f50052cd12f2a7b00fc9751b6e72a337e4f0807a3be42cf2c2b",
+  "Kit/Studies/Departments.md": "0fba84b551a7b9cbb2582541a2813df64c78f471c6d2813125074a846a48db36",
+  "Kit/Studies/Frame analysis.html": "8aacb502b55d0da49e610bba4fbfe4dd06120c37a9c5d5c655267adaec5f17ea",
+  "Kit/Studies/Sound review.md": "a501acca0054f3b0dba0de7e70468eab54d0fd616acfb4aaa7669f28aa040a3f",
+  "Kit/Studies/Visual review.md": "2ef192e9ac0e73e48cb3f4d15564a3f401f4adf6ae998174b3e43812bf1f1445",
+  "Kit/Studies/frames.json": "f2bfb211bc74b0dafc275b840964f61eaed5ee47a084928ae289ca89d711da16",
+  "Kit/Studies/match.json": "0e155219f687cc6c6b5ee30beb15ae71fa37db37ec622ff5d54a2deb7688bcb9",
+  "Kit/Studies/probes.json": "82dc648915eee9ea6346ef7d69cbcdeb35aaf6ed448439653ffa9367609dea74",
+  "Kit/Studies/queries.json": "42a6e928dfb9ee5c3f25caa6315a7144ec98ae6087c58e0818ebddd26139ad24",
+  "Kit/Studies/reader.template": "02d3d566cfbaf3e945279b93fbb17ecea4cead11f73b811325ded881e04060db",
+  "Kit/Studies/sampling.json": "3923535408c3461244c8dccca80373f201d45a6329a4298297c153c1a8c85251",
+  "Kit/Studies/train_sampling.py": "c3d1f38ca86f33aee4025e59ee88122fd038fe917584639f85f5b252d4e7005a",
   ".claude/settings.json": "dec7df545bac2bf77133db0ffba65d8c26a4df7e49dd0a04054005815604abc0"
  },
  "older": {
   "START HERE.md": [
-   "63e0efef4cb681ab62139480d23a6bdcb81381d5205a5795612dad5bab6cf4bd"
+   "63e0efef4cb681ab62139480d23a6bdcb81381d5205a5795612dad5bab6cf4bd",
+   "aedf2992b0ed7bace74b884c81c878b72910f1f774cbf5689b0155ef01e90485",
+   "2aaf99a7e2c1548102bc5244081596917a8e4288c35f5bc0839d9ed88befc2ad"
   ],
   "AGENTS.md": [
-   "3654d4c4a03d693e076efaa8be9e14ee2487659f08d8921517c6ce13f46c9700"
+   "3654d4c4a03d693e076efaa8be9e14ee2487659f08d8921517c6ce13f46c9700",
+   "fdb29812614737bea56ec0ebb93697078a0f4c8c06b16516573abf77de562b6a"
   ],
   "Kit/carry.py": [
-   "df8606916aadd578bc20e865846d2904c78583a6ebb8a66a879102969ebcd441"
+   "df8606916aadd578bc20e865846d2904c78583a6ebb8a66a879102969ebcd441",
+   "3565707c2c8d367baf49a53c9c535d3d1c8885d9172d3318259a26afc4f51a9c"
   ],
   "Kit/kit.py": [
-   "4e34a896ae6987634caf6f819a40fe4a0c4ddb3f75a25d389078919657758da6"
+   "4e34a896ae6987634caf6f819a40fe4a0c4ddb3f75a25d389078919657758da6",
+   "bba7de886c416e9ea80e5f91c4e79471b0cca0134db6435a84026c3d2b41c388",
+   "0a8130c8a67d33e297ad680ec4fd5199b9f354bea31a4982d249612ee12d4f30",
+   "e1f2f99a251f0b87f37af07d3f06f231dcc6c21ea93380e3f1e64f0b38ec015c",
+   "c7369ea0bf3ae0a89bde8e8950e1826001a02ec6d1809d16edb9821e4f3dda11"
   ],
   "Kit/test_carry.py": [
    "c0920456ffc3d57d6366a88bec8f5648f0022bd7afe8e6284602d6848f14322a"
   ],
   "Kit/test_kit.py": [
-   "a0d0db68c33f99e179c37921b8cc34d4725663680fbb631392b83f3bc211524d"
+   "a0d0db68c33f99e179c37921b8cc34d4725663680fbb631392b83f3bc211524d",
+   "e95c9d5da9d37f533d43424c87c2ffdda324501841901c1b70ee25e8e359d1cf",
+   "e346112c92354db46ff3847cfd95a57a153e67af96e606e2bf154d3c3f0dab73",
+   "1ddc224683cab681655f932fea42a3bc73055a9a7522810046a84762e9ae3de1",
+   "a9a220e75371e86387c4d2da56f8295be92eba5177bb2e9678ec2f6a5f5eac75"
   ],
   "Kit/Roles/Director Handout/START HERE.md": [
    "a6f6ebc598fc45d1bc6c486b36a3ea39f505eb6fa4b042dd0ec3d38d1e31530b"
   ],
   ".claude/settings.json": [
+   null
+  ],
+  "Kit/Roles/Battle Sound Handout/START HERE.md": [
+   "16110b3d30a10c94663571cedbc0a8678c79269d0f73f2df22389f024332e86c",
+   "23f529ccc1dff82b87b093d2b1b1682edb96df16f5a93e4e975f152c41830f00"
+  ],
+  "Kit/Roles/Battle Sound Handout/battle-sound-design/SKILL.md": [
+   "f920c7b057b16ac291050a937ce979a282e90be12668ccf61485e5c2e15f723f"
+  ],
+  "Kit/Roles/Character Design Handout/START HERE.md": [
+   "3a939fa69b1f6b4b8d6f31f2fa5236799e23793b8bd7228c6b5b4ea25c36785e"
+  ],
+  "Kit/Roles/Render Agent Handout/AGENTS.md": [
+   "01bfac8a783809a0d7742f8730121aea8846b900f1540a7db7ffa86e790a6979"
+  ],
+  "Kit/Roles/Render Agent Handout/START HERE.md": [
+   "c162eadc6db79520d5814f7a83f64a17b2517d4231632b3845619701166f6096"
+  ],
+  "Kit/Roles/VFX Agent Handout/START HERE.md": [
+   "68eeedaebf889f2c2c947710b39604b4137b749249a360c42f742ec194eb4e54",
+   "5068b5fdca715319af160d643d26e0d1664bfd7b7d43353188c75cfedfdd35b2"
+  ],
+  "Kit/Roles/VFX Agent Handout/skill/vfx-agent/SKILL.md": [
+   "43980351ca670174a78ea0d0aeb4a1c29cc9e9abeddd51eb3b23bf3e65df5882"
+  ],
+  "Kit/Roles/World Building Handout/START HERE.md": [
+   "5fc119d3d7f039ac14cf33e7c750330bbe7535a02267e85c39ecfed18554537f"
+  ],
+  "Kit/Craft.md": [
+   null,
+   "3b129eafbf80acfa3d546190c66471dd291d67d3a299a434dea0d2de3f811e7c"
+  ],
+  "Kit/study.py": [
+   null,
+   "f14f41385b91423327871d74dac15c75d5f50a2f015618d0e87bf49062a45cd9"
+  ],
+  "Kit/sweep.py": [
+   null
+  ],
+  "Kit/test_study.py": [
+   null
+  ],
+  "Kit/test_sweep.py": [
+   null
+  ],
+  "Kit/Studies/Frame analysis.html": [
+   null,
+   "09602d5a2c227c25911a594616fbf5f552eef6e67cb356b0e7acf7d4b849110f"
+  ],
+  "Kit/Studies/Visual review.md": [
+   null,
+   "73341eea828c17f7959735d524df24f999e51a18f9512608d98a9fe789189643"
+  ],
+  "Kit/Studies/frames.json": [
+   null,
+   "54428223beb24cd4b5709769358b2da34e9fa151cec353a6bf903ec37f84eb68"
+  ],
+  "Kit/Studies/reader.template": [
+   null,
+   "e664e65c5dbbb03fdb8fb6a743f9b2943bfa4a1e420732738b045f0a6c8811d2"
+  ],
+  "Kit/Studies/sampling.json": [
+   null
+  ],
+  "Kit/Studies/train_sampling.py": [
+   null
+  ],
+  "Kit/listen.py": [
+   null
+  ],
+  "Kit/reference_match.py": [
+   null
+  ],
+  "Kit/test_departments.py": [
+   null
+  ],
+  "Kit/Studies/Departments.md": [
+   null
+  ],
+  "Kit/Studies/Sound review.md": [
+   null
+  ],
+  "Kit/Studies/match.json": [
+   null
+  ],
+  "Kit/Studies/probes.json": [
+   null
+  ],
+  "Kit/Studies/queries.json": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Animation and Camera Rules.md": [
+   "74846891e746f38d47394240cef7ed8a8ad0df8ed84e6329d3791e9bb4307e5a"
+  ],
+  "Kit/Roles/Animator Handout/START HERE.md": [
+   "943a38b4bc8ac8b11be2989966245ebbac08641e4c452091e75407e9e607e92f"
+  ],
+  "Kit/Roles/Animator Handout/Fight engine/START HERE.md": [
+   "4a5d3a7ade98137953056af2e3173c021116877175c7489dc28cc7e6f5752695"
+  ],
+  "Kit/Roles/Animator Handout/Library/Index.md": [
+   "75fe3f2efac3c864ed782ddfc87019432f97fb6bdea49a43fb531b1dbc049ddd"
+  ],
+  "Kit/Roles/Animator Handout/Library/Lessons.md": [
+   "4924516dfdf108487c9a907a60bf48af186bd06a78411f2b400d4c14a3f35f16"
+  ],
+  "Kit/Roles/Animator Handout/Library/lessons.json": [
+   "1109ce0bab7f5b7670d7c07f59b366fed15a0ff013a04262c38932caaad3337c"
+  ],
+  "Kit/Roles/Animator Handout/Notes/Animation scripts.md": [
+   "95f6def4e8803e9e02a2caf412aa7aba5b833cde3390f1e1b48e0fd55f23f6af"
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/README.md": [
+   "e3e7bf6a7292f00d98fd24bb3b81a81f0bd17b6a4d665e4da4a68abddd0d5832"
+  ],
+  "Kit/Roles/Animator Handout/Skills/anime-fight-style/RULES.md": [
+   "fce61dc7569c055bb5454a0bb344df6bd139b696c7cac04e2301479097d1d5c3"
+  ],
+  "Kit/Roles/Render Agent Handout/kit/recipe.md": [
+   "e19fbffad45eb30b0acf8e8bc7ead5bd19b30a88688c56ec3539f0a25cbd67e0"
+  ],
+  "Kit/Roles/VFX Agent Handout/Library/Index.md": [
+   "9988362991ff739b3acf329318e145f9caee256599a08d367c45bc910b21f617"
+  ],
+  "Kit/Roles/VFX Agent Handout/Library/Lessons.md": [
+   "66859e6b425a917a37b50466f921ac3e5c6011816b866bd4c03cfdcce3272c50"
+  ],
+  "Kit/Roles/VFX Agent Handout/Library/Rules.md": [
+   "52f906a96dec07246b7c37fcd5c008e309d0a182aff0d5f4148d63b6578300ac"
+  ],
+  "Kit/Roles/VFX Agent Handout/Library/lessons.json": [
+   "0290446f0669d2cdd31b212d73120be36e3772d4be3192c1d6c7536c12192128"
+  ],
+  "Kit/Roles/Animator Handout/Films/3 Test fight.mp4": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Films/4 Water ultimate.mp4": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Films/5 Fire ultimate.mp4": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Library/Studies/fight-and-ultimate-references/note.md": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Library/Studies/fight-and-ultimate-references/study.json": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/1 Test fight/Cue note.md": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/1 Test fight/bake.py": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/1 Test fight/blend.py": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/1 Test fight/camera.py": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/1 Test fight/check.py": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/1 Test fight/cues.py": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/1 Test fight/fight.py": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/1 Test fight/frame.py": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/1 Test fight/go.sh": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/1 Test fight/report.py": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/1 Test fight/view.mjs": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/2 Water ultimate/Cue note.md": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/2 Water ultimate/Placeholders to replace.jpg": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/2 Water ultimate/bake.py": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/2 Water ultimate/blend.py": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/2 Water ultimate/check.py": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/2 Water ultimate/go.sh": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/2 Water ultimate/label.py": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/2 Water ultimate/mark.py": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/2 Water ultimate/marks.json": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/2 Water ultimate/ult.py": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/2 Water ultimate/view.mjs": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/3 Fire ultimate/Cue note.md": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/3 Fire ultimate/Placeholders to replace.jpg": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/3 Fire ultimate/bake.py": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/3 Fire ultimate/blend.py": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/3 Fire ultimate/check.py": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/3 Fire ultimate/go.sh": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/3 Fire ultimate/label.py": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/3 Fire ultimate/mark.py": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/3 Fire ultimate/marks.json": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/3 Fire ultimate/ult.py": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/3 Fire ultimate/view.mjs": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/Shared/boxes.json": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/Shared/draw.cjs": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/Shared/engine.py": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/Shared/sheet.py": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/Shared/view.html": [
+   null
+  ],
+  "Kit/Roles/Animator Handout/Project scripts/5 Test fight and ultimates/Shared/wait.sh": [
+   null
+  ],
+  "Kit/Roles/VFX Agent Handout/Library/Studies/nineteen-ultimate-effects/note.md": [
+   null
+  ],
+  "Kit/Roles/VFX Agent Handout/Library/Studies/nineteen-ultimate-effects/overview.jpg": [
+   null
+  ],
+  "Kit/Roles/VFX Agent Handout/Library/Studies/nineteen-ultimate-effects/study.json": [
+   null
+  ],
+  "Kit/Roles/VFX Agent Handout/Library/Studies/word-of-the-user/note.md": [
+   null
+  ],
+  "Kit/Roles/VFX Agent Handout/Library/Studies/word-of-the-user/study.json": [
    null
   ]
  }

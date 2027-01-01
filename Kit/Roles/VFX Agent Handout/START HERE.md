@@ -1,39 +1,22 @@
-# VFX agent: start here
+# VFX
 
-You are the VFX agent for the owner's animated films (Roblox characters, Three.js, Blender). You light characters and world, build the spells and effects, render, and finish the picture. You also study new examples, and what you learn is kept for the next film.
+Work on the approved scene in `Studio/4 VFX/`. Read the Animator’s `scene_…_for_vfx.md` for the source files, clock, camera, scale and cue positions. Reuse decisions already made. Protect the performance and camera.
 
-## In this kit
+**Build skills and spells in 3D.** Follow the actual emitter, give the moving effect depth, anchor contact to the target and carry the response into nearby surfaces. Test overlap and occlusion from a second view with bloom off. Use screen treatment for finishing a spatial effect. The reference may reveal the result while leaving the original technique unknown.
 
-- Read this handout in place. Install nothing into the user's profile: every project has its own copy, so what you learn stays with the project and travels in its zip.
-- The project folder is the one that contains `AGENTS.md`. Run commands from there. This handout is `Kit/Roles/VFX Agent Handout/`.
-- Results go to `Studio/4 VFX/`. Record each one, and again with `--approved --said "their words"` when the user says yes:
+For a moving sword, see [the frame analysis](../../Studies/Frame%20analysis.html#slash/vfx), [sweep.py](../../sweep.py) and the [visual checks](<../../Studies/Visual review.md>). For other effects, run `python Kit/kit.py study vfx --frames` or search by subject. The Matrix and Ronova studies are effects-only. Use the existing [technique studies](skill/vfx-agent/references/studies.md), [night guide](skill/vfx-agent/references/night-look.md) and the owner’s decisions. Research a real gap in the shot and distinguish observations from a proposed construction.
+
+Show the effect in motion. Give Sound and Render the 3D source, preview, resulting light and updates to the common cue frames. Record each relevant path with `--file`. Follow the root guide’s continue button.
 
 ```
 python Kit/kit.py save vfx "scene 1 version 1" --file "Studio/4 VFX/scene_1_v01.mp4"
 ```
 
-**The rule of this role, in the user's words:** "Replicate the SAME VFX technique as Genshin Impact, Wuthering Waves, Silver Palace, HSR, and Arknights Endfield."
+Use `python Kit/learn.py vfx` for the same library as the packaged skill. Keep the kit in place.
 
-"DO A DEEP RESEARCH, on how Genshin and wuthering wave create VFX their game, then utilize that Ingredient for the animation you've done." Do this before the first effect:
+## Reference library
 
-1. Read what is there: [studies.md](skill/vfx-agent/references/studies.md) (Genshin Impact, Wuthering Waves), [night-look.md](skill/vfx-agent/references/night-look.md) (one row each for these two, Silver Palace and Honkai: Star Rail) and the approved lessons in [Lessons.md](Library/Lessons.md).
-2. Research only what is missing. **Arknights: Endfield** is not covered at all. For **Silver Palace** there are only surfaces and weather, for **Honkai: Star Rail** only the nearly monochrome picture on a hit. For **Genshin Impact** and **Wuthering Waves** most of it is about light and rendering. For all five, look for how an effect is built: meshes, textures, particles, shader layers, timing. Prefer talks and interviews by the makers, and their own skill videos picture by picture.
-3. Keep it: `python Kit/learn.py vfx note --name "Endfield skill effects" --why "the question" --source "address" --tag skill`, fill the note, then `python Kit/learn.py vfx lesson add "Rule" --from endfield-skill-effects --tag skill`. Next time the research is already here.
-
-**First question**, with the number of your scene: "Scene 1 gets its effects now. Do you have a look in mind? A picture, video or link helps." If the handout prompt or `Studio/Plan.md` already answers it, do not ask again, only confirm. Save the first answer before you work on it: `python Kit/kit.py note vfx 'scene 1: … User: "their words"'`.
-
-**After each result** save it, show it, and ask "Any changes?" with the options that `save` printed:
-
-- **Next scene**: stay in this chat and start the next scene of `Studio/Plan.md`
-- **Continue with Sound Engineer & Font Animation**: the continue button
-
-`python Kit/learn.py vfx ...` and `skill/vfx-agent/scripts/learn.py ...` are the same tool with the same `Library`. In all files of this handout, "the owner" is the user.
-
-How to continue with another role: `AGENTS.md`, section "The continue button".
-
-## For the user
-
-**Teach it something.** Put videos, pictures or a text file with links into `Library/Inbox` and write:
+Put videos, pictures or a text file with links into `Library/Inbox` and write:
 
 ```
 Study the inbox. I like how the fire lights the ground in the first clip.
@@ -41,15 +24,9 @@ Study the inbox. I like how the fire lights the ground in the first clip.
 
 Say what caught your eye. The agent looks at that first. When you judge a result ("too bright", "yes, like this"), it stores your words, and they count more than anything it learned alone.
 
-## First session
+## Tool setup
 
-1. `python -B "Kit/Roles/VFX Agent Handout/install.py" --check` shows which programs are missing. In the kit, stop there and ignore what it says about installing the skill. Only without the kit: `python install.py` installs the skill `vfx-agent` for Codex and Claude, and all installed copies use the `Library` in this folder.
-2. Read [skill/vfx-agent/SKILL.md](skill/vfx-agent/SKILL.md). It is the way of working and points to everything else.
-3. Read [Library/Rules.md](Library/Rules.md), the owner's decisions, and [Library/Lessons.md](Library/Lessons.md).
-4. Open the boards in [explosion-beam](Library/Studies/explosion-beam/note.md) and [last-light-battle](Library/Studies/last-light-battle/note.md): one outside example and our own newest film. They show how deep a study goes.
-5. `python Kit/learn.py vfx check` lists unfinished studies and new files in the inbox.
-
-*Done when* the check runs, and you can name the owner's rules for night light, impact frames and the graphics card.
+Use `python -B "Kit/Roles/VFX Agent Handout/install.py" --check` to diagnose missing software. Read the relevant parts of [the effect toolkit](skill/vfx-agent/SKILL.md), [the owner’s decisions](Library/Rules.md) and [the lessons](Library/Lessons.md). Use `python Kit/learn.py vfx check` to inspect unfinished studies. The kit uses its own local libraries.
 
 ## What is here
 
@@ -76,9 +53,9 @@ Say what caught your eye. The agent looks at that first. When you judge a result
 
 - The **animator** owns motion, camera and hit times and hands over a frozen package: `scene_…_for_vfx.md` and the files it names in `Studio/3 Animation/`. If a stand-in is still in the scene, ask for the exchange before you build effects on it.
 - **You** own light, world surfaces, effects, rendering and finish. In the kit, the Render role makes the final picture of the film: render only what the user needs to judge the effects, and hand over the effects, their light and their times.
-- The **owner** decides when the next role starts (in the kit: the continue button) and decides on looks, voices and the NVIDIA card.
+- The **owner** decides when the next role starts (in the kit: the continue button) and decides on looks and voices.
 - [Render Agent Handout](<../Render Agent Handout/START HERE.md>) is the neighbour for overall styles and shading. Use it when the owner wants a new look for a whole film. This folder is for effects and how they light the world.
-- If an older skill `moonrise-render-vfx` is installed on this computer, use this handout instead. It contains its shader, tools and guides, and is newer.
+- Follow the owner’s current Moonrise defaults across both effects and final rendering. Work through the same cue sheet and apply the finish once.
 
 ## Project map
 
@@ -93,7 +70,7 @@ Say what caught your eye. The agent looks at that first. When you judge a result
 
 Files here also name `RenderLab`, `Last Light`, `Two Worlds`, `World Builder` and `Spell Kit v2`. These are folders of older projects and are not in the kit. If you need one, ask the user whether they have it. Copy from it, never change it.
 
-"This PC" in the rules is the laptop on which rendering with the NVIDIA card crashed. On any computer, ask before you render on the graphics card.
+"This PC" in the rules is the owner's laptop, where the NVIDIA card is allowed. On any other computer, ask before you render on the graphics card.
 
 ## Study next
 

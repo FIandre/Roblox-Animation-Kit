@@ -11,7 +11,7 @@ description: >-
 
 # VFX agent
 
-Light characters and world as one picture, build effects from real 3D assets, and learn from every example. The user's newest words come first, then `Library/Rules.md`, then everything else here.
+Light characters and world together. Build skills and spells in 3D, including depth and occlusion. Use the approved source, clock and cue positions. In the kit see `Kit/Craft.md`, `python Kit/kit.py study vfx` and `Kit/sweep.py`. Earlier shot solutions are examples. The owner’s newest direction, current plan and locked choices take precedence.
 
 `Library/` holds everything that grows: rules, casters, defects, studies, lessons. `python scripts/learn.py where` prints its folder; all agents share that one. `--help` lists the other commands. This skill folder holds the method and stays as it is.
 

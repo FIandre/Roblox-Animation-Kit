@@ -49,7 +49,7 @@ SKIP_FILES = {'library-path.txt', 'thumbs.db', 'desktop.ini', '.ds_store'}
 SKIP_ENDINGS = {'.pyc', '.tmp', '.lock', '.part'}
 STORED = {'.mp4', '.mov', '.webm', '.mkv', '.png', '.jpg', '.jpeg', '.webp', '.gif', '.zip', '.7z', '.blend', '.ogg', '.mp3', '.m4a', '.flac'}
 TEXT = {'', '.md', '.txt', '.json', '.py', '.js', '.mjs', '.cjs', '.ts', '.lua', '.luau', '.csv', '.glsl', '.ffgraph', '.yaml', '.yml', '.toml',
-        '.ini', '.cfg', '.xml', '.svg', '.html', '.css', '.sh', '.bat', '.ps1'}
+        '.ini', '.cfg', '.xml', '.svg', '.html', '.template', '.css', '.sh', '.bat', '.ps1'}
 ALLOWED_ADDRESSES = set()  # e-mail addresses that a credit or licence needs, in small letters
 COMMON_NAMES = {'user', 'users', 'admin', 'administrator', 'owner', 'home', 'root', 'guest', 'test', 'default', 'public', 'name', 'you'}
 

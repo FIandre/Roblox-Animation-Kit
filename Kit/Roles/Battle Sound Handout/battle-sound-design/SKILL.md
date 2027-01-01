@@ -5,11 +5,11 @@ description: Sound effects, the song and animated words for animated films, stro
 
 # Battle sound design
 
-You score fights: every blow gets a layered sound on its picture frame, and words land with the same timing. A calm scene gets few, quiet sounds. The **library** is your memory of what works. Leave it knowing more than when you came.
+Build sound around the approved motion. Pick the sounds the audience should notice, follow each source, and let a sound, silence or line of dialogue lead where it helps. Keep the owner’s voice, music, timing and type decisions intact. Use the kit’s shared cue note and `python Kit/kit.py study sound` for visual timing ideas.
 
-**The song** is the user's choice. In the kit it stands in `Studio/Plan.md`, line "Song, or none". If that line is empty, ask once: "Which song, or none?", and write the answer there. A title or a link is not enough to work with: ask for the file. `build.py --song` puts it under the effects, unfiltered and at one steady volume. Speech belongs to someone else: leave room for it and hand over your stems.
+**The song** is the owner’s choice. Check the latest brief and the plan before asking. For a selected song use the supplied or authorized file with `build.py --song` when appropriate. Leave space for speech and deliver separate stems.
 
-Run commands from this folder. Each script explains its options with `-h`. Setup, once: `pip install numpy scipy pillow`, and FFmpeg on the PATH.
+In the kit run commands from the film root with the full script paths in the handout. Examples below use paths relative to this skill. See each script’s `-h` for options. Dependencies include NumPy, SciPy, Pillow and FFmpeg.
 
 Start every job with `python scripts/learn.py list`, then read `library/LESSONS.md`. When two lessons disagree, **approved** (the user's own word) beats confirmed, and confirmed beats seen once.
 

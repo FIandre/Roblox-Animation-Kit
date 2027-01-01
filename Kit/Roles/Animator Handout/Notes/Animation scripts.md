@@ -200,4 +200,4 @@ BG4 itself has three weak places, approved with the motion. Do not repeat them: 
 - The 3D export covers only the test areas. The full world is `Moonrise.rbxlx` in Studio.
 - The forest floor has no texture in the 3D export. In the unlit pictures it is flat beige and the BG7 crater plain brown. That is normal; compare with `Backgrounds/BG7.jpg`.
 - Labels for `record.cjs` take letters, numbers and underscores only.
-- Do not render in Blender or on the NVIDIA card without the owner's OK. It has crashed the owner's computer. Posing in the background is fine.
+- Rendering in Blender on the NVIDIA card is allowed since 2027-01-02, one render at a time and in steps that can be resumed, because long renders have crashed the owner's computer before. Posing in the background is fine.

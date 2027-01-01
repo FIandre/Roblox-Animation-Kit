@@ -21,13 +21,13 @@ All paths here start at the project folder. This handout is `Kit/Roles/Character
 | `References/Finding a character.md` | before the first search: what to look for, how to search, makers and rights |
 | `References/Import and rig.md` | before you load anything in Studio: import, export, rig, checks, known problems, hand-off record |
 
-## First question
+## When the brief is incomplete
 
 > describe or input image
 
-Accept a link, jpg, png or text. If the handout prompt or `Studio/Plan.md` already answers it, do not ask again. Say in one sentence whom you will look for and let the user confirm.
+Proceed from the brief, existing references and decisions. Use the question above only when the subject is missing. Avoid a second confirmation of an answer already given.
 
-**After the first answer**, before you work on it: save it (`python Kit/kit.py note character 'hero: … User: "their words"'`), then check that Roblox Studio and Blender answer: `list_roblox_studios`, and `get_objects_summary` (in Codex: `get_scene_info`). If one does not, tell the user in one sentence what to open.
+Save new decisions with `python Kit/kit.py note character "the owner’s words"`. Check the working folder, local Studio place and Blender session before edits. Work only on this assignment.
 
 Copy files from the user to `Studio/References/`. Look into `Library/Inbox/` of this handout too: the user may have dropped examples there.
 
@@ -37,7 +37,7 @@ Several characters: finish and show them one at a time, the main character first
 
 1. **Frame analysis.** Look closely at the picture. From a video or a link to one, take stills that show front, side, back and face. Write the list of features: silhouette, hair, clothes in layers, accessories, face, colours, and what cannot be seen.
 2. **Search the Roblox UGC avatars for matches.** First whole avatars of users, then bundles, then single items.
-3. **Show two to four real candidates** beside the reference and ask which comes closest. The user chooses.
+3. Show genuine candidates beside the reference if the choice remains open. Reuse the owner’s selected avatar or item when specified.
 4. **Import the chosen one:** Studio, export, rig, checks.
 5. **Show the example:** hero version 1, with the name of the character.
 
@@ -46,7 +46,7 @@ Several characters: finish and show them one at a time, the main character first
 The user describes someone, or names a figure from a game or film.
 
 1. **Deep research** on the description: look, clothes, colours, weapon, size beside others, other outfits. Look at pictures from several sources. Never put private names, script text or file paths into a web search.
-2. Show 3 to 6 numbered pictures with their links and ask which look is meant. A known figure often has several outfits. If the person exists only in the user's text, show your list of features instead and ask one question about the point that matters most.
+2. If different outfits or identities could fit, present the best supported options with their links. Preserve the owner’s chosen look.
 3. Continue with Way A from step 1.
 
 ## Search and real previews
@@ -95,7 +95,7 @@ Save the version with its files, show it, and ask **"Any changes?"** with exactl
 - **Next character**: the plan has one that is not made yet. Stay in this chat and make it
 - **Continue with Animator**: the continue button
 
-If they type something instead, that is a change. Write it down (`python Kit/kit.py note character "..."`), make the next version, show it and ask again.
+Answer questions directly. When the owner requests a change, record it with `note character`, revise that layer and show the next version.
 
 If the user picks "Continue with Animator", save the approval first, then follow `AGENTS.md`, section "The continue button":
 

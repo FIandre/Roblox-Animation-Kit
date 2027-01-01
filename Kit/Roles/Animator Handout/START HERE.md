@@ -86,7 +86,7 @@ In all files of this handout, "the owner" is the user.
 | `Animation and Camera Rules.md` | The style guide | Every scene |
 | `Skills/` | Two skills, read in place | Planning, animating, checking |
 | `Fight engine/` | Turns a plan into motion, checks and a video. With both characters, rigged | Making a new fight |
-| `Films/` | Two films and one reference picture. The owner has not given a final verdict on the two films | Seeing what the rules mean |
+| `Films/` | Five silent films and one reference picture. The owner approved films 3, 4 and 5 (test fight, two ultimates) and has not given a final verdict on films 1 and 2 | Seeing what the rules mean |
 | `Notes/` | Long version of the rules, notes on the scripts, and studies of other films, picture by picture | Looking something up |
 | `Library/` | Studied examples and lessons, see "Learning". `Lessons.md` and `Index.md` are generated | Before planning a scene |
 | `Project scripts/` | The scripts behind the films, for reading. See the `README.md` there | Learning how a thing was made |
@@ -150,7 +150,7 @@ The model files from games, the songs and the reels by other people are not in t
 
 - Tested on one Windows computer: the fight engine from a copy of this folder, the camera check, and `install.py` on a small place file.
 - Not tested: the Roblox modules out of this folder in Studio, and anything on Mac or Linux.
-- Rendering in Blender on an NVIDIA card has crashed the owner's laptop. The fight engine does not do that. Ask before you do it there.
+- Long Blender renders on the NVIDIA card have crashed the owner's laptop in the past. Since 2027-01-02 the card is allowed again: one render at a time, in steps that can be resumed. The fight engine does not use it.
 
 ## Credits
 

@@ -28,6 +28,7 @@ import argparse
 import contextlib
 import datetime
 import importlib.util
+import hashlib
 import json
 import os
 import re
@@ -134,7 +135,15 @@ def short(path):
 # ---------- the project file ----------
 
 def read():
-    return json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else None
+    for attempt in range(21):
+        try:
+            return json.loads(STATE.read_text(encoding='utf-8'))
+        except FileNotFoundError:
+            return None
+        except PermissionError:  # transient Windows sharing violation during replace
+            if attempt == 20:
+                stop('Studio/project.json is locked. Close the program holding it and retry in this folder.')
+            time.sleep(.05)
 
 
 def need():
@@ -197,7 +206,12 @@ def progress(d):
         chats = [h for h in d['handoffs'] if h['to'] == r]
         if items or chats:
             out += [f"## {v['title']}", '']
-            out += table(items) + [''] if items else ['Started, nothing saved yet.', '']
+            out += (table(items) + ['']) if items else []
+            active = [h for h in current_handoffs(d) if h['to'] == r]
+            for h in active:
+                out += [f"{receipt(h)} · {assignment(d, h)}", '']
+            if not items and not active:
+                out += ['No results saved yet.', '']
     for title, open_ in (('Still open', True), ('Decisions', False)):
         if points(d['notes'], open_):
             out += [f'## {title}', '', *([] if open_ else [OLDEST_FIRST, '']), *points(d['notes'], open_), '']
@@ -361,12 +375,12 @@ def started(d, role, what):
     if not n or d['mode'] == 'basic':
         return now
     h = next((h for h in reversed(d['handoffs']) if h['to'] == role and (not covers(h) or {n, whole(n)} & {*covers(h)}) and not answered(d, h, covers(h) and n)), None)
-    return max([h['at'], *(x.get('seen', 0) for x in d['results'].get(role, []) if version(x['what'])[0] == name)]) if h else now
+    return max([h.get('read_at', h['at']), *(x.get('seen', 0) for x in d['results'].get(role, []) if version(x['what'])[0] == name)]) if h else now
 
 
 def running(d):
     """The roles with a chat in which nothing was approved since it was opened."""
-    return [r for r in ROLES if any(h['to'] == r and not answered(d, h) for h in d['handoffs'])]
+    return {h['to'] for h in current_handoffs(d)}
 
 
 def held(d, role, n, shown=False, now=None):
@@ -484,7 +498,7 @@ def cmd_status(a):
             x = items[-1]
             state = f"{x['what']}: {x['state']}" + (f" (+{len(items) - 1} more)" if len(items) > 1 else '')
         else:
-            state = 'started, nothing saved yet' if chats else 'not started'
+            state = 'nothing saved yet' if chats else 'not started'
         if r != 'director' or items or chats:
             print(f"  {v['title']:<32}{state}")
     for line in points(d['notes'], True):
@@ -497,11 +511,7 @@ def cmd_status(a):
         active = current_handoffs(d)
         for h in active:
             if h.get('ticket'):
-                label = f"{h['n']:02} {ROLES[h['to']]['title']}"
-                if h.get('received'):
-                    print(f"  Received by {h['received']}: {label}")
-                else:
-                    print(f"  Awaiting pickup in {APPS.get(h.get('app'), 'either app')}: {label} — {pickup(h)}")
+                print(f"  {receipt(h)}: {assignment(d, h)}" + ('' if h.get('received') else f' — {pickup(h)}'))
         started_roles = [r for r in ROLES if any(h['to'] == r and (h.get('received') or not h.get('ticket')) for h in active)]
         if started_roles:
             print('Running in their own chats: ' + ', '.join(ROLES[r]['title'] for r in started_roles) + '.')
@@ -550,6 +560,15 @@ def cmd_save(a):
     if a.approved and not a.said:
         stop('--approved needs --said with the words of the user, or the button they clicked. Only the user approves.')
     with change() as d:
+        if d['mode'] != 'basic':
+            n = scene_of(a.what)
+            animator_owner(d, r, n, saving=True)
+            active = [h for h in current_handoffs(d)
+                      if h['to'] == r and h.get('received') and matches_scene(d, h, n)]
+            if len(active) > 1 and not n:
+                stop('more than one chat is working on this role. Include the scene number in the result name.')
+            for h in active:
+                check_owner(h)
         items = d['results'].setdefault(r, [])
         if r == 'world':
             a.what = background(a.what, files, items)
@@ -623,12 +642,13 @@ def cmd_use(a):
     need()
     r, program = key(a.role), PROGRAMS[a.program]
     with change() as d:
+        animator_owner(d, r)
         held = d.setdefault('in_use', {}).get(a.program)
-        if held and held['role'] != r and d['mode'] != 'basic':
+        if held and (held['role'] != r or other_chat(held)) and d['mode'] != 'basic':
             who = ROLES[held['role']]['title']
             stop(f"{who} has {program} since {held['since']}. Work in your own file or window for now (AGENTS.md, \"One chat at a time\"). "
-                 f"If the user says that the {who} chat is not working any more: python Kit/kit.py free {a.program}")
-        d['in_use'][a.program] = dict(role=r, since=f'{datetime.datetime.now():%Y-%m-%d %H:%M}')
+                 f"If the user confirms the old chat is done: python Kit/kit.py free {a.program} --take-over")
+        d['in_use'][a.program] = dict(role=r, since=held['since'] if held and held['role'] == r else f'{datetime.datetime.now():%Y-%m-%d %H:%M}', **identity())
     again = f" Your role has had it since {held['since']}, perhaps in an older chat: look at what is open there before you write." if held and held['role'] == r else ''
     print(f"{program} is yours, {ROLES[r]['title']}.{again} When you are done: python Kit/kit.py free {a.program}")
 
@@ -636,7 +656,10 @@ def cmd_use(a):
 def cmd_free(a):
     need()
     with change() as d:
-        d.setdefault('in_use', {}).pop(a.program, None)
+        held = d.setdefault('in_use', {}).get(a.program)
+        if held and other_chat(held) and d['mode'] != 'basic' and not a.take_over:
+            stop(f'Another chat has {PROGRAMS[a.program]}. Use --take-over only if the user confirms that chat is done.')
+        d['in_use'].pop(a.program, None)
     print(f'{PROGRAMS[a.program]} is free.')
 
 
@@ -656,15 +679,37 @@ def taken_over(h, given):
     return not given or {*covers(h)} <= {*given}
 
 
+def remaining(d, h):
+    """Keep the original ticket intact. [None] represents one role-wide assignment."""
+    left = [n for n in covers(h) or [None] if not answered(d, h, n)]
+    for new in d['handoffs']:
+        if new['n'] > h['n'] and new['to'] == h['to']:
+            if not covers(new) or not covers(h):
+                return []
+            left = [n for n in left if n not in covers(new)]
+    return left
+
+
 def current_handoffs(d):
-    """A later assignment for the same work supersedes an old draft, but not a different scene."""
-    active = []
-    for i, h in enumerate(d['handoffs']):
-        if answered(d, h):
-            continue
-        if not any(new['to'] == h['to'] and taken_over(h, covers(new)) for new in d['handoffs'][i + 1:]):
-            active.append(h)
-    return active
+    return [h for h in d['handoffs'] if remaining(d, h)]
+
+
+def matches_scene(d, h, scene):
+    """A typed part such as 2a belongs to its parent scene and to a role-wide request."""
+    return not scene or not covers(h) or bool({scene, whole(scene)}.intersection(remaining(d, h)))
+
+
+def assignment(d, h):
+    scope = ', '.join(n for n in remaining(d, h) if n)
+    return f"{h['n']:02} {ROLES[h['to']]['title']}" + (f" · scene {scope}" if scope else '')
+
+
+def receipt(h):
+    if h.get('received'):
+        return f"Received by {h['received']}"
+    if h.get('ticket'):
+        return f"Awaiting pickup in {APPS.get(h.get('app'), 'either app')}"
+    return 'Local handout'
 
 
 def handout(d, role, sender, given):
@@ -683,12 +728,12 @@ def handout(d, role, sender, given):
     empty = [r for r in order[1:order.index(role)] if not d['results'].get(r)]
     if empty:
         out += ['Nothing saved yet from: ' + ', '.join(
-            ROLES[r]['title'] + (' (its chat is open)' if any(h['to'] == r for h in d['handoffs']) else ' (not started)') for r in empty)
-            + f'. Go on without it, or with a stand-in if you need one, and note that: `python Kit/kit.py note {role} "…" --open`', '']
+            ROLES[r]['title'] + ' (' + next((receipt(h) for h in current_handoffs(d) if h['to'] == r), 'not started') + ')' for r in empty)
+            + f'. Continue independent work only. Keep the missing input open for its assigned role with `python Kit/kit.py note {role} "…" --open`', '']
     elif not any(d['results'].values()):
         out += ['Nothing is saved yet: you are the first.', '']
     before = [h for h in d['handoffs'] if h['to'] == role]
-    others = {n: h['file'] for h in before if given for n in covers(h) if n not in given and not answered(d, h, n)}
+    others = {n: h['file'] for h in before if given for n in remaining(d, h) if n and n not in given}
     same = [h for h in before if taken_over(h, given)]
     if d['mode'] != 'basic':
         out += [f"Another chat of this role has scene {n} (`{file}`). Yours is scene {' and '.join(given)}." for n, file in others.items()] + [''] * bool(others)
@@ -705,15 +750,31 @@ def handout(d, role, sender, given):
         out += ['The user has not approved these yet, so they can still change: ' + '; '.join(shown) + '.', '']
     out += ['## Decisions', '', *([OLDEST_FIRST, ''] + points(d['notes'], False) if points(d['notes'], False) else ['None noted.']), '']
     out += ['## Still open', '', *(points(d['notes'], True) or ['Nothing.']), '']
-    lessons = approved_lessons(role)
-    if lessons:
-        out += ['## The user already decided, in earlier films too', '', *(f"- {x['text']}" for x in lessons[-12:])]
-        out += ['', f'All of them, with the rejected and the untested ones: `python Kit/kit.py lessons {role}`', '']
+    out += ['## What the user already decided', '',
+            'Use the current brief, project decisions, source restrictions and approvals. Earlier shot recipes are optional.',
+            f'Look up a past decision if it helps · `python Kit/kit.py lessons {role}`', '']
+    focus = {
+        'world': 'Build the approved set with real sources, depth, landmarks and surfaces that can receive light.',
+        'character': 'Preserve the approved avatar, costume details and silhouette under the shared lighting.',
+        'director': 'Give the Animator the story, assets and continuity. Let them direct the shot.',
+        'animator': 'Keyframes for A, B and the weapon or prop → camera → animation. One clean motion review.',
+        'vfx': 'Build skills and spells in 3D. Follow the approved movement and shared cue frames.',
+        'sound': 'Design each skill and spell from its source and contact. Preserve the supplied performance.',
+        'render': 'Check the finished image in motion, from setup through recovery. Keep approved timing intact.',
+    }
+    if d.get('agents') == 'both' and d['mode'] != 'basic':
+        out += ['Claude owns direction, keyframes, choreography, camera and animation. ChatGPT owns world, characters, 3D VFX, sound, type and rendering. Stay in your assigned role during tests too. Only the owner can request a switch.', '']
+    if role in focus:
+        out += [focus[role], f'Optional frame studies · `python Kit/kit.py study {role} --find <subject> --frames` · Kit/Craft.md', '']
+    if role in ('world', 'character', 'vfx', 'render', 'sound'):
+        out += [f'For a specific problem, use `python Kit/kit.py study {role} --match "<shot description>" --frames` to compare a few moments. The current brief comes first.', '']
+    if role == 'sound':
+        out += ['For words use `python Kit/kit.py study type`. Review audio directly from an authorized clip without playing it on speakers. See `Kit/Studies/Sound review.md`.', '']
     out += ['## Where things are', '', f'- Your guide: `{guide}`', '- Script and scenes: `Studio/Plan.md`' + (' (still empty: ask the user for the script if you need it)' if plan_empty() else ''),
             '- Everything saved so far: `Studio/Progress.md`',
             f"- Your results: `Studio/{v['work']}/`" if v['work'] else '- Your results: `Studio/Plan.md`', '- References from the user: `Studio/References/`', '',
-            '## Your first question', '', f'"{ask(d, role, given)}"', '',
-            'If something above or in the plan already answers it, say so and ask only for what is missing or whether you may start.', '']
+            '## Only if blocked', '', f'"{ask(d, role, given)}"', '',
+            'Start from the brief and approved sources. Ask once only if a missing decision prevents the next step.', '']
     return '\n'.join(out)
 
 
@@ -723,10 +784,9 @@ def first_prompt(d, role, file, given=(), request=None):
     return (f"You are the {v['title']} of this Roblox animation project. The user chose {v['title']} and is waiting in this chat.\n\n"
             f"Use only `{ROOT}` as your working directory. {check}Keep work and results under its Studio folder. "
             "If this folder is unavailable, stop and reopen the assigned project. Never create a second project.\n"
-            f"1. Read `AGENTS.md` if you have not yet, then your handout `{file}`: what is approved, what was decided, what is open.\n"
+            f"1. Use `AGENTS.md`, the current pickup and `Studio/Plan.md`. The original dispatch `{file}` may be older.\n"
             f"2. Read `Kit/Roles/{v['guide']}/START HERE.md` and work by it.\n"
-            f"3. Tell the user in two or three sentences what you received. Then ask your first question as a normal message and end your turn, "
-            f"so that they can answer or attach a file: \"{ask(d, role, given)}\" If the handout already answers it, ask only for what is missing or whether you may start.\n\n"
+            f"3. Continue the assigned work directly. Only ask for missing essentials, for example \"{ask(d, role, given)}\"\n\n"
             "Do not redo approved work, except what your handout lists as changed since, and do not start the work of another role.")
 
 
@@ -758,9 +818,58 @@ def open_link(address):
 
 
 def this_app():
-    if os.environ.get('CLAUDECODE'):
+    if os.environ.get('CLAUDECODE') or os.environ.get('CLAUDE_CODE_SESSION_ID'):
         return 'claude' if 'desktop' in os.environ.get('CLAUDE_CODE_ENTRYPOINT', '') else 'terminal'
-    return 'codex' if any(k.startswith('CODEX_') for k in os.environ) else None
+    return 'codex' if any(os.environ.get(k) for k in ('CODEX_THREAD_ID', 'CODEX_SHELL', 'CODEX_CI')) else None
+
+
+def family(app):
+    return 'claude' if app == 'terminal' else app
+
+
+def identity():
+    """Distinguish concurrent sessions where the host supplies a stable ID. Never store the ID itself."""
+    app = family(this_app())
+    sid = os.environ.get('CODEX_THREAD_ID' if app == 'codex' else 'CLAUDE_CODE_SESSION_ID')
+    if not sid:
+        return {}
+    return {'owner': hashlib.sha256(f'{ROOT}/{app}/{sid}'.encode()).hexdigest()[:24]}
+
+
+def other_chat(record):
+    return bool(record.get('owner') and record['owner'] != identity().get('owner'))
+
+
+def animator_owner(d, role, scene=None, *, saving=False):
+    """In two-app Performance mode a draft is already assigned, even before pickup."""
+    if role != 'animator' or d['mode'] != 'performance' or d.get('agents') != 'both':
+        return
+    app = family(this_app())
+    active = [h for h in current_handoffs(d) if h['to'] == role and h.get('ticket')
+              and matches_scene(d, h, scene)]
+    if active:
+        for h in active:
+            if h.get('received'):
+                check_owner(h)
+            elif saving and len(active) == 1 and app == 'claude' and family(h.get('app')) == app:
+                # An existing Claude session may already be working on the scene at transfer.
+                # The same checks and receipt as open, inside the save transaction. Never launch a second chat.
+                verified_files(h)
+                record_pickup(d, h, this_app())
+                print(f"Verified project folder: {ROOT}. {receipt(h)} · {assignment(d, h)}.")
+            elif h.get('app') in APPS:
+                stop(f"{assignment(d, h)} is awaiting pickup in {APPS[h['app']]}. "
+                     f"Use the existing assignment in that app first: {pickup(h)}")
+        return
+    if app == 'codex':
+        stop('Claude owns Animator in two-app Performance mode. Leave animation and camera in the Claude chat. '
+             'If the owner explicitly moves this job to Codex, use the assigned handoff.')
+
+
+def check_owner(h):
+    if h.get('received') and (other_chat(h) or family(h['received']) != family(this_app() or 'local')):
+        stop(f"another chat already received this handoff. Continue there, or after confirming a switch run "
+             f"python Kit/kit.py reconnect {h['n']} --app {this_app() or h['app']} --take-over")
 
 
 def add_handout(d, role, sender, given, by_link, destination):
@@ -781,18 +890,32 @@ def add_handout(d, role, sender, given, by_link, destination):
 
 def new_handout(role, sender, given, by_link=False, *, destination=None, alongside=None):
     kept = []
+    joined = False
     with change() as d:
-        h = add_handout(d, role, sender, given, by_link, destination)
+        if destination is None:
+            animator_owner(d, role, given[0] if len(given) == 1 else None)
+        h = None
+        if role == 'animator' and sender in ('world', 'character') and destination and d['mode'] != 'basic':
+            h = next((x for x in current_handoffs(d)
+                      if x['to'] == role and {x.get('sender'), sender} == {'world', 'character'}
+                      and x.get('ticket') and family(x.get('app')) == family(destination)
+                      and remaining(d, x) == (given or [None])), None)
+        if h:
+            verified_files(h)
+            joined = True
+            h['senders'] = [h['sender'], sender]
+        else:
+            h = add_handout(d, role, sender, given, by_link, destination)
         if alongside:
             h['alongside'] = add_handout(d, alongside, sender, [], by_link, destination)['ticket']
-        for program in [p for p, user in d.get('in_use', {}).items() if user['role'] == sender]:  # the sender is done with it
-            if d['mode'] != 'basic' and any(h['to'] == sender and not answered(d, h) for h in d['handoffs']):
+        for program in [p for p, user in d.get('in_use', {}).items() if user['role'] == sender and not other_chat(user)]:
+            if d['mode'] != 'basic' and sender in running(d):
                 kept.append(program)  # unless a chat of the same role still works
             else:
                 del d['in_use'][program]
     for program in kept:
         print(f"{PROGRAMS[program]} is still reserved for {ROLES[sender]['title']}, because another scene of that role is open. If this chat had it: python Kit/kit.py free {program}\n")
-    return d, h
+    return d, h, joined
 
 
 def cmd_handoff(a):
@@ -811,9 +934,6 @@ def cmd_handoff(a):
     if sender not in (None, role, 'director') and not any(x['state'] == 'approved' for x in d['results'].get(sender, [])):
         print(f"Note: nothing from {ROLES[sender]['title']} is saved as approved. If the user is happy with a result, run kit.py save ... --approved --said first, then this again.\n")
     before = [h for h in d['handoffs'] if h['to'] == role and taken_over(h, given)]
-    if before and d['mode'] != 'basic':
-        print(f"Note: {v['title']} already has a chat (handout {before[-1]['file']}" + ('' if answered(d, before[-1]) else ', nothing approved there yet')
-              + '). This makes a new one that takes over from its files. Right if the user just clicked the button; otherwise send them to the chat that is open.\n')
     app = this_app()
     other = a.app or (app if app == 'terminal' and d['mode'] != 'basic' else None)  # these are opened through a link
     home, here = HOMES[v['agent']], 'claude' if app == 'terminal' else app
@@ -821,10 +941,19 @@ def cmd_handoff(a):
     if apart and d['mode'] != 'basic':
         other = home  # both agents work side by side: the role goes to the one that is made for it
     destination = (other or app or 'local') if d['mode'] != 'basic' or other else None
-    d, h = new_handout(role, sender, given, by_link=bool(other), destination=destination, alongside=also)
+    d, h, joined = new_handout(role, sender, given, by_link=bool(other), destination=destination, alongside=also)
+    if joined:
+        print(f"Both departments feed the same Animator handoff in {ROOT}. {receipt(h)} · {assignment(d, h)}. "
+              "The latest results are in Studio/Progress.md. No second chat opened.")
+        if not h.get('received'):
+            print(f"Recovery in this folder: {pickup(h)}")
+        return
+    if before and d['mode'] != 'basic':
+        print(f"Note: {v['title']} already has a chat or draft (handout {before[-1]['file']}" + ('' if answered(d, before[-1]) else ', nothing approved there yet')
+              + '). This makes a new one that takes over from its files.\n')
     file = h['file']
     if d['mode'] == 'basic' and not a.app:
-        print(f"Basic mode: no new chat. Carry on here as {v['title']}.\nRead {file} and Kit/Roles/{v['guide']}/START HERE.md, then ask: \"{ask(d, role, given)}\"")
+        print(f"Basic mode: no new chat. Carry on here as {v['title']}.\nRead {file} and Kit/Roles/{v['guide']}/START HERE.md. Only if blocked, ask \"{ask(d, role, given)}\"")
         if apart:
             print(f"The user has both agents and {v['title']} suits {AGENTS[v['agent'].lower()]}. Say in one sentence that it can go on in {APPS[home]} if they like. On their yes: python Kit/kit.py handoff {role} --app {home}")
         return
@@ -840,16 +969,22 @@ def cmd_handoff(a):
               f"Then run this command again with --app {home}.")
 
 
-def send_link(app, h):
+def delivered(app, h):
     # Give a foreground receiver a chance to acknowledge. A leftover marker can only delay a draft.
-    if not h.get('received') and any(STUDIO.glob(f".ready-{app}-{h['to']}-*")):
+    if not h.get('received') and any(any(STUDIO.glob(f".ready-{target}-{h['to']}-*")) for target in APPS if family(target) == family(app)):
         until = time.monotonic() + 2
         while time.monotonic() < until:
             got = next((x for x in need()['handoffs'] if x.get('ticket') == h['ticket']), None)
             if got and got.get('received'):
                 print(f"Received by {got['received']} in {ROOT}. The existing chat has the handout.")
-                return
+                return True
             time.sleep(.1)
+    return False
+
+
+def send_link(app, h):
+    if delivered(app, h):
+        return
     url = link(app, h)
     if len(url) < 2000 and open_link(url):
         print(f'{APPS[app]} was opened with a draft. Confirm {ROOT} if asked and press Enter. Pickup is pending until the receiving chat verifies the folder.')
@@ -859,6 +994,8 @@ def send_link(app, h):
 
 
 def native_request(d, h, app):
+    if delivered(app, h):
+        return
     role, file, scene = h['to'], h['file'], h['scene']
     v = ROLES[role]
     title = v['title'] + (f' · scene {scene}' if scene else '')
@@ -880,12 +1017,39 @@ def native_request(d, h, app):
 
 
 def cmd_reconnect(a):
-    d = need()
-    h = next((x for x in current_handoffs(d) if x['n'] == a.number), None)
-    if not h or not h.get('ticket') or Path(h['folder']) != ROOT or not (ROOT / h['file']).is_file():
-        stop('no current, verified handoff with this number in this folder. Check status before continuing.')
+    need()
+    with change() as d:
+        h = next((x for x in current_handoffs(d) if x['n'] == a.number), None)
+        if not h or not h.get('ticket'):
+            stop('no current, verified handoff with this number in this folder. Check status before continuing.')
+        verified_files(h)
+        if h.get('received') and not a.take_over:
+            stop(f"{receipt(h)}. Use the existing chat or add --take-over to transfer this assignment.")
+        if a.app != h.get('app') or a.take_over:
+            old = h['ticket']
+            h.update(app=a.app, ticket=uuid.uuid4().hex[:16], by_link=True)
+            for field in ('owner', 'received', 'read_at'):
+                h.pop(field, None)
+            for sibling in d['handoffs']:
+                if sibling.get('alongside') == old:
+                    sibling.pop('alongside', None)
     print(f'Project folder: {ROOT}')
     send_link(a.app, h)
+
+
+def verified_files(h):
+    if Path.cwd().resolve() != ROOT or Path(h['folder']) != ROOT:
+        stop(f'wrong working folder. Set the working directory to the original assigned folder and retry there.')
+    path = (ROOT / h['file']).resolve()
+    plan = (STUDIO / 'Plan.md').resolve()
+    if not path.is_relative_to(STUDIO / 'Handoffs') or not path.is_file() or not plan.is_relative_to(STUDIO) or not plan.is_file():
+        stop('the handout or plan is missing from the assigned project folder.')
+
+
+def record_pickup(d, h, app):
+    h.pop('by_link', None)
+    if not h.get('received'):
+        h.update(received=app or 'local', read_at=d.get('approvals', 0), **identity())
 
 
 def receive(role, scene, ticket, *, waiting=False):
@@ -900,18 +1064,37 @@ def receive(role, scene, ticket, *, waiting=False):
             stop('this handoff was completed or replaced. Read status for the current assignment.')
         if waiting and h.get('received'):
             stop('another chat already received this handoff.')
-        path = (ROOT / h['file']).resolve()
-        if not path.is_relative_to(STUDIO / 'Handoffs') or not path.is_file() or not (STUDIO / 'Plan.md').is_file():
-            stop('the handout or plan is missing from the assigned project folder.')
+        verified_files(h)
+        app = this_app()
+        if h.get('app') in APPS and family(app) != family(h['app']):
+            stop(f"This handoff is for {APPS[h['app']]}. Open it there or use reconnect {h['n']} --app {app or h['app']} to reroute it.")
+        check_owner(h)
         companion = next((x for x in current_handoffs(d) if x.get('ticket') and x['ticket'] == h.get('alongside')
                           and not x.get('received') and not h.get('received')), None)
-        h.pop('by_link', None)
-        h.setdefault('received', this_app() or h.get('app', 'local'))
+        record_pickup(d, h, app)
+        given = [n for n in remaining(d, h) if n]
     print(f"Verified project folder: {ROOT}\nResults for this role: {STUDIO / ROLES[role]['work']}")
     if companion:
         print('The user also requested this role in parallel. Start its separate chat in this same folder.')
-        native_request(d, companion, 'claude' if h['received'] == 'terminal' else h['received'] if h['received'] in APPS else None)
-    return d, h['file'], covers(h)
+        if companion.get('app') in APPS and family(companion['app']) != family(h['received']):
+            send_link(companion['app'], companion)
+        else:
+            native_request(d, companion, 'claude' if h['received'] == 'terminal' else h['received'] if h['received'] in APPS else None)
+    return d, h['file'], given
+
+
+def select_assignment(d, role, scene, *, waiting=False):
+    """Never assume two pending scene assignments are interchangeable."""
+    choices = [h for h in current_handoffs(d) if h['to'] == role and h.get('ticket')
+               and matches_scene(d, h, scene)
+               and (not waiting or (not h.get('received') and family(h.get('app')) == family(this_app())))]
+    if len(choices) > 1:
+        own = [h for h in choices if h.get('owner') and not other_chat(h)]
+        if len(own) == 1:
+            return own[0]
+        stop('more than one assignment. Match the original command or specify --scene.\n' +
+             '\n'.join(f'{assignment(d, h)} · {pickup(h)}' for h in choices))
+    return next(iter(choices), None)
 
 
 def cmd_wait(a):
@@ -927,8 +1110,7 @@ def cmd_wait(a):
     with tempfile.NamedTemporaryFile(dir=STUDIO, prefix=f'.ready-{app}-{role}-'):
         print(f'Ready for {role} in {app} at {ROOT}', flush=True)
         while True:
-            match = next((h for h in current_handoffs(need()) if h.get('app') == app and h['to'] == role
-                          and h.get('ticket') and not h.get('received') and (not a.scene or a.scene in covers(h))), None)
+            match = select_assignment(need(), role, a.scene, waiting=True)
             if match:
                 d, file, given = receive(role, match['scene'], match['ticket'], waiting=True)
                 show_handout(d, role, file, given)
@@ -949,26 +1131,41 @@ def cmd_open(a):
     last = next((h for h in reversed(d['handoffs']) if h['to'] == role and (not a.scene or a.scene in covers(h))), None)
     if a.handoff:
         d, file, given = receive(role, a.scene, a.handoff)
+    elif (match := select_assignment(d, role, a.scene)):
+        d, file, given = receive(role, match['scene'], match['ticket'])
     elif last and last.get('by_link') and (ROOT / last['file']).exists() and not last.get('ticket'):  # old kit
         with change() as d:
             next(h for h in d['handoffs'] if h['n'] == last['n']).pop('by_link', None)
         file, given = last['file'], covers(last)
-    elif last and last.get('ticket') and not last.get('received') and last in current_handoffs(d) and (not a.scene or last.get('scene') == a.scene):
-        d, file, given = receive(role, last['scene'], last['ticket'])
     else:  # the name of the role is typed when a chat did not open or broke off: its scenes go on here
-        broken = next((h for h in reversed(d['handoffs']) if h['to'] == role and not answered(d, h)), None)
+        broken = next((h for h in reversed(current_handoffs(d)) if h['to'] == role and not h.get('ticket')), None)
         given = [a.scene] if a.scene else [n for n in covers(broken) if not answered(d, broken, n)] if broken else []
-        d, h = new_handout(role, None, given if role in SCENE_ROLES else [])
+        d, h, _ = new_handout(role, None, given if role in SCENE_ROLES else [])
         file = h['file']
     show_handout(d, role, file, given)
 
 
 def show_handout(d, role, file, given):
-    print(first_prompt(d, role, file, given) + f'\n\n===== {file} =====\n')
-    print((ROOT / file).read_text(encoding='utf-8'))
+    original = next(h for h in d['handoffs'] if h['file'] == file)
+    context = dict(d, handoffs=[h for h in d['handoffs'] if h is not original])
+    print(first_prompt(d, role, file, given) + f'\n\n===== Current pickup · {file} =====\n')
+    print(handout(context, role, original.get('sender'), given))
 
 
 # ---------- learning and the kit itself ----------
+
+def cmd_listen(a):
+    from listen import command
+    command(a)
+
+
+def cmd_study(a):
+    from study import show, suggest
+    if a.match is not None:
+        suggest(a.craft, a.match, a.find, a.frames)
+    else:
+        show(a.craft, a.find, a.frames)
+
 
 def cmd_lessons(a):
     from carry import read_lessons
@@ -982,7 +1179,9 @@ def cmd_lessons(a):
                 for x in sorted(items, key=lambda x: x.get('date') or '', reverse=True):
                     if x['state'] == s:
                         print(f"  [{s}] {x['id']}{' ' + x['date'][:10] if x.get('date') else ''} {x['text']}" + (f" User: \"{x['said']}\"" if x.get('said') else ''))
-            print(f"Newest first. If two of them contradict each other, the newer one counts. The rules behind them: Kit/Roles/{ROLES[r]['guide']}/{RULES.get(r, 'Library/Rules.md')}")
+            print(f"History, newest first. Use current project decisions and creator preferences. Earlier shot recipes are optional. Kit/Roles/{ROLES[r]['guide']}/{RULES.get(r, 'Library/Rules.md')}")
+            if r in ROLES:
+                print(f'Frame studies · python Kit/kit.py study {r} --find <subject> --frames')
 
 
 def first_of(*patterns):
@@ -1006,7 +1205,7 @@ def cmd_check(a):
     ]
     for name, found, get in rows:
         print(f"{'ok     ' if found else 'MISSING'} {name}: {found or get}")
-    print('Look yourself: your own tool list must contain the Blender tools and the Roblox Studio tools (MCP). If not, see AGENTS.md, "Software".')
+    print('For work in the live apps, check that their MCP tools are connected. See Kit/Software setup.md.')
     from carry import check
     problems = check(ROOT)
     print('\nThe kit: ' + ('complete.' if not problems else f'{len(problems)} problem(s)\n- ' + '\n- '.join(problems)))
@@ -1057,6 +1256,7 @@ def main():
     s = sub.add_parser('reconnect')
     s.add_argument('number', type=int)
     s.add_argument('--app', choices=list(APPS), required=True)
+    s.add_argument('--take-over', action='store_true', help='transfer a received assignment to a replacement chat')
     s = sub.add_parser('wait')
     s.add_argument('role')
     s.add_argument('--scene')
@@ -1070,8 +1270,17 @@ def main():
     s.add_argument('role')
     s = sub.add_parser('free')
     s.add_argument('program', choices=list(PROGRAMS))
+    s.add_argument('--take-over', action='store_true', help='release a different chat’s reservation after the user confirms it is done')
     s = sub.add_parser('lessons')
     s.add_argument('role', nargs='?')
+    s = sub.add_parser('study', help='look up optional timestamped frame studies by craft')
+    s.add_argument('craft', nargs='?', default='all', choices=['all', 'astra', 'director', 'animator', 'keyframe', 'camera', 'animation', 'world', 'character', 'vfx', 'sound', 'render', 'type'])
+    s.add_argument('--find', default='', help='word, video ID or study name')
+    s.add_argument('--frames', action='store_true', help='include timestamped observations')
+    s.add_argument('--match', help='find three related comparisons for a department and shot description')
+    s = sub.add_parser('listen', help='measure a local audio window without recording or playback')
+    from listen import arguments as listen_arguments
+    listen_arguments(s)
     sub.add_parser('check')
     s = sub.add_parser('pack')
     s.add_argument('--to')
