@@ -45,6 +45,8 @@ class Kit(unittest.TestCase):
         spec.loader.exec_module(self.kit)
         self.links = []
         self.kit.open_link = lambda address: self.links.append(address) or True
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(self.root)
 
     def run_kit(self, *args, env=CLAUDE):
         clean = {k: v for k, v in os.environ.items() if not k.startswith(('CLAUDE', 'CODEX_'))}
@@ -104,6 +106,124 @@ class Kit(unittest.TestCase):
         self.assertEqual((c['title'], c['target']['type'], c['target']['environment']), ('VFX', 'project', {'type': 'local'}))
         both = self.run_kit('handoff', 'vfx', '--from', 'animator', env={})
         self.assertTrue('start_session' in both and 'create_thread' in both)
+
+    def test_native_handoffs_pin_the_working_folder(self):
+        self.start()
+        for env in (CLAUDE, {'CODEX_THREAD_ID': 'x'}):
+            call = self.call(self.run_kit('handoff', 'animator', '--from', 'world', env=env))
+            self.assertIn(str(self.root), call['prompt'])
+            self.assertIn('open animator --handoff', call['prompt'])
+            if env == CLAUDE:
+                self.assertEqual(call['cwd'], str(self.root))
+                self.assertFalse(call['use_worktree'])
+            else:
+                self.assertIn(str(self.root), call['target']['projectId'])
+
+    def draft(self, role, *args):
+        self.run_kit('handoff', role, *args)
+        query = parse_qs(urlsplit(self.links.pop()).query)
+        prompt = (query.get('q') or query['prompt'])[0]
+        self.assertIn(str(self.root), prompt)
+        self.assertIn('--handoff ', prompt)
+        return re.search(r'python Kit/kit.py (open [^\x60]+)', prompt)[1].split()
+
+    def run_at(self, folder, args, script=None):
+        return subprocess.run([sys.executable, '-B', str((script or folder) / 'Kit/kit.py'), *args],
+                              cwd=folder, capture_output=True, encoding='utf-8', timeout=15)
+
+    def test_wrong_workspace_cannot_consume_a_handoff_even_if_copied(self):
+        self.start()
+        for app in ('claude', 'codex', 'terminal'):
+            args = self.draft('animator', '--app', app)
+            other = self.root.parent / ('Other project ' + app)
+            shutil.copytree(self.root, other)
+            for script in (self.root, other):
+                before = (script / 'Studio/project.json').read_bytes()
+                r = self.run_at(other, args, script)
+                self.assertNotEqual(r.returncode, 0)
+                self.assertIn('folder', r.stderr.lower())
+                self.assertEqual(before, (script / 'Studio/project.json').read_bytes())
+            self.assertIn('Awaiting pickup', self.run_kit('status'))
+            for _ in range(2):
+                r = self.run_at(self.root, args)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                self.assertIn('Verified project folder', r.stdout)
+                self.assertIn('# Handout: Animator', r.stdout)
+            self.assertIn('Received', self.run_kit('status'))
+            self.assertNotIn('Awaiting pickup', self.run_kit('status'))
+        self.assertEqual(len(self.kit.read()['handoffs']), 3)
+
+    def test_delayed_links_pick_their_own_scene_and_refuse_replacements(self):
+        self.start()
+        one = self.draft('animator', '--app', 'claude', '--scene', '1')
+        two = self.draft('animator', '--app', 'claude', '--scene', '2')
+        self.assertIn('# Handout: Animator, scene 1', self.run_at(self.root, one).stdout)
+        self.assertNotEqual(self.run_at(self.root, ['open', 'render', *two[2:]]).returncode, 0)
+        self.assertIn('# Handout: Animator, scene 2', self.run_at(self.root, two).stdout)
+        self.draft('animator', '--app', 'claude', '--scene', '1')
+        self.assertIn('replaced', self.run_at(self.root, one).stderr)
+        self.assertNotIn('replaced', self.run_at(self.root, two).stderr)
+
+    def test_both_design_roles_share_one_cross_app_draft(self):
+        self.run_kit('start', '--mode', 'performance', '--agents', 'both')
+        args = self.draft('world', '--from', 'director', '--also', 'character')
+        self.assertFalse(self.links)
+        self.assertEqual(len(self.kit.read()['handoffs']), 2)
+        first = self.run_at(self.root, args)
+        self.assertEqual(first.returncode, 0, first.stderr)
+        self.assertIn('mcp__codex_app__create_thread', first.stdout)
+        self.assertIn('open character --handoff ', first.stdout)
+        self.assertNotIn('create_thread', self.run_at(self.root, args).stdout)
+        self.run_kit('reconnect', '2', '--app', 'codex')
+        self.assertEqual(len(self.links), 1)
+        self.assertEqual(len(self.kit.read()['handoffs']), 2)
+        self.assertIn('open character --handoff ', parse_qs(urlsplit(self.links[0]).query)['prompt'][0])
+
+    def test_save_refuses_a_file_in_another_project(self):
+        self.start()
+        foreign = self.root.parent / 'Other film' / 'Studio' / 'scene_1.blend'
+        foreign.parent.mkdir(parents=True)
+        foreign.touch()
+        for path in (str(foreign), '../Other film/Studio/scene_1.blend'):
+            self.assertIn('outside', self.refused('save', 'animator', 'scene 1 version 1', '--file', path))
+        self.assertFalse(self.kit.read()['results'])
+
+    def test_wrong_link_never_invites_a_new_project(self):
+        text = self.refused('open', 'world', '--handoff', 'mistyped')
+        self.assertIn('folder', text)
+        self.assertNotIn('kit.py start', text)
+        self.assertFalse((self.root / 'Studio').exists())
+
+    def test_open_chats_can_exchange_both_ways_without_a_launcher(self):
+        self.run_kit('start', '--mode', 'performance', '--agents', 'both')
+        codex = {'CODEX_THREAD_ID': 'other-chat'}
+        for sender, receiver, role in ((CLAUDE, codex, 'world'), (codex, CLAUDE, 'animator')):
+            env = {k:v for k, v in os.environ.items() if not k.startswith(('CODEX_', 'CLAUDE'))}
+            with subprocess.Popen([sys.executable, '-B', 'Kit/kit.py', 'wait', role, '--seconds', '10'],
+                                  cwd=self.root, env={**env, **receiver}, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                  encoding='utf-8') as other:
+                self.assertIn('Ready', other.stdout.readline())
+                response = self.run_kit('handoff', role, '--from', 'director', env=sender)
+                out, err = other.communicate(timeout=15)
+                self.assertEqual(other.returncode, 0, err)
+                self.assertIn('Verified project folder', out)
+                self.assertIn(str(self.root), out)
+                self.assertIn('Received', response)
+                self.assertFalse(self.links)
+        self.assertEqual([h['received'] for h in self.kit.read()['handoffs']], ['codex', 'claude'])
+        self.assertIn('Nothing pending', self.run_kit('wait', 'animator', '--seconds', '0'))
+
+    def test_handoff_requires_the_handout_and_plan_before_receipt(self):
+        self.start()
+        args = self.draft('vfx', '--app', 'codex')
+        handout = self.root / self.kit.read()['handoffs'][-1]['file']
+        for path in (handout, self.root / 'Studio/Plan.md'):
+            contents = path.read_bytes()
+            path.unlink()
+            self.assertIn('missing', self.refused(*args))
+            self.assertNotIn('received', self.kit.read()['handoffs'][-1])
+            path.write_bytes(contents)
+        self.assertIn('Verified project folder', self.run_kit(*args))
 
     def test_one_agent_does_every_role_in_its_own_app(self):
         codex = {'CODEX_THREAD_ID': 'x'}
@@ -178,7 +298,9 @@ class Kit(unittest.TestCase):
     def test_a_link_that_fails_says_what_to_type(self):
         self.start()
         self.kit.open_link = lambda address: False
-        self.assertIn('type: vfx', self.run_kit('handoff', 'vfx', '--from', 'animator', '--app', 'codex'))
+        text = self.run_kit('handoff', 'vfx', '--from', 'animator', '--app', 'codex')
+        self.assertIn('open vfx --handoff', text)
+        self.assertIn('reconnect 1 --app codex', text)
 
     def test_open_by_hand_shows_the_state_of_now(self):
         self.start()
@@ -303,6 +425,8 @@ class Kit(unittest.TestCase):
         self.assertEqual(self.options('world', 'background version 1'), both)
         self.run_kit('handoff', 'character', '--from', 'director')
         self.assertEqual(self.options('world', 'background version 2'), [both[1], 'I want to change something'])
+        self.assertIn('Awaiting pickup', self.run_kit('status'))
+        self.run_kit('open', 'character')
         self.assertIn('Running in their own chats: Character Design', self.run_kit('status'))
         self.assertNotIn('Could come next: Character', self.run_kit('status'))
 
@@ -603,6 +727,7 @@ class Kit(unittest.TestCase):
         self.plan(1, 2, 3)
         self.ok('animator', 'scene 1 version 1', 'scene 2 version 1')
         self.assertEqual(self.call(self.run_kit('handoff', 'vfx', '--from', 'animator'))['title'], 'VFX')
+        self.run_kit('open', 'vfx')
         self.assertIn('handoff vfx --from animator --scene 3\n', self.run_kit('save', 'animator', 'scene 3 version 1'))
         self.assertNotIn('Could come next: VFX', self.run_kit('status'))
         self.assertIn('Next scene', self.options('vfx', 'scene 1 version 1'))  # scene 2 is in this very chat

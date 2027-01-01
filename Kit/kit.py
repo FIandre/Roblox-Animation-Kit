@@ -9,6 +9,9 @@
   python Kit/kit.py note animator "Who wins the fight?" --open           still to be decided, or work for that role
   python Kit/kit.py note animator "The mage wins" --answers "Who wins the fight?"      settles or replaces an earlier note
   python Kit/kit.py handoff animator --from world       the "continue with animator" button
+  python Kit/kit.py handoff world --also character --from director    one transition for two roles
+  python Kit/kit.py reconnect 2 --app codex             reopen a saved handoff without replacing it
+  python Kit/kit.py wait world --seconds 90             receive the next World Building handoff in this chat
   python Kit/kit.py handoff animator --from world --app claude           the same, opened in the other app
   python Kit/kit.py handoff vfx --from animator --here  the same, in this app although the other agent usually does it
   python Kit/kit.py open animator                       the handout of a role, for a chat opened by hand
@@ -31,7 +34,9 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
+import uuid
 from pathlib import Path
 from urllib.parse import quote
 
@@ -464,6 +469,7 @@ def the_end(d):
 
 
 def cmd_status(a):
+    print(f'Project folder: {ROOT}')
     d = read()
     if not d:
         print('No project in this folder yet.\nNext: ask the user for the mode and their agents (AGENTS.md, "First message"), then run\n'
@@ -487,8 +493,18 @@ def cmd_status(a):
         print('  waiting for the user: ' + '; '.join(shown))
     for program, user in d.get('in_use', {}).items():
         print(f"  in use: {PROGRAMS[program]}, by {ROLES[user['role']]['title']} since {user['since']}")
-    if running(d) and d['mode'] != 'basic':
-        print('Running in their own chats: ' + ', '.join(ROLES[r]['title'] for r in running(d)) + '.')
+    if d['mode'] != 'basic':
+        active = current_handoffs(d)
+        for h in active:
+            if h.get('ticket'):
+                label = f"{h['n']:02} {ROLES[h['to']]['title']}"
+                if h.get('received'):
+                    print(f"  Received by {h['received']}: {label}")
+                else:
+                    print(f"  Awaiting pickup in {APPS.get(h.get('app'), 'either app')}: {label} — {pickup(h)}")
+        started_roles = [r for r in ROLES if any(h['to'] == r and (h.get('received') or not h.get('ticket')) for h in active)]
+        if started_roles:
+            print('Running in their own chats: ' + ', '.join(ROLES[r]['title'] for r in started_roles) + '.')
     for r, x, hits in changed(d, shown=True):
         print(f"  check again: {ROLES[r]['title']}, {x['what']}. Newer than it: {'; '.join(hits)}")
     if any(approved(d, r) for r in SCENE_ROLES) and scenes():
@@ -526,6 +542,8 @@ def cmd_save(a):
     need()
     r = key(a.role)
     files = [short(f) for f in a.file]
+    if any(not (ROOT / f).resolve().is_relative_to(ROOT) for f in files):
+        stop(f'a result is outside the project folder. Save it under {STUDIO} and use that copy.')
     lost = [f for f in files if not (ROOT / f).exists()]
     if lost:
         stop('file not found: ' + ', '.join(lost))
@@ -638,11 +656,24 @@ def taken_over(h, given):
     return not given or {*covers(h)} <= {*given}
 
 
+def current_handoffs(d):
+    """A later assignment for the same work supersedes an old draft, but not a different scene."""
+    active = []
+    for i, h in enumerate(d['handoffs']):
+        if answered(d, h):
+            continue
+        if not any(new['to'] == h['to'] and taken_over(h, covers(new)) for new in d['handoffs'][i + 1:]):
+            active.append(h)
+    return active
+
+
 def handout(d, role, sender, given):
     v = ROLES[role]
     guide, planned = f"Kit/Roles/{v['guide']}/START HERE.md", scenes()
     out = [f"# Handout: {v['title']}" + (f", scene{'s' * (len(given) > 1)} {' and '.join(given)}" if given else ''), '',
-           f"Project \"{d['name']}\", {d['mode']} mode, {today()}" + (f", from {ROLES[sender]['title']}" if sender else '') + '.', '', '## What you receive', '']
+           f"Project \"{d['name']}\", {d['mode']} mode, {today()}" + (f", from {ROLES[sender]['title']}" if sender else '') + '.', '',
+           f"Shared project folder: `{ROOT}`. Use its `Studio/project.json` and `Studio/Progress.md` for current decisions.",
+           "Keep all work here, including drafts. Check for newer results from the other roles before publishing.", '', '## What you receive', '']
     for r in ROLES:
         if fresh(d['results'].get(r, [])):
             whole = {scene_of(x['what']) for x in approved(d, r)}  # its parts are in it
@@ -686,9 +717,12 @@ def handout(d, role, sender, given):
     return '\n'.join(out)
 
 
-def first_prompt(d, role, file, given=()):
+def first_prompt(d, role, file, given=(), request=None):
     v = ROLES[role]
+    check = f"Run `{pickup(request)}` first. Continue only after it verifies the folder. " if request else ''
     return (f"You are the {v['title']} of this Roblox animation project. The user chose {v['title']} and is waiting in this chat.\n\n"
+            f"Use only `{ROOT}` as your working directory. {check}Keep work and results under its Studio folder. "
+            "If this folder is unavailable, stop and reopen the assigned project. Never create a second project.\n"
             f"1. Read `AGENTS.md` if you have not yet, then your handout `{file}`: what is approved, what was decided, what is open.\n"
             f"2. Read `Kit/Roles/{v['guide']}/START HERE.md` and work by it.\n"
             f"3. Tell the user in two or three sentences what you received. Then ask your first question as a normal message and end your turn, "
@@ -696,10 +730,17 @@ def first_prompt(d, role, file, given=()):
             "Do not redo approved work, except what your handout lists as changed since, and do not start the work of another role.")
 
 
-def link(app, role, scene):
-    """Windows cuts long addresses, so the link only says where the handout is."""
-    prompt = (f"You are the {ROLES[role]['title']} of this Roblox animation project and the user is waiting in this chat. "
-              f"Run `python Kit/kit.py open {role}{f' --scene {scene}' if scene else ''}` and follow what it prints.")
+def pickup(h):
+    scene = f" --scene {h['scene']}" if h.get('scene') else ''
+    return f"python Kit/kit.py open {h['to']}{scene} --handoff {h['ticket']}"
+
+
+def link(app, h):
+    """Send the folder twice. Some desktop versions keep their previous workspace."""
+    prompt = (f"You are the {ROLES[h['to']]['title']} of this Roblox animation project. "
+              f"Set the working directory for every command to `{ROOT}`. "
+              f"Run `{pickup(h)}` there and follow the verified handoff. "
+              "If the folder is unavailable or verification fails, stop. Never use another folder or start a new film.")
     text, folder = quote(prompt, safe=''), quote(str(ROOT), safe='')
     return {'claude': f'claude://code/new?q={text}&folder={folder}', 'codex': f'codex://new?prompt={text}&path={folder}',
             'terminal': f'claude-cli://open?q={text}&cwd={folder}'}[app]
@@ -722,15 +763,28 @@ def this_app():
     return 'codex' if any(k.startswith('CODEX_') for k in os.environ) else None
 
 
-def new_handout(role, sender, given, by_link=False):
-    scene, kept = given[0] if len(given) == 1 else None, []
+def add_handout(d, role, sender, given, by_link, destination):
+    scene = given[0] if len(given) == 1 else None
+    n = 1 + max((h['n'] for h in d['handoffs']), default=0)
+    name = ROLES[role]['title'].replace('&', 'and') + (f', scene {scene}' if scene else '')
+    file = STUDIO / 'Handoffs' / f'{n:02} {name}.md'
+    file.parent.mkdir(exist_ok=True)
+    file.write_text(handout(d, role, sender, given), encoding='utf-8')
+    h = dict(n=n, to=role, sender=sender, scene=scene, scenes=list(given), at=d.get('approvals', 0), file=short(file), date=today())
+    if by_link:
+        h['by_link'] = True
+    if destination:
+        h.update(ticket=uuid.uuid4().hex[:16], folder=str(ROOT), app=destination)
+    d['handoffs'].append(h)
+    return h
+
+
+def new_handout(role, sender, given, by_link=False, *, destination=None, alongside=None):
+    kept = []
     with change() as d:
-        n = 1 + max((h['n'] for h in d['handoffs']), default=0)
-        name = ROLES[role]['title'].replace('&', 'and') + (f', scene {scene}' if scene else '')
-        file = STUDIO / 'Handoffs' / f'{n:02} {name}.md'
-        file.parent.mkdir(exist_ok=True)
-        file.write_text(handout(d, role, sender, given), encoding='utf-8')
-        d['handoffs'].append(dict(n=n, to=role, sender=sender, scene=scene, scenes=list(given), at=d.get('approvals', 0), file=short(file), date=today()) | (dict(by_link=True) if by_link else {}))
+        h = add_handout(d, role, sender, given, by_link, destination)
+        if alongside:
+            h['alongside'] = add_handout(d, alongside, sender, [], by_link, destination)['ticket']
         for program in [p for p, user in d.get('in_use', {}).items() if user['role'] == sender]:  # the sender is done with it
             if d['mode'] != 'basic' and any(h['to'] == sender and not answered(d, h) for h in d['handoffs']):
                 kept.append(program)  # unless a chat of the same role still works
@@ -738,13 +792,18 @@ def new_handout(role, sender, given, by_link=False):
                 del d['in_use'][program]
     for program in kept:
         print(f"{PROGRAMS[program]} is still reserved for {ROLES[sender]['title']}, because another scene of that role is open. If this chat had it: python Kit/kit.py free {program}\n")
-    return d, short(file)
+    return d, h
 
 
 def cmd_handoff(a):
     d = need()
     role, sender, scene = key(a.role), key(a.sender) if a.sender else None, a.scene
     v = ROLES[role]
+    also = key(a.also) if a.also else None
+    if also and (sender != 'director' or {also, role} != {'world', 'character'} or d['mode'] != 'performance' or scene):
+        stop('--also is for the Director handing World Building and Character Design to two chats in Performance mode.')
+    if scene and not re.fullmatch(r'[0-9]+[a-z]?', scene):
+        stop('use a scene number such as 2 or 2a.')
     just = max((x for x in approved(d, sender) if scene_of(x['what'])), key=lambda x: x['last'], default=None) if sender else None
     move = moving(d, sender, role, just and scene_of(just['what']))
     given = ([scene] if scene else move) if role in SCENE_ROLES else []
@@ -758,56 +817,153 @@ def cmd_handoff(a):
     app = this_app()
     other = a.app or (app if app == 'terminal' and d['mode'] != 'basic' else None)  # these are opened through a link
     home, here = HOMES[v['agent']], 'claude' if app == 'terminal' else app
-    apart = d.get('agents') == 'both' and here and here != home and not a.app and not a.here
+    apart = d.get('agents') == 'both' and here != home and not a.app and not a.here
     if apart and d['mode'] != 'basic':
         other = home  # both agents work side by side: the role goes to the one that is made for it
-    d, file = new_handout(role, sender, given, by_link=bool(other))
-    title = v['title'] + (f' · scene {scene}' if scene else '')
+    destination = (other or app or 'local') if d['mode'] != 'basic' or other else None
+    d, h = new_handout(role, sender, given, by_link=bool(other), destination=destination, alongside=also)
+    file = h['file']
     if d['mode'] == 'basic' and not a.app:
         print(f"Basic mode: no new chat. Carry on here as {v['title']}.\nRead {file} and Kit/Roles/{v['guide']}/START HERE.md, then ask: \"{ask(d, role, given)}\"")
         if apart:
             print(f"The user has both agents and {v['title']} suits {AGENTS[v['agent'].lower()]}. Say in one sentence that it can go on in {APPS[home]} if they like. On their yes: python Kit/kit.py handoff {role} --app {home}")
         return
-    prompt = first_prompt(d, role, file, given)
-    done = '; '.join(f"{ROLES[r]['title']}: {x['what']} ({x['state']})" for r, items in d['results'].items() for x in fresh(items)[-2:]) or 'nothing saved yet'
-    background = (f"Roblox animation project \"{d['name']}\", one chat per role, all in the same folder. So far: {done}. The user continues here with {v['title']}. "
-                  f"The full handout is `{file}`; the rules for every role are in `AGENTS.md`.")
+    print(f'Project folder: {ROOT}\nHandout saved: {file}')
     if other:
-        print(f'Handout saved: {file}')
         if other == home and apart:
             print(f"{v['title']} is the work of {AGENTS[v['agent'].lower()]}, so it goes on in {APPS[home]}. If the user wants it in this app instead: run this again with --here")
-        if open_link(link(other, role, scene)):
-            print(f'{APPS[other]} was opened with the prompt filled in. Tell the user: confirm the folder if asked and press Enter. If the box is empty, type: {role}')
-        else:
-            print(f'{APPS[other]} did not open. Tell the user: open a new chat in this folder in {APPS[other]} and type: {role}')
+        send_link(other, h)
         return
-    name = re.sub('[^a-z0-9]+', '-', f'{role} {scene or ""}'.lower())[:24].strip('-')
-    claude = dict(initiation='user_asked', context='fresh', use_worktree=False, name=name, title=title, prompt=prompt, background=background)
-    codex = dict(title=title, prompt=prompt, target=dict(type='project', projectId=f'<id of the project whose folder is {ROOT}>', environment=dict(type='local')))
-    print(f'Handout saved: {file}\n\nOPEN THE NEW CHAT NOW. The click was the order of the user, do not ask again.')
-    if app in ('claude', None):
-        print('\nClaude app: call mcp__ccd_session__start_session (load it with ToolSearch if needed) with exactly\n' + json.dumps(claude, ensure_ascii=False, indent=1))
-    if app in ('codex', None):
-        print('\nCodex app: take the id from mcp__codex_app__list_projects, then call mcp__codex_app__create_thread with exactly\n' + json.dumps(codex, ensure_ascii=False, indent=1))
-        print(f'It opens in the list of chats, not in front. Tell the user: "The chat {title} is open in the list of chats."')
+    native_request(d, h, app)
     if app and app != home and not d.get('agents'):
         print(f"\nThe user usually gives {v['title']} to {v['agent']} in {APPS[home]}. Open it here all the same, and tell them in one sentence that they can say \"move it to {APPS[home]}\". "
               f"Then run this command again with --app {home}.")
-    print(f'\nTool missing or refused: AGENTS.md, "The continue button", part "If it does not open".')
+
+
+def send_link(app, h):
+    # Give a foreground receiver a chance to acknowledge. A leftover marker can only delay a draft.
+    if not h.get('received') and any(STUDIO.glob(f".ready-{app}-{h['to']}-*")):
+        until = time.monotonic() + 2
+        while time.monotonic() < until:
+            got = next((x for x in need()['handoffs'] if x.get('ticket') == h['ticket']), None)
+            if got and got.get('received'):
+                print(f"Received by {got['received']} in {ROOT}. The existing chat has the handout.")
+                return
+            time.sleep(.1)
+    url = link(app, h)
+    if len(url) < 2000 and open_link(url):
+        print(f'{APPS[app]} was opened with a draft. Confirm {ROOT} if asked and press Enter. Pickup is pending until the receiving chat verifies the folder.')
+    else:
+        print(f'Open {ROOT} in {APPS[app]} and run the pickup below. No work has been transferred yet.')
+    print(f"Recovery in this folder: `{pickup(h)}`. To resend the same draft: python Kit/kit.py reconnect {h['n']} --app {app}")
+
+
+def native_request(d, h, app):
+    role, file, scene = h['to'], h['file'], h['scene']
+    v = ROLES[role]
+    title = v['title'] + (f' · scene {scene}' if scene else '')
+    prompt = first_prompt(d, role, file, covers(h), h)
+    done = '; '.join(f"{ROLES[r]['title']}: {x['what']} ({x['state']})" for r, items in d['results'].items() for x in fresh(items)[-2:]) or 'nothing saved yet'
+    background = (f"Roblox animation project \"{d['name']}\". Use only `{ROOT}`. So far: {done}. "
+                  f"Read `{file}` and the latest `Studio/Progress.md` in that folder.")
+    name = re.sub('[^a-z0-9]+', '-', f'{role} {scene or ""}'.lower())[:24].strip('-')
+    claude = dict(initiation='user_asked', context='fresh', use_worktree=False, cwd=str(ROOT), name=name, title=title, prompt=prompt, background=background)
+    codex = dict(title=title, prompt=prompt, target=dict(type='project', projectId=f'<id of the project whose folder is {ROOT}>', environment=dict(type='local')))
+    print('OPEN THE NEW CHAT NOW for the role the user requested.')
+    if app in ('claude', None):
+        print('\nClaude app: call mcp__ccd_session__start_session (load it with ToolSearch if needed) with exactly\n' + json.dumps(claude, ensure_ascii=False, indent=1))
+    if app in ('codex', None):
+        print('\nCodex app: match exactly one local project by its full path in mcp__codex_app__list_projects. '
+              'Never match by name or reuse the sending project by default. Only with that exact id call mcp__codex_app__create_thread with\n' + json.dumps(codex, ensure_ascii=False, indent=1))
+        print(f'Confirm the returned working folder before reporting that {title} is open in the list of chats.')
+    print(f"If the tool or matching project is unavailable, reuse this handoff: python Kit/kit.py reconnect {h['n']} --app {app or '<app>'}")
+
+
+def cmd_reconnect(a):
+    d = need()
+    h = next((x for x in current_handoffs(d) if x['n'] == a.number), None)
+    if not h or not h.get('ticket') or Path(h['folder']) != ROOT or not (ROOT / h['file']).is_file():
+        stop('no current, verified handoff with this number in this folder. Check status before continuing.')
+    print(f'Project folder: {ROOT}')
+    send_link(a.app, h)
+
+
+def receive(role, scene, ticket, *, waiting=False):
+    """Confirm the same project and the exact assignment under the project writer lock."""
+    if Path.cwd().resolve() != ROOT:
+        stop(f'wrong working folder. Set the working directory to {ROOT} and retry the original command.')
+    with change() as d:
+        h = next((x for x in d['handoffs'] if x.get('ticket') == ticket), None)
+        if not h or Path(h['folder']) != ROOT or h['to'] != role or h.get('scene') != scene:
+            stop('wrong project folder, role or scene. Return to the folder and command in the original handoff.')
+        if h not in current_handoffs(d):
+            stop('this handoff was completed or replaced. Read status for the current assignment.')
+        if waiting and h.get('received'):
+            stop('another chat already received this handoff.')
+        path = (ROOT / h['file']).resolve()
+        if not path.is_relative_to(STUDIO / 'Handoffs') or not path.is_file() or not (STUDIO / 'Plan.md').is_file():
+            stop('the handout or plan is missing from the assigned project folder.')
+        companion = next((x for x in current_handoffs(d) if x.get('ticket') and x['ticket'] == h.get('alongside')
+                          and not x.get('received') and not h.get('received')), None)
+        h.pop('by_link', None)
+        h.setdefault('received', this_app() or h.get('app', 'local'))
+    print(f"Verified project folder: {ROOT}\nResults for this role: {STUDIO / ROLES[role]['work']}")
+    if companion:
+        print('The user also requested this role in parallel. Start its separate chat in this same folder.')
+        native_request(d, companion, 'claude' if h['received'] == 'terminal' else h['received'] if h['received'] in APPS else None)
+    return d, h['file'], covers(h)
+
+
+def cmd_wait(a):
+    """One foreground pickup. No account access, background process or commands from files."""
+    role, app = key(a.role), this_app()
+    if Path.cwd().resolve() != ROOT or not app:
+        stop(f'run wait inside the receiving app in the project folder {ROOT}.')
+    if not 0 <= a.seconds <= 300:
+        stop('choose a wait of 0 to 300 seconds.')
+    if need()['mode'] == 'basic':
+        stop('Basic mode stays in the current chat.')
+    until = time.monotonic() + a.seconds
+    with tempfile.NamedTemporaryFile(dir=STUDIO, prefix=f'.ready-{app}-{role}-'):
+        print(f'Ready for {role} in {app} at {ROOT}', flush=True)
+        while True:
+            match = next((h for h in current_handoffs(need()) if h.get('app') == app and h['to'] == role
+                          and h.get('ticket') and not h.get('received') and (not a.scene or a.scene in covers(h))), None)
+            if match:
+                d, file, given = receive(role, match['scene'], match['ticket'], waiting=True)
+                show_handout(d, role, file, given)
+                return
+            if time.monotonic() >= until:
+                print('Nothing pending. A later handoff can still open the app.')
+                return
+            time.sleep(.2)
 
 
 def cmd_open(a):
+    if a.handoff and not STATE.is_file():
+        stop('this folder has no project. Return to the exact folder named in the handoff and retry there.')
+    if a.scene and not re.fullmatch(r'[0-9]+[a-z]?', a.scene):
+        stop('use a scene number such as 2 or 2a.')
     d = need()
     role = key(a.role)
-    last = next((h for h in reversed(d['handoffs']) if h['to'] == role), None)
-    if last and last.get('by_link') and (ROOT / last['file']).exists():  # made for exactly this chat
+    last = next((h for h in reversed(d['handoffs']) if h['to'] == role and (not a.scene or a.scene in covers(h))), None)
+    if a.handoff:
+        d, file, given = receive(role, a.scene, a.handoff)
+    elif last and last.get('by_link') and (ROOT / last['file']).exists() and not last.get('ticket'):  # old kit
         with change() as d:
             next(h for h in d['handoffs'] if h['n'] == last['n']).pop('by_link', None)
         file, given = last['file'], covers(last)
+    elif last and last.get('ticket') and not last.get('received') and last in current_handoffs(d) and (not a.scene or last.get('scene') == a.scene):
+        d, file, given = receive(role, last['scene'], last['ticket'])
     else:  # the name of the role is typed when a chat did not open or broke off: its scenes go on here
         broken = next((h for h in reversed(d['handoffs']) if h['to'] == role and not answered(d, h)), None)
         given = [a.scene] if a.scene else [n for n in covers(broken) if not answered(d, broken, n)] if broken else []
-        d, file = new_handout(role, None, given if role in SCENE_ROLES else [])
+        d, h = new_handout(role, None, given if role in SCENE_ROLES else [])
+        file = h['file']
+    show_handout(d, role, file, given)
+
+
+def show_handout(d, role, file, given):
     print(first_prompt(d, role, file, given) + f'\n\n===== {file} =====\n')
     print((ROOT / file).read_text(encoding='utf-8'))
 
@@ -893,13 +1049,22 @@ def main():
     s.add_argument('--answers', help='the open point this decision settles, word for word')
     s = sub.add_parser('handoff')
     s.add_argument('role')
+    s.add_argument('--also', help='start World Building and Character Design together')
     s.add_argument('--from', dest='sender')
     s.add_argument('--scene')
     s.add_argument('--app', choices=list(APPS), help='open the other app through a link; the user presses Enter there')
     s.add_argument('--here', action='store_true', help='stay in this app, although the other agent usually does this role')
+    s = sub.add_parser('reconnect')
+    s.add_argument('number', type=int)
+    s.add_argument('--app', choices=list(APPS), required=True)
+    s = sub.add_parser('wait')
+    s.add_argument('role')
+    s.add_argument('--scene')
+    s.add_argument('--seconds', type=int, default=90)
     s = sub.add_parser('open')
     s.add_argument('role')
     s.add_argument('--scene')
+    s.add_argument('--handoff', help='verify a specific assignment before starting work')
     s = sub.add_parser('use')
     s.add_argument('program', choices=list(PROGRAMS))
     s.add_argument('role')

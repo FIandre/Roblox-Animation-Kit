@@ -162,6 +162,17 @@ class Kits(unittest.TestCase):
 
 
 class Pack(Kits):
+    def test_pack_only_carries_the_commit_preference(self):
+        root = self.kit()
+        put(root / '.claude/settings.json', {'attribution': {'commit': '', 'pr': 'local'}, 'env': {'PRIVATE': 'local'}})
+        put(root / '.claude/settings.local.json', {'local': True})
+        put(root / 'Studio/project.json', {'name': 'Private project', 'handoffs': [{'folder': str(root)}]})
+        with zipfile.ZipFile(quiet(carry.pack, root)[0]) as z:
+            self.assertEqual([n for n in z.namelist() if n.startswith(('.claude/', 'Studio/'))], ['.claude/settings.json'])
+            settings = z.read('.claude/settings.json')
+            self.assertEqual(json.loads(settings), {'attribution': {'commit': ''}})
+            self.assertEqual(json.loads(z.read(carry.MANIFEST))['files']['.claude/settings.json'], carry.sha(settings))
+
     def test_pack_and_unpack(self):
         root = self.kit()
         for junk in ('Studio/Plan.md', 'Kit/CC-Session-Logs/x.md', 'Kit/Roles/__pycache__/a.pyc', 'Kit/a.tmp', 'Kit/library-path.txt', 'Kit/.git/x', 'Other.md'):

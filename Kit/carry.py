@@ -255,6 +255,15 @@ def pack(root, target=None, anyway=False):
     here = walk(root)
     items = [r for r in here if not r.startswith(RENDERS)] + ([RENDERS] if (root / RENDERS).is_dir() else [])
     data = {r: None if r.endswith('/') else clean(r, (root / r).read_bytes(), name) for r in items}
+    # Preserve the kit's one portable preference, never project hooks, permissions or local app settings.
+    preference = '.claude/settings.json'
+    try:
+        attribution = load(root / preference, {}).get('attribution')
+    except (AttributeError, ValueError, OSError):
+        attribution = None
+    if isinstance(attribution, dict) and attribution.get('commit') == '':
+        items.append(preference)
+        data[preference] = (json.dumps({'attribution': {'commit': ''}}, indent=2) + '\n').encode()
     found = [f'{r}:{n}  {what}' for r, d in data.items() for n, what in private(r, d or b'')]
     if found:
         print(f'Private details in {len(found)} line(s):\n  ' + '\n  '.join(found[:60]) + ('\n  ...' if len(found) > 60 else ''))

@@ -15,7 +15,7 @@ Right after the mode and the agents, show all six roles as clickable options. Tw
 
 A new film usually starts with World Building and Character Design at the same time, each in its own chat. Then the Animator puts both together for a test, then VFX, sound and font, and the final render. Say that in one sentence, as the recommendation.
 
-**The user picks.** Every pick is a continue button. For each picked role run `python Kit/kit.py handoff <role> --from director` and open its chat as in `AGENTS.md`, "The continue button". Do not put a question of your own in front of it: the new chats ask theirs.
+**The user picks.** For World Building and Character Design together, run `python Kit/kit.py handoff world --also character --from director` once. Otherwise run `python Kit/kit.py handoff <role> --from director` for each selected role. Follow "The continue button" in `AGENTS.md`. Keep every role in this film's folder. Each new chat asks its own first question.
 
 **The user sends a script instead of a pick.** Make the plan first, below. Its last question offers the roles again.
 

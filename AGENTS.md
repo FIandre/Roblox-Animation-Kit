@@ -1,16 +1,18 @@
 # Roblox animation project
 
-One film, made the way a studio makes it: one role after the other, one chat per role, and every result approved by the user before the next role builds on it. This folder is the project. Run every command from here.
+Use one folder per film. World Building and Character Design can run together. Each role waits for the user's approval before another role builds on its work.
 
 The user's own description of the workflow is `Kit/Starting prompt.md`. Their newest words in the chat come first, then that file, then this one.
 
 ## First message
 
-Run `python Kit/kit.py status`. Then take the first line that fits:
+**Confirm the project folder before any work.** A folder assigned by the user or named in a handoff takes precedence over the app's last project. Set the working directory explicitly for every command, file edit, export and preview. Use the folder containing this film's `Kit`, `AGENTS.md` and `Studio`. If an existing film was assigned, never unpack a second copy or start another film. When resuming by session ID, recover that session's project folder first. If access is missing, open that exact folder in the app and leave all other projects untouched.
+
+For a handoff, run its exact `open … --handoff …` command there first. Stop if the check fails. Otherwise run `python Kit/kit.py status` and check the printed project folder. Read `Studio/Progress.md` and `Studio/Plan.md` before work and check again before each handoff. The latest decisions in these files take priority over older handout snapshots. Keep drafts, sources, scripts and exports inside the role's own folder under `Studio`. Never stage them under a different project. Use the following table to select the next action.
 
 | The user's message | What you do |
 |---|---|
-| contains "You are the … of this Roblox animation project" | A continue button opened this chat. Follow the message. |
+| contains "You are the … of this Roblox animation project" | Follow the verified handoff. If two roles were selected, also open the companion chat using the exact request returned by the first pickup. |
 | names a role, or says "continue with …" | Run `python Kit/kit.py open <role>` and follow what it prints. |
 | anything else, and there is no project yet | Ask for the mode and the agents, below. If the message already holds a script or references, keep them for `Studio/Plan.md`. |
 | anything else, and a project exists | Say in two sentences where the project stands. Offer the next roles as clickable options. |
@@ -55,19 +57,20 @@ Every result ends the same way. Save it with its files: `python Kit/kit.py save 
 - **"Scene is finished"** (Render, while the other scenes are still in other chats) approves this one. Then tell the user in which chat the next scene waits: `save` names it.
 - **"Film is finished"** (Render, once every scene is done) approves the last picture and stays in this chat: "The end of the film" in `Kit/Roles/Director Handout/START HERE.md`.
 - **"I want to change something"**: ask what.
-- **"Continue with …"** opens a new chat for that role, at once, with its handout already sent. The click is the order: the user does not confirm, copy or type anything here.
+- **"Continue with …"** requests the next role. Reuse its verified pickup when available. A draft is pending until the receiving chat confirms the project folder.
 
 **Basic mode** opens no chats: do steps 1 and 2, then carry on here as the next role.
 
 **Performance mode**, on "Continue with …":
 
 1. Save the approval of the version they just saw: `python Kit/kit.py save <your role> "<result>" --approved --said "<their words, or the button>"`
-2. Make the handout: `python Kit/kit.py handoff <next role> --from <your role>`. `save` printed it with the right scene. Add `--scene 2` yourself when only scene 2 moves on, also for scene 1. Two picks at once: save once, run `handoff` once per role, then open both chats.
-3. Call the tool it names with exactly the values it prints. The new chat has the name of the role and asks its first question by itself.
-   - Claude: `mcp__ccd_session__start_session`, then `mcp__ccd_window__open_session_in` with the new `session_id` and target `focus`, so that the user lands in the new chat. Refused: try `split`; refused again: the link in step 4 is enough. Two chats at once: skip the second call.
-   - Codex: `mcp__codex_app__create_thread`. The new chat does not come to the front, so tell the user: "The Animator's chat is open in the list of chats."
-   - The other agent's app (both agents, and the role belongs to the other one): `handoff` opened it with the message filled in and prints no tool. Tell the user to press Enter there. Two picks for that app: run the second `handoff` once the user has sent the first message.
-4. Write one line with the link to the new chat (Claude: `[Animator](#local_<id>)`) and end your turn. Your role is done (the Director stays); the next one belongs to the new chat.
+2. Run `python Kit/kit.py handoff <next role> --from <your role>` with the scene printed by `save`. For a specific scene, include `--scene 2`, for example. When the user picked both design roles, run **one** command, `python Kit/kit.py handoff world --also character --from director`. The receiving app starts the second role in its own chat after verifying the first.
+3. Follow the result. **Received** means an existing chat has picked it up. A draft requires the user to confirm the folder if prompted and press Enter. For a native chat request, use the printed values and the user's chosen roles.
+   - In Claude, pass the exact `cwd` and `use_worktree=false` to `mcp__ccd_session__start_session`. Focus the new session with `mcp__ccd_window__open_session_in` if available.
+   - In Codex, use `mcp__codex_app__list_projects` and match the full resolved path on the local host. Use only that project's ID and a local environment in `mcp__codex_app__create_thread`. If no exact match exists, use the reconnect command below. Never substitute a similarly named folder or the parent's workspace.
+4. Check status. Report only what happened. If a draft is pending, name the target folder and app. If verified, link the chat when possible. Never create another assignment to retry an existing one.
+
+When both chats are already working and a transfer is imminent, the receiving chat can run `python Kit/kit.py wait <role> --seconds 90` in this folder. It takes one matching handoff in the foreground and exits. Use `--scene 2` to wait for just that scene. An active receiver avoids another draft. If the wait ends, continue normally. No background listener is needed.
 
 When the app later tells you that the other chat finished a turn, one short line is enough. Its questions are for the user, in that chat.
 
@@ -75,9 +78,9 @@ When the app later tells you that the other chat finished a turn, one short line
 
 Take the first that works:
 
-1. Claude refuses because too many chats run or because the user did not start this turn: call the tool again with `initiation` set to `own_initiative`. The user gets a card and clicks it.
-2. The tool is missing: `python Kit/kit.py handoff <next role> --from <your role> --app claude` (or `codex`, or `terminal`). It opens that app with the prompt filled in. The user confirms the folder and presses Enter. The same command moves a role to the other app when the user asks for that.
-3. Tell the user: "Open a new chat in this folder and type: animator". The role name is enough, the first message above does the rest.
+1. Check `python Kit/kit.py status` in the assigned folder. An existing chat can run the exact pickup command shown beside its pending role.
+2. If the target app is missing the chat, run `python Kit/kit.py reconnect <number> --app codex` (or `claude` or `terminal`). This reuses the handout and scene. The app may require a folder confirmation and Enter.
+3. If the draft is empty, open the assigned folder and type the role. If a link was replaced, use the current handoff shown by status.
 
 ## Rules for every role
 

@@ -1,17 +1,17 @@
 {
- "version": 1,
+ "version": 3,
  "made": "2027-01-01",
  "files": {
-  "START HERE.md": "63e0efef4cb681ab62139480d23a6bdcb81381d5205a5795612dad5bab6cf4bd",
-  "AGENTS.md": "3654d4c4a03d693e076efaa8be9e14ee2487659f08d8921517c6ce13f46c9700",
+  "START HERE.md": "aedf2992b0ed7bace74b884c81c878b72910f1f774cbf5689b0155ef01e90485",
+  "AGENTS.md": "fdb29812614737bea56ec0ebb93697078a0f4c8c06b16516573abf77de562b6a",
   "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
   "Kit/Software setup.md": "667b8deccd88effe53e60010730438b4b590def7d4b08e199f39d804c694d365",
   "Kit/Starting prompt.md": "6584a404ba9e12e696761776842f2231b1b5c12e2f5605a2e132d969a1c66b1a",
-  "Kit/carry.py": "df8606916aadd578bc20e865846d2904c78583a6ebb8a66a879102969ebcd441",
-  "Kit/kit.py": "4e34a896ae6987634caf6f819a40fe4a0c4ddb3f75a25d389078919657758da6",
+  "Kit/carry.py": "3565707c2c8d367baf49a53c9c535d3d1c8885d9172d3318259a26afc4f51a9c",
+  "Kit/kit.py": "bba7de886c416e9ea80e5f91c4e79471b0cca0134db6435a84026c3d2b41c388",
   "Kit/learn.py": "70fba9da70f59d370621b849d5ce9354a04b0dfbaa443aba429df68fe26561f5",
-  "Kit/test_carry.py": "c0920456ffc3d57d6366a88bec8f5648f0022bd7afe8e6284602d6848f14322a",
-  "Kit/test_kit.py": "a0d0db68c33f99e179c37921b8cc34d4725663680fbb631392b83f3bc211524d",
+  "Kit/test_carry.py": "e242efabd3b6c77a11aadfef940b2fa5b6d5724d0b5b417f7e0b81d3d6905833",
+  "Kit/test_kit.py": "e95c9d5da9d37f533d43424c87c2ffdda324501841901c1b70ee25e8e359d1cf",
   "Kit/Roles/Animator Handout/Animation and Camera Rules.md": "74846891e746f38d47394240cef7ed8a8ad0df8ed84e6329d3791e9bb4307e5a",
   "Kit/Roles/Animator Handout/START HERE.md": "943a38b4bc8ac8b11be2989966245ebbac08641e4c452091e75407e9e607e92f",
   "Kit/Roles/Animator Handout/Fight engine/Approved fight.blend": "0bc950dcc88ac1bacc27ac4e2f0cec6d1710fb67f0609ae153eca1d6e93a8e6e",
@@ -540,7 +540,7 @@
   "Kit/Roles/Character Design Handout/Tools/test_obj.py": "fc55e9aa5d5801407ccf6bdb0bee17e416b6b5a2f10eedcbf413aa06e8b17419",
   "Kit/Roles/Character Design Handout/Tools/verify.py": "e9177e145d3060e0d405eb3c89c6f02945ad62985b03e3009c32ecab276f349b",
   "Kit/Roles/Director Handout/Plan template.md": "40ae1d07db9f61538df0197c98077fa6eb13720c251d1e7ac988eca8276dc4e2",
-  "Kit/Roles/Director Handout/START HERE.md": "a6f6ebc598fc45d1bc6c486b36a3ea39f505eb6fa4b042dd0ec3d38d1e31530b",
+  "Kit/Roles/Director Handout/START HERE.md": "69e7cd7725df4abe9ce6d0586c5a1563e33ba02d23a89c0b83e89c5b886f9776",
   "Kit/Roles/Director Handout/Library/Index.md": "d79b7d404d55f5ab2d78af0733e4ddf4674d8e83dd34f9021a71b5f8b1fc56bf",
   "Kit/Roles/Director Handout/Library/Lessons.md": "5326b0648859ef95a18220cddda4da43de54c8eb6b330cadd768efd517cfb2d5",
   "Kit/Roles/Director Handout/Library/Rules.md": "285ebfd6612f233b5119a1ec8aa658a9e98f67e8f1f1c12eb94de0ef243722f1",
@@ -712,7 +712,33 @@
   "Kit/Roles/World Building Handout/References/Building.md": "fc0e6731fe1ef037252d7f09349a6114f3adac57726b583ce8ac0f36a6f75c4a",
   "Kit/Roles/World Building Handout/References/Finding assets.md": "ab1a26fb8448d58e4a3b3f2ee1cb9d1595358fd20056961ccc307bec716af462",
   "Kit/Roles/World Building Handout/References/Frame analysis.md": "79610ca1955d44435a07fed88efa398f69ed733d1122fbd213f2a8d3ebe89500",
-  "Kit/Roles/World Building Handout/Tools/board.py": "6eddd4209a674f50052cd12f2a7b00fc9751b6e72a337e4f0807a3be42cf2c2b"
+  "Kit/Roles/World Building Handout/Tools/board.py": "6eddd4209a674f50052cd12f2a7b00fc9751b6e72a337e4f0807a3be42cf2c2b",
+  ".claude/settings.json": "dec7df545bac2bf77133db0ffba65d8c26a4df7e49dd0a04054005815604abc0"
  },
- "older": {}
+ "older": {
+  "START HERE.md": [
+   "63e0efef4cb681ab62139480d23a6bdcb81381d5205a5795612dad5bab6cf4bd"
+  ],
+  "AGENTS.md": [
+   "3654d4c4a03d693e076efaa8be9e14ee2487659f08d8921517c6ce13f46c9700"
+  ],
+  "Kit/carry.py": [
+   "df8606916aadd578bc20e865846d2904c78583a6ebb8a66a879102969ebcd441"
+  ],
+  "Kit/kit.py": [
+   "4e34a896ae6987634caf6f819a40fe4a0c4ddb3f75a25d389078919657758da6"
+  ],
+  "Kit/test_carry.py": [
+   "c0920456ffc3d57d6366a88bec8f5648f0022bd7afe8e6284602d6848f14322a"
+  ],
+  "Kit/test_kit.py": [
+   "a0d0db68c33f99e179c37921b8cc34d4725663680fbb631392b83f3bc211524d"
+  ],
+  "Kit/Roles/Director Handout/START HERE.md": [
+   "a6f6ebc598fc45d1bc6c486b36a3ea39f505eb6fa4b042dd0ec3d38d1e31530b"
+  ],
+  ".claude/settings.json": [
+   null
+  ]
+ }
 }
