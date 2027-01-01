@@ -1,0 +1,4 @@
+{"note":"Measured from the character models. Y up, front = -Z, right hand = +X, feet y 0. My joints: front = +Z, right hand = -X, so turn 180 degrees about Y. Klee and Furina are R6 (no elbow, knee, wrist, ankle): bake shoulder-to-hand and hip-to-foot as one straight limb. femme is R15.",
+ "navy":{"actor":"Furina","rig":"R6","torso":[0,3.0,0],"head":[0,0.95,0],"shoulder":[0.65,0.46,0],"hip":[0.49,-0.74,0],"arm":1.68,"leg":2.25,"prop":"Splendor of Tranquil Waters","propParent":"RightArm","propAt":[0.82,-1.52,-0.29],"propLowHigh":[-0.74,3.91]},
+ "copper":{"actor":"Klee","rig":"R6","torso":[0,2.72,0],"head":[0,0.95,0],"shoulder":[0.65,0.46,0],"hip":[0.49,-0.46,0],"arm":1.68,"leg":2.26,"prop":"Dodoco Tales","propParent":"RightArm","propAt":[1.39,-1.58,-1.31],"propHovers":true},
+ "femme":{"actor":"femme","rig":"R15","lower":[0,1.86,0],"prop":"Staff of Homa","propParent":"RightHand","propAt":[0.07,-0.29,-0.1],"propLowHigh":[-3.0,4.0]}}

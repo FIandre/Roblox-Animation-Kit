@@ -1,0 +1,887 @@
+"""Roblox Animation Kit: one project, one chat per role, and lessons that travel to the next project.
+
+  python Kit/kit.py status                              where are we, what comes next
+  python Kit/kit.py start --mode performance --name "Frost village"      (or --mode basic)
+  python Kit/kit.py save world "background 1 version 1" --file "Studio/1 World Building/background_1_v01.png"
+  python Kit/kit.py save world "background 1 version 1" --approved --said "the user's own words"
+  python Kit/kit.py note animator "Scene 2 plays at night"               a decision or a fact
+  python Kit/kit.py note animator "Who wins the fight?" --open           still to be decided, or work for that role
+  python Kit/kit.py note animator "The mage wins" --answers "Who wins the fight?"      settles or replaces an earlier note
+  python Kit/kit.py handoff animator --from world       the "continue with animator" button
+  python Kit/kit.py handoff animator --from world --app claude           the same, opened in the other app
+  python Kit/kit.py open animator                       the handout of a role, for a chat opened by hand
+  python Kit/kit.py use blender animator                take the open Blender (or: use studio world). Only one role at a time
+  python Kit/kit.py free blender                        give it back
+  python Kit/kit.py lessons [role]                      what the kit has learned
+  python Kit/kit.py check                               is the software here, is the kit complete
+  python Kit/kit.py pack                                new kit zip with everything learned
+  python Kit/kit.py learn-from "folder or zip"          take over what another project learned
+
+Roles: director, world, character, animator, vfx, sound, render.
+"""
+import argparse
+import contextlib
+import datetime
+import importlib.util
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+from urllib.parse import quote
+
+sys.dont_write_bytecode = True
+KIT = Path(__file__).resolve().parent
+ROOT = KIT.parent
+STUDIO = ROOT / 'Studio'
+STATE = STUDIO / 'project.json'
+
+# 'ask' is the first question of the role, 'agent' who usually does it. 'next' are its continue buttons.
+ROLES = {
+    'director': dict(title='Director', guide='Director Handout', work='', agent='Opus', next=['world', 'character'],
+                     ask='What is the film about? Paste your script or describe it.'),
+    'world': dict(title='World Building', guide='World Building Handout', work='1 World Building', agent='Astra', next=['character', 'animator'],
+                  ask="Describe or input a video (can be a link) of the terrain, world or buildings you'd like to be replicated. A picture works too."),
+    'character': dict(title='Character Design', guide='Character Design Handout', work='2 Character Design', agent='Astra', next=['animator'],
+                      ask='Describe the character or input an image (can be a link).'),
+    'animator': dict(title='Animator', guide='Animator Handout', work='3 Animation', agent='Opus', next=['vfx'],
+                     ask='What happens in scene {n}? Paste the script or describe it. A reference video or link helps.'),
+    'vfx': dict(title='VFX', guide='VFX Agent Handout', work='4 VFX', agent='Astra', next=['sound'],
+                ask='Scene {n} gets its effects now. Do you have a look in mind? A picture, video or link helps.'),
+    'sound': dict(title='Sound Engineer & Font Animation', guide='Battle Sound Handout', work='5 Sound', agent='Astra', next=['render'],
+                  ask='Scene {n} gets its sound and animated words now. Do you have clips whose sound or words you like?'),
+    'render': dict(title='Render', guide='Render Agent Handout', work='6 Render', agent='Astra', next=[],
+                   ask='Which look do you want? Send reference pictures, a video or a link, or pick one of the stored looks.'),
+}
+OTHER_NAMES = {'world building': 'world', 'background': 'world', 'character design': 'character', 'characters': 'character', 'animation': 'animator',
+               'effects': 'vfx', 'sound engineer': 'sound', 'sound design': 'sound', 'font': 'sound', 'font animation': 'sound', 'rendering': 'render'}
+SCENE_ROLES = ['animator', 'vfx', 'sound', 'render']  # these work scene by scene, in this order
+RULES = {'animator': 'Animation and Camera Rules.md', 'sound': 'battle-sound-design/SKILL.md', 'render': 'AGENTS.md'}  # the others: Library/Rules.md
+APPS = {'claude': 'Claude', 'codex': 'Codex', 'terminal': 'Claude Code in a terminal'}
+PROGRAMS = {'blender': 'Blender', 'studio': 'Roblox Studio'}
+
+
+def stop(text):
+    sys.exit('Stopped: ' + text)
+
+
+def key(name):
+    k = re.sub(r'^continue with ', '', name.strip().lower())
+    k = next((r for r, v in ROLES.items() if k in (r, v['title'].lower())), OTHER_NAMES.get(k))
+    return k or stop(f'"{name}" is not a role. Roles: {", ".join(ROLES)}.')
+
+
+def today():
+    return datetime.date.today().isoformat()
+
+
+LAYERS = {'animation', 'motion', 'effect', 'effects', 'vfx', 'fx', 'sound', 'audio', 'render', 'picture'}
+
+
+def version(what):
+    """'Scene 1, version 03' and 'scene_1_v03' are both ('scene 1', 3). Without a number: (name, None)."""
+    m = re.search(r'(?<![a-z])(?:version|v)[\s._-]*0*(\d+)(?!\w)', what.lower())
+    name = (what[:m.start()].strip() and what[:m.start()] or what[m.end():]) if m else what
+    name = re.sub(r'[\W_]+', ' ', name).strip().lower()
+    if scene_of(name):  # 'scene 1 effects' from the VFX artist is their scene 1
+        name = ' '.join(w for w in name.split() if w not in LAYERS) or name
+    return name, int(m.group(1)) if m else None
+
+
+def fresh(items):
+    """Without the versions that a newer one replaced."""
+    return [x for x in items if x['state'] != 'replaced']
+
+
+def scene_of(what):
+    """'scene_2_v01' is scene 2, 'scene 2a version 1' is part 2a."""
+    m = re.search(r'scene[\s._-]*0*(\d+(?:[a-z](?![a-z\d]))?)', what.lower())
+    return m and m.group(1)
+
+
+def whole(n):
+    """Part 2a belongs to scene 2."""
+    return n.rstrip('abcdefghijklmnopqrstuvwxyz')
+
+
+def is_test(what):
+    """The Animator tries background and characters before the first scene."""
+    return 'test' in what.lower() and not scene_of(what)
+
+
+def short(path):
+    """A path as seen from the project folder, with / so that it works everywhere."""
+    p = Path(path)
+    p = p if p.is_absolute() else ROOT / p
+    try:
+        return p.resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return p.as_posix()
+
+
+# ---------- the project file ----------
+
+def read():
+    return json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else None
+
+
+def need():
+    return read() or stop('there is no project in this folder yet. Ask the user for the mode, then run: python Kit/kit.py start --mode performance')
+
+
+@contextlib.contextmanager
+def change():
+    """Several chats save at the same time: one after the other, and never half a file."""
+    lock = STUDIO / 'project.lock'
+    for attempt in range(150):
+        try:
+            os.close(os.open(lock, os.O_CREAT | os.O_EXCL))
+            break
+        except (FileExistsError, PermissionError):
+            with contextlib.suppress(OSError):
+                if time.time() - lock.stat().st_mtime > 30:  # left behind by a chat that was stopped
+                    lock.unlink()
+            time.sleep(.1)
+    else:
+        stop('another chat is still saving. Try again in a few seconds.')
+    try:
+        d = read() or {}
+        yield d
+        for path, text in ((STATE, json.dumps(d, indent=1, ensure_ascii=False)), (STUDIO / 'Progress.md', progress(d))):
+            tmp = path.with_suffix(path.suffix + '.tmp')
+            tmp.write_text(text, encoding='utf-8')
+            for attempt in range(20):
+                try:
+                    tmp.replace(path)
+                    break
+                except PermissionError:  # open in another program for a moment
+                    time.sleep(.1)
+            else:
+                stop(f'{short(path)} is open in another program. Close it and try again.')
+    finally:
+        with contextlib.suppress(OSError):
+            lock.unlink()
+
+
+def table(items):
+    rows = ['| What | State | Files | The user said |', '|---|---|---|---|']
+    for x in items:
+        files = '<br>'.join(f'`{f}`' for f in x['files']) or '-'
+        rows.append(f"| {x['what']} | {x['state']} | {files} | {x.get('said') or '-'} |".replace('\n', ' '))
+    return rows
+
+
+def points(notes, open_):
+    return [f"- {ROLES[n['role']]['title']}{'' if open_ else ', ' + n['date']}: {n['text']}" for n in notes if n['open'] == open_]
+
+
+OLDEST_FIRST = 'Oldest first. If two contradict each other, the lower one counts.'
+
+
+def progress(d):
+    out = [f"# {d['name']}", '', f"{d['mode'].capitalize()} mode. Written by `kit.py`, do not edit. The script and the scenes are in `Plan.md`.", '']
+    for r, v in ROLES.items():
+        items = d['results'].get(r, [])
+        chats = [h for h in d['handoffs'] if h['to'] == r]
+        if items or chats:
+            out += [f"## {v['title']}", '']
+            out += table(items) + [''] if items else ['Started, nothing saved yet.', '']
+    for title, open_ in (('Still open', True), ('Decisions', False)):
+        if points(d['notes'], open_):
+            out += [f'## {title}', '', *([] if open_ else [OLDEST_FIRST, '']), *points(d['notes'], open_), '']
+    return '\n'.join(out)
+
+
+# ---------- commands of the project ----------
+
+def cmd_start(a):
+    first = not STATE.exists()
+    for folder in ['References', 'Handoffs', *(v['work'] for v in ROLES.values() if v['work'])]:
+        (STUDIO / folder).mkdir(parents=True, exist_ok=True)
+    plan = STUDIO / 'Plan.md'
+    if not plan.exists():
+        shutil.copyfile(KIT / 'Roles' / ROLES['director']['guide'] / 'Plan template.md', plan)
+    with change() as d:
+        d['name'] = a.name or d.get('name') or ROOT.name
+        d['mode'] = a.mode
+        d.setdefault('created', today())
+        for k, empty in (('results', {}), ('notes', []), ('handoffs', [])):
+            d.setdefault(k, empty)
+    print(f'{"Project started" if first else "Project kept, mode set"}: {d["name"]}, {a.mode} mode. The work goes into Studio/.')
+    print('Next: Kit/Roles/Director Handout/START HERE.md, part "%s mode".' % a.mode.capitalize())
+
+
+# ---------- what is done, and what comes next ----------
+
+def rows(section):
+    """The filled lines of a table in the plan."""
+    plan = STUDIO / 'Plan.md'
+    part = re.search(rf'^## {section}$(.*?)(?=^## |\Z)', plan.read_text(encoding='utf-8') if plan.exists() else '', re.M | re.S)
+    lines = [line.strip() for line in (part.group(1) if part else '').splitlines() if line.strip().startswith('|')]
+    ruler = next((i for i, line in enumerate(lines) if re.fullmatch(r'[|\s:-]+', line) and '-' in line), -1)
+    return [row for line in lines[ruler + 1:] if any(row := [c.strip() for c in line.strip('|').split('|')])]
+
+
+def scenes():
+    """The scenes of the plan: number (or part, 2a) and the text of the line. Empty: the plan does not say."""
+    return {m.group(1): row for row in rows('Scenes') if any(row[1:]) and (m := re.match(r'(?:scene\s*)?0*(\d+(?:[a-z](?![a-z\d]))?)', row[0].lower()))}
+
+
+def approved(d, role):
+    return [x for x in d['results'].get(role, []) if x['state'] == 'approved' and not (role == 'animator' and is_test(x['what']))]
+
+
+def named(name, text):
+    """Does the text speak of this background or character? 'background 2' by its number, 'Orin the mage' by one of its words."""
+    number = re.search(r'\d+', name)
+    words = [number.group()] if number else [w for w in re.findall(r'\w+', name.lower()) if len(w) > 2 or name.lower() == w]
+    return any(re.search(rf'(?<![^\W_])0*{re.escape(w)}(?![^\W_])', text.lower()) for w in words)
+
+
+def waiting(d, role):
+    return [x for x in d['results'].get(role, []) if x['state'] == 'waiting for the user']
+
+
+def changed(d, shown=False):
+    """Approved scenes that were made before something they build on got a newer approved version: (role, result, the newer ones).
+    'base' is how many approvals there were when the result was made, or when the user approved it once more. shown: those that wait for a yes too."""
+    order, plan, news = list(ROLES), scenes(), []
+    for r in order[1:-1]:
+        for x in approved(d, r):
+            name = version(x['what'])[0]
+            if any(y is not x and version(y['what'])[0] == name and y.get('first', x['first']) < x['first'] for y in d['results'][r]):
+                news.append((r, scene_of(x['what']), name, x))
+    out = []
+    for r in SCENE_ROLES:
+        for x in approved(d, r) + (waiting(d, r) if shown else []):
+            n, hits = scene_of(x['what']), []
+            for q, scene, name, y in news:
+                column = {'world': 1, 'character': 2}.get(q)
+                if column:  # the plan says which scenes it is in; if it never names it, it can be all of them
+                    where = {k for k, row in plan.items() if len(row) > column and named(name, row[column])}
+                    here = not where or n in where or not n
+                else:
+                    here = scene == n
+                if here and order.index(q) < order.index(r) and x['base'] < y['first']:
+                    hits.append(f"{ROLES[q]['title']}, {y['what']}")
+            if n and hits:
+                out.append((r, x, hits))
+    return out
+
+
+def done(d, role, n, ever=False):
+    """Is this scene approved for the role, and still up to date? 'ever': an outdated one counts too."""
+    outdated = [] if ever else [x['what'] for r, x, _ in changed(d) if r == role]
+    have = {scene_of(x['what']) for x in approved(d, role) if x['what'] not in outdated}
+    return n in have or whole(n) in have
+
+
+def left_out(d, role, n):
+    """Did the film go on without this role: in this scene, or everywhere because it has made nothing at all?"""
+    later, items = SCENE_ROLES[SCENE_ROLES.index(role) + 1:], d['results'].get(role)
+    if not items:
+        return any(approved(d, r) for r in later)
+    return not any(scene_of(x['what']) in (n, whole(n)) for x in items) and any(done(d, r, n, ever=True) for r in later)
+
+
+def ready(d, role, n):
+    """Has the role before finished this scene? A role that was left out does not hold anybody up."""
+    before = [r for r in SCENE_ROLES[:SCENE_ROLES.index(role)] if d['results'].get(r) and not left_out(d, r, n)]
+    return not before or done(d, before[-1], n)
+
+
+def next_role(d, n):
+    """The first role that still has to do this scene."""
+    return next((r for r in SCENE_ROLES if not done(d, r, n) and not left_out(d, r, n)), None)
+
+
+def scenes_left(d, role, now=None):
+    """The scenes of the plan that this role still has to do. None: the plan does not say."""
+    planned = list(scenes())
+    return [n for n in planned if n != now and not done(d, role, n) and not (d['results'].get(role) and left_out(d, role, n))] if planned else None
+
+
+def missing(d, role, now='', shown=False):
+    """Backgrounds or characters of the plan that nobody has made yet. shown: one that waits for the user's yes is made."""
+    names = [r[0] for r in rows({'world': 'Backgrounds', 'character': 'Characters'}[role]) if r[0]]
+    if role == 'world':
+        names = [f'background {n}' if n.isdigit() else n for n in names]
+    made = {version(x['what'])[0] for x in approved(d, role) + (waiting(d, role) if shown else [])} | ({version(now)[0]} if now else set())
+    count = len(names) - len(made)
+    left = [n for n in names if not any(named(n, m) for m in made)]
+    return [] if count <= 0 else left if 0 < len(left) <= count else [f'{count} of {len(names)}']
+
+
+def covers(h):
+    """The scenes that went along with this handout. Empty: it names none."""
+    return [h['scene']] if h['scene'] else h.get('scenes', [])
+
+
+def answered(d, h, n=None):
+    """Has the user approved something in the chat that this handout opened: scene n, all of its scenes, or anything if it names none?"""
+    yes = lambda n: any(x['last'] > h['at'] for x in approved(d, h['to']) if not n or scene_of(x['what']) in (n, whole(n)))
+    return all(yes(n) for n in ([n] if n else covers(h) or [None]))
+
+
+def started(d, role, what):
+    """How many approvals did the chat know of when it made this new result? It read its handout, and "Careful" at every save since."""
+    n, name, now = scene_of(what), version(what)[0], d.get('approvals', 0)
+    if not n or d['mode'] == 'basic':
+        return now
+    h = next((h for h in reversed(d['handoffs']) if h['to'] == role and (not covers(h) or {n, whole(n)} & {*covers(h)}) and not answered(d, h, covers(h) and n)), None)
+    return max([h['at'], *(x.get('seen', 0) for x in d['results'].get(role, []) if version(x['what'])[0] == name)]) if h else now
+
+
+def running(d):
+    """The roles with a chat in which nothing was approved since it was opened."""
+    return [r for r in ROLES if any(h['to'] == r and not answered(d, h) for h in d['handoffs'])]
+
+
+def held(d, role, n, shown=False, now=None):
+    """Which other chat of the role works on this scene right now? shown: its result can wait for a yes as well. now: a scene of the chat that asks."""
+    if d['mode'] == 'basic':  # there is only one chat
+        return None
+    newest = lambda n: next((h for h in reversed(d['handoffs']) if h['to'] == role and n in covers(h)), None)
+    h = newest(n)
+    if h and h is not newest(now) and not answered(d, h, n):
+        return f"the {ROLES[role]['title']} chat ({h['file']})"
+    return next((f"the {ROLES[role]['title']} chat, where {x['what']} waits for the user" for x in waiting(d, role) if shown and scene_of(x['what']) == n), None)
+
+
+def moving(d, sender, role, now=None):
+    """The scenes that go to the next role with this click."""
+    planned = list(scenes())
+    if sender not in SCENE_ROLES or role not in SCENE_ROLES or len(planned) < 2:
+        return []
+    if SCENE_ROLES.index(role) < SCENE_ROLES.index(sender):  # back, for the next scene
+        return [n for n in planned if n != now and next_role(d, n) == role and not held(d, role, n, True)][:1]
+    sent = {n for h in d['handoffs'] if h['to'] == role for n in covers(h)}
+    free = lambda n: done(d, sender, n) and not done(d, role, n) and not held(d, role, n, True)
+    return [n for n in planned if n == now or free(n) and (n not in sent or done(d, role, n, ever=True))]  # one that comes back corrected goes along again
+
+
+def coming(d):
+    """The roles that can start now, each with the scenes, backgrounds or characters that wait for it."""
+    good = {r for r in ROLES if approved(d, r)}
+    after = {n for r in good for n in ROLES[r]['next']} or set(ROLES['director']['next'])
+    busy, out = running(d), {}
+    for r in ('world', 'character'):
+        lacking = missing(d, r, shown=True)
+        if r not in busy and (lacking if good or waiting(d, r) else r in after):
+            out[r] = lacking if r in good or waiting(d, r) else []
+    if scenes():
+        for n in scenes():
+            r = next_role(d, n)
+            if r and (r not in busy or approved(d, r)) and (r != 'animator' or r in after | good) and not held(d, r, n, True):
+                out.setdefault(r, []).append(f'scene {n}')
+    else:
+        out.update({r: [] for r in SCENE_ROLES if r in after - good - set(busy)})
+    return out
+
+
+def buttons(d, role, what=''):
+    """The options under "Any changes?" that make sense now."""
+    change, follow, out = 'I want to change something', ROLES[role]['next'], []
+    if role in SCENE_ROLES:
+        now, planned = scene_of(what), scenes()
+        left = scenes_left(d, role, now)
+        if role == 'animator' and is_test(what):
+            return [f"Go on with scene {(left or ['1'])[0]}", change]
+        if now and now[-1].isalpha() and now not in planned:  # a part: first the whole scene
+            return [f'Go on with scene {now[:-1]}', change]
+        if left is None or any(ready(d, role, n) and not held(d, role, n, now=now) for n in left):
+            out.append('Next scene')
+        if role == 'render' and left:
+            back = next((r for n in left if (r := next_role(d, n)) and not held(d, r, n, True)), None)
+            return [*(out or [f"Continue with {ROLES[back]['title']}" if back else 'Scene is finished']), change]
+    else:
+        out += [f"Next {'background' if role == 'world' else 'character'}"] if role in ('world', 'character') and missing(d, role, what) else []
+    if role == 'world':
+        if approved(d, 'character') or 'character' in running(d):
+            follow = ['animator']
+        elif d['mode'] == 'basic':  # one after the other, so nothing is left out
+            follow = ['character']
+    out += [f"Continue with {ROLES[r]['title']}" for r in follow] or ['Film is finished']
+    return out + [change] * (len(out) == 1)
+
+
+def finished(d):
+    left = scenes_left(d, 'render')
+    return left == [] or left is None and all(approved(d, r) for r in ROLES if ROLES[r]['work'])
+
+
+def ask(d, role, given=()):
+    """The first question of the role, for the scene that is next. given: the scenes of its handout."""
+    if role not in SCENE_ROLES:
+        return ROLES[role]['ask']
+    left = scenes_left(d, role)
+    if left is None:  # no plan: what the roles before have ready
+        left = sorted({scene_of(x['what']) for r in SCENE_ROLES[:SCENE_ROLES.index(role)] for x in approved(d, r)} - {None})
+        left = [n for n in left if not done(d, role, n)]
+    fit = [n for n in left if ready(d, role, n)]
+    n = next((n for n in given if not done(d, role, n)), None) or next(iter([*given, *(n for n in fit if not held(d, role, n)), *fit, *left, '1']))
+    return ROLES[role]['ask'].format(n=n)
+
+
+def the_end(d):
+    part = 'Kit/Roles/Director Handout/START HERE.md, part "The end of the film"'
+    pictures = {'film': [], 'scene': []}
+    for x in approved(d, 'render'):
+        pictures['film' if x['what'].lower().startswith('film') else 'scene'].append(x)
+    film = max(pictures['film'], key=lambda x: x['last'], default=None)
+    if not film:
+        return f'Is the film finished? Then {part}.'
+    if any(x['last'] > film['last'] for x in pictures['scene']):
+        return f"A scene is newer than {film['what']}: put the film together again ({part})."
+    return f"The user approved {film['what']} ({', '.join(film['files']) or 'no file saved'}). What is left stands in {part}, after step 1."
+
+
+def cmd_status(a):
+    d = read()
+    if not d:
+        print('No project in this folder yet.\nNext: ask the user for the mode (AGENTS.md, "First message"), then run\n'
+              '  python Kit/kit.py start --mode performance --name "short name of the film"')
+        return
+    print(f"{d['name']} · {d['mode']} mode · since {d['created']}")
+    for r, v in ROLES.items():
+        items = d['results'].get(r, [])
+        chats = sum(h['to'] == r for h in d['handoffs'])
+        if items:
+            items = fresh(items) or items
+            x = items[-1]
+            state = f"{x['what']}: {x['state']}" + (f" (+{len(items) - 1} more)" if len(items) > 1 else '')
+        else:
+            state = 'started, nothing saved yet' if chats else 'not started'
+        if r != 'director' or items or chats:
+            print(f"  {v['title']:<32}{state}")
+    for line in points(d['notes'], True):
+        print('  still open' + line[1:])
+    if shown := [f"{ROLES[r]['title']}, {x['what']}" for r in ROLES for x in waiting(d, r)]:
+        print('  waiting for the user: ' + '; '.join(shown))
+    for program, user in d.get('in_use', {}).items():
+        print(f"  in use: {PROGRAMS[program]}, by {ROLES[user['role']]['title']} since {user['since']}")
+    if running(d) and d['mode'] != 'basic':
+        print('Running in their own chats: ' + ', '.join(ROLES[r]['title'] for r in running(d)) + '.')
+    for r, x, hits in changed(d, shown=True):
+        print(f"  check again: {ROLES[r]['title']}, {x['what']}. Newer than it: {'; '.join(hits)}")
+    if any(approved(d, r) for r in SCENE_ROLES) and scenes():
+        after = {n: next_role(d, n) for n in scenes()}
+        print('Scenes: ' + ' · '.join(f"{', '.join(n for n in after if after[n] == r)} {'next is ' + ROLES[r]['title'] if r else 'finished'}"
+                                      for r in [None, *reversed(SCENE_ROLES)] if r in after.values()))
+    if finished(d):
+        print(the_end(d))
+    if coming(d):
+        print('Could come next: ' + ', '.join(ROLES[r]['title'] + (f" ({', '.join(what)})" if what else '') for r, what in coming(d).items()) + '.')
+    print('Details: Studio/Progress.md. Script and scenes: Studio/Plan.md' + (', still empty.' if plan_empty() else '.'))
+
+
+def plan_empty():
+    plan, template = STUDIO / 'Plan.md', KIT / 'Roles' / ROLES['director']['guide'] / 'Plan template.md'
+    return not plan.exists() or plan.read_text(encoding='utf-8').split() == template.read_text(encoding='utf-8').split()
+
+
+def background(what, files, items):
+    """Every background has a number. Without it, version 1 of the second one would land in the first one."""
+    name, n = version(what)
+    numbers = {m.group(1) for f in files if (m := re.search(r'background[\s._-]*0*(\d+)', Path(f).name.lower()))}
+    own = re.search(r'background 0*(\d+)', name)
+    if own and numbers - {own.group(1)}:
+        stop(f'the file belongs to background {", ".join(sorted(numbers - {own.group(1)}))}, but you save background {own.group(1)}. Nothing was changed.')
+    if name != 'background':
+        return what
+    numbers = numbers or {m.group(1) for x in items if (m := re.fullmatch(r'background 0*(\d+)', version(x['what'])[0]))}
+    if len(numbers) > 1:
+        stop(f'which background? Write its number: save world "background {min(numbers)} version {n or 1}"')
+    return f"background {min(numbers)}{f' version {n}' if n else ''}" if numbers else what
+
+
+def cmd_save(a):
+    need()
+    r = key(a.role)
+    files = [short(f) for f in a.file]
+    lost = [f for f in files if not (ROOT / f).exists()]
+    if lost:
+        stop('file not found: ' + ', '.join(lost))
+    if a.approved and not a.said:
+        stop('--approved needs --said with the words of the user, or the button they clicked. Only the user approves.')
+    with change() as d:
+        items = d['results'].setdefault(r, [])
+        if r == 'world':
+            a.what = background(a.what, files, items)
+        name, n = version(a.what)
+        family = [x for x in items if version(x['what'])[0] == name]
+        x = next((x for x in family if version(x['what'])[1] == n), None) or (n is None and family and (fresh(family) or family)[-1]) or None
+        if x is None:
+            x = dict(what=a.what, state='shown to nobody yet', files=[], base=started(d, r, a.what))
+            items.append(x)
+        x['files'] += [f for f in files if f not in x['files']]
+        x['date'], again = today(), a.approved and 'first' in x
+        if a.approved:
+            d['approvals'] = x['last'] = d.get('approvals', 0) + 1
+            # approved once more: the user has seen it beside everything newer. The first time: beside what "Careful" named when it was shown
+            x['base'] = x['last'] if again else max(x['base'], x.get('seen', 0))
+            x.setdefault('first', x['last'])
+        x['state'] = 'approved' if a.approved else a.state or ('waiting for the user' if x['state'] != 'approved' else x['state'])
+        if a.said:
+            x['said'] = a.said
+        x['seen'] = d.get('approvals', 0)
+        n = version(x['what'])[1]
+        others = [y for y in fresh(family) if y is not x and None not in (n, version(y['what'])[1])]
+        newer = [y['what'] for y in others if version(y['what'])[1] > n]
+        for y in others:
+            if a.approved or (y['state'] != 'approved' and y['what'] not in newer):
+                y['state'] = 'replaced'
+    print(f"Saved: {ROLES[r]['title']}, {x['what']}: {x['state']}.")
+    if newer:
+        print(f"Careful: {newer[-1]} is newer. " + (f"It now counts as replaced, because the user approved {x['what']}. If they meant {newer[-1]}, save that one with --approved." if a.approved
+                                                     else 'Show and save the newest one.'))
+    hits = next((hits for _, y, hits in changed(d, shown=True) if y is x), None)
+    if hits:
+        print(f"Careful: made before {'; '.join(hits)} was approved. Look at it with the newer files. If it already shows them or still fits, "
+              + ('save it once more with --approved. ' if a.approved else 'say so when you show it. ') + 'Otherwise make the next version.')
+    if not x['files']:
+        print('No file is saved with it. The next role finds only what is saved: run this again with --file "Studio/…".')
+    if r != 'director' and (x['state'] == 'waiting for the user' or x['state'] == 'approved' and (again or hits and not a.approved)):
+        options = buttons(d, r, x['what'])
+        print(('If the user has not picked yet, ask what comes next' if again else 'Show it, then ask "Any changes?"') + ' with these options: ' + ' | '.join(options))
+        for o in options:
+            if o.startswith('Continue with'):
+                move = moving(d, r, key(o), scene_of(x['what']))
+                print(f"  {o}: after saving the approval, python Kit/kit.py handoff {key(o)} --from {r}" + (f' --scene {move[0]}' if len(move) == 1 else '')
+                      + (f". Scenes {' and '.join(move)} go together; for one alone add --scene {n if (n := scene_of(x['what'])) in move else move[0]}" if len(move) > 1 else ''))
+        if 'Scene is finished' in options:
+            print('  Scene is finished: save the approval and end your turn. The other scenes are in other chats, tell the user where: '
+                  + '; '.join(f'scene {n} in {held(d, next_role(d, n), n, True)}' for n in scenes_left(d, r, scene_of(x['what']))))
+    if a.approved:
+        for text in [m['text'] for m in d['notes'] if m['open'] and m['role'] == r]:
+            print(f'Still open for {ROLES[r]["title"]}: {text}\n  Settled? python Kit/kit.py note {r} "how" --answers "{text}"')
+        if finished(d):
+            print(the_end(d))
+        print('Did the user say something that holds for future films as well? Then store it as a lesson (AGENTS.md, "Learning").')
+
+
+def cmd_note(a):
+    need()
+    r, plain = key(a.role), lambda text: re.sub(r'\W+', ' ', text or '').strip().lower()
+    with change() as d:
+        old = [n for n in d['notes'] if plain(n['text']) == plain(a.answers)] if a.answers else []
+        if a.answers and not old:
+            stop(f'no note says "{a.answers}". Nothing was changed. The open ones:\n' + ('\n'.join(points(d['notes'], True)) or 'none') + '\nThe decisions stand in Studio/Progress.md.')
+        d['notes'] = [n for n in d['notes'] if n not in old and plain(n['text']) != plain(a.text)]
+        d['notes'].append(dict(role=r, text=a.text, open=a.open, date=today()))
+    print(f"Noted for {ROLES[r]['title']}" + (' as still open.' if a.open else '.') + (f' It replaces: {old[0]["text"]}' if old else ''))
+    if a.open:
+        print(f'When it is settled or done: python Kit/kit.py note {r} "how" --answers "{a.text}"')
+
+
+def cmd_use(a):
+    need()
+    r, program = key(a.role), PROGRAMS[a.program]
+    with change() as d:
+        held = d.setdefault('in_use', {}).get(a.program)
+        if held and held['role'] != r and d['mode'] != 'basic':
+            who = ROLES[held['role']]['title']
+            stop(f"{who} has {program} since {held['since']}. Work in your own file or window for now (AGENTS.md, \"One chat at a time\"). "
+                 f"If the user says that the {who} chat is not working any more: python Kit/kit.py free {a.program}")
+        d['in_use'][a.program] = dict(role=r, since=f'{datetime.datetime.now():%Y-%m-%d %H:%M}')
+    again = f" Your role has had it since {held['since']}, perhaps in an older chat: look at what is open there before you write." if held and held['role'] == r else ''
+    print(f"{program} is yours, {ROLES[r]['title']}.{again} When you are done: python Kit/kit.py free {a.program}")
+
+
+def cmd_free(a):
+    need()
+    with change() as d:
+        d.setdefault('in_use', {}).pop(a.program, None)
+    print(f'{PROGRAMS[a.program]} is free.')
+
+
+# ---------- the continue button ----------
+
+def approved_lessons(role):
+    from carry import read_lessons
+    try:
+        return sorted((x for x in read_lessons(ROOT).get(role, []) if x['state'] == 'approved'), key=lambda x: x.get('date') or '')
+    except Exception as e:  # a broken library must not stop the button
+        print(f'Note: the lessons could not be read ({e}). Run: python Kit/kit.py check')
+        return []
+
+
+def taken_over(h, given):
+    """Does a new chat with these scenes replace the chat of this handout? Not while that one has another scene."""
+    return not given or {*covers(h)} <= {*given}
+
+
+def handout(d, role, sender, given):
+    v = ROLES[role]
+    guide, planned = f"Kit/Roles/{v['guide']}/START HERE.md", scenes()
+    out = [f"# Handout: {v['title']}" + (f", scene{'s' * (len(given) > 1)} {' and '.join(given)}" if given else ''), '',
+           f"Project \"{d['name']}\", {d['mode']} mode, {today()}" + (f", from {ROLES[sender]['title']}" if sender else '') + '.', '', '## What you receive', '']
+    for r in ROLES:
+        if fresh(d['results'].get(r, [])):
+            whole = {scene_of(x['what']) for x in approved(d, r)}  # its parts are in it
+            items = [x for x in fresh(d['results'][r]) if not ((n := scene_of(x['what'])) and n not in planned and n[-1].isalpha() and n[:-1] in whole)]
+            out += [f"**{ROLES[r]['title']}**" + (', your own role, made so far' if r == role else ''), '', *table(items), '']
+    order = list(ROLES)
+    empty = [r for r in order[1:order.index(role)] if not d['results'].get(r)]
+    if empty:
+        out += ['Nothing saved yet from: ' + ', '.join(
+            ROLES[r]['title'] + (' (its chat is open)' if any(h['to'] == r for h in d['handoffs']) else ' (not started)') for r in empty)
+            + f'. Go on without it, or with a stand-in if you need one, and note that: `python Kit/kit.py note {role} "…" --open`', '']
+    elif not any(d['results'].values()):
+        out += ['Nothing is saved yet: you are the first.', '']
+    before = [h for h in d['handoffs'] if h['to'] == role]
+    others = {n: h['file'] for h in before if given for n in covers(h) if n not in given and not answered(d, h, n)}
+    same = [h for h in before if taken_over(h, given)]
+    if d['mode'] != 'basic':
+        out += [f"Another chat of this role has scene {n} (`{file}`). Yours is scene {' and '.join(given)}." for n, file in others.items()] + [''] * bool(others)
+        if same:
+            out += [f"This role was opened before (`{same[-1]['file']}`). The newest chat goes on, and that is you: start from the files it left. Tell the user in one sentence that the older chat can be closed.", '']
+    mine = [(x, hits) for r, x, hits in changed(d, shown=True) if r == role and scene_of(x['what']) not in others]
+    if mine:
+        out += ['## Changed since you made these', '', *(f"- {x['what']}{'' if x['state'] == 'approved' else ' (not approved yet)'}: {'; '.join(hits)} came later" for x, hits in mine), '',
+                f'Check these scenes with the newer files. If one still fits, show it and save it again with --approved: `python Kit/kit.py save {role} "{mine[0][0]["what"]}" --approved --said "…"`. Otherwise make the next version.', '']
+    lacking = [n if n[0].isalpha() else f"{n} {'backgrounds' if r == 'world' else 'characters'}" for r in ('world', 'character') if r != role and role != 'director' for n in missing(d, r, shown=True)]
+    if lacking:
+        out += ['In the plan, not made yet: ' + ', '.join(lacking) + '.', '']
+    if shown := [f"{ROLES[r]['title']}, {x['what']}" for r in order[:order.index(role)] for x in waiting(d, r)]:
+        out += ['The user has not approved these yet, so they can still change: ' + '; '.join(shown) + '.', '']
+    out += ['## Decisions', '', *([OLDEST_FIRST, ''] + points(d['notes'], False) if points(d['notes'], False) else ['None noted.']), '']
+    out += ['## Still open', '', *(points(d['notes'], True) or ['Nothing.']), '']
+    lessons = approved_lessons(role)
+    if lessons:
+        out += ['## The user already decided, in earlier films too', '', *(f"- {x['text']}" for x in lessons[-12:])]
+        out += ['', f'All of them, with the rejected and the untested ones: `python Kit/kit.py lessons {role}`', '']
+    out += ['## Where things are', '', f'- Your guide: `{guide}`', '- Script and scenes: `Studio/Plan.md`' + (' (still empty: ask the user for the script if you need it)' if plan_empty() else ''),
+            '- Everything saved so far: `Studio/Progress.md`',
+            f"- Your results: `Studio/{v['work']}/`" if v['work'] else '- Your results: `Studio/Plan.md`', '- References from the user: `Studio/References/`', '',
+            '## Your first question', '', f'"{ask(d, role, given)}"', '',
+            'If something above or in the plan already answers it, say so and ask only for what is missing or whether you may start.', '']
+    return '\n'.join(out)
+
+
+def first_prompt(d, role, file, given=()):
+    v = ROLES[role]
+    return (f"You are the {v['title']} of this Roblox animation project. The user chose {v['title']} and is waiting in this chat.\n\n"
+            f"1. Read `AGENTS.md` if you have not yet, then your handout `{file}`: what is approved, what was decided, what is open.\n"
+            f"2. Read `Kit/Roles/{v['guide']}/START HERE.md` and work by it.\n"
+            f"3. Tell the user in two or three sentences what you received. Then ask your first question as a normal message and end your turn, "
+            f"so that they can answer or attach a file: \"{ask(d, role, given)}\" If the handout already answers it, ask only for what is missing or whether you may start.\n\n"
+            "Do not redo approved work, except what your handout lists as changed since, and do not start the work of another role.")
+
+
+def link(app, role, scene):
+    """Windows cuts long addresses, so the link only says where the handout is."""
+    prompt = (f"You are the {ROLES[role]['title']} of this Roblox animation project and the user is waiting in this chat. "
+              f"Run `python Kit/kit.py open {role}{f' --scene {scene}' if scene else ''}` and follow what it prints.")
+    text, folder = quote(prompt, safe=''), quote(str(ROOT), safe='')
+    return {'claude': f'claude://code/new?q={text}&folder={folder}', 'codex': f'codex://new?prompt={text}&path={folder}',
+            'terminal': f'claude-cli://open?q={text}&cwd={folder}'}[app]
+
+
+def open_link(address):
+    try:
+        if os.name == 'nt':
+            os.startfile(address)
+        else:
+            subprocess.run(['open' if sys.platform == 'darwin' else 'xdg-open', address], check=True)
+        return True
+    except (OSError, subprocess.CalledProcessError):
+        return False
+
+
+def this_app():
+    if os.environ.get('CLAUDECODE'):
+        return 'claude' if 'desktop' in os.environ.get('CLAUDE_CODE_ENTRYPOINT', '') else 'terminal'
+    return 'codex' if any(k.startswith('CODEX_') for k in os.environ) else None
+
+
+def new_handout(role, sender, given, by_link=False):
+    scene, kept = given[0] if len(given) == 1 else None, []
+    with change() as d:
+        n = 1 + max((h['n'] for h in d['handoffs']), default=0)
+        name = ROLES[role]['title'].replace('&', 'and') + (f', scene {scene}' if scene else '')
+        file = STUDIO / 'Handoffs' / f'{n:02} {name}.md'
+        file.parent.mkdir(exist_ok=True)
+        file.write_text(handout(d, role, sender, given), encoding='utf-8')
+        d['handoffs'].append(dict(n=n, to=role, sender=sender, scene=scene, scenes=list(given), at=d.get('approvals', 0), file=short(file), date=today()) | (dict(by_link=True) if by_link else {}))
+        for program in [p for p, user in d.get('in_use', {}).items() if user['role'] == sender]:  # the sender is done with it
+            if d['mode'] != 'basic' and any(h['to'] == sender and not answered(d, h) for h in d['handoffs']):
+                kept.append(program)  # unless a chat of the same role still works
+            else:
+                del d['in_use'][program]
+    for program in kept:
+        print(f"{PROGRAMS[program]} is still reserved for {ROLES[sender]['title']}, because another scene of that role is open. If this chat had it: python Kit/kit.py free {program}\n")
+    return d, short(file)
+
+
+def cmd_handoff(a):
+    d = need()
+    role, sender, scene = key(a.role), key(a.sender) if a.sender else None, a.scene
+    v = ROLES[role]
+    just = max((x for x in approved(d, sender) if scene_of(x['what'])), key=lambda x: x['last'], default=None) if sender else None
+    move = moving(d, sender, role, just and scene_of(just['what']))
+    given = ([scene] if scene else move) if role in SCENE_ROLES else []
+    scene = given[0] if len(given) == 1 else None
+    if sender not in (None, role, 'director') and not any(x['state'] == 'approved' for x in d['results'].get(sender, [])):
+        print(f"Note: nothing from {ROLES[sender]['title']} is saved as approved. If the user is happy with a result, run kit.py save ... --approved --said first, then this again.\n")
+    before = [h for h in d['handoffs'] if h['to'] == role and taken_over(h, given)]
+    if before and d['mode'] != 'basic':
+        print(f"Note: {v['title']} already has a chat (handout {before[-1]['file']}" + ('' if answered(d, before[-1]) else ', nothing approved there yet')
+              + '). This makes a new one that takes over from its files. Right if the user just clicked the button; otherwise send them to the chat that is open.\n')
+    app = this_app()
+    other = a.app or (app if app == 'terminal' and d['mode'] != 'basic' else None)  # these are opened through a link
+    d, file = new_handout(role, sender, given, by_link=bool(other))
+    title = v['title'] + (f' · scene {scene}' if scene else '')
+    if d['mode'] == 'basic' and not a.app:
+        print(f"Basic mode: no new chat. Carry on here as {v['title']}.\nRead {file} and Kit/Roles/{v['guide']}/START HERE.md, then ask: \"{ask(d, role, given)}\"")
+        return
+    prompt = first_prompt(d, role, file, given)
+    done = '; '.join(f"{ROLES[r]['title']}: {x['what']} ({x['state']})" for r, items in d['results'].items() for x in fresh(items)[-2:]) or 'nothing saved yet'
+    background = (f"Roblox animation project \"{d['name']}\", one chat per role, all in the same folder. So far: {done}. The user continues here with {v['title']}. "
+                  f"The full handout is `{file}`; the rules for every role are in `AGENTS.md`.")
+    if other:
+        print(f'Handout saved: {file}')
+        if open_link(link(other, role, scene)):
+            print(f'{APPS[other]} was opened with the prompt filled in. Tell the user: confirm the folder if asked and press Enter. If the box is empty, type: {role}')
+        else:
+            print(f'{APPS[other]} did not open. Tell the user: open a new chat in this folder in {APPS[other]} and type: {role}')
+        return
+    name = re.sub('[^a-z0-9]+', '-', f'{role} {scene or ""}'.lower())[:24].strip('-')
+    claude = dict(initiation='user_asked', context='fresh', use_worktree=False, name=name, title=title, prompt=prompt, background=background)
+    codex = dict(title=title, prompt=prompt, target=dict(type='project', projectId=f'<id of the project whose folder is {ROOT}>', environment=dict(type='local')))
+    print(f'Handout saved: {file}\n\nOPEN THE NEW CHAT NOW. The click was the order of the user, do not ask again.')
+    if app in ('claude', None):
+        print('\nClaude app: call mcp__ccd_session__start_session (load it with ToolSearch if needed) with exactly\n' + json.dumps(claude, ensure_ascii=False, indent=1))
+    if app in ('codex', None):
+        print('\nCodex app: take the id from mcp__codex_app__list_projects, then call mcp__codex_app__create_thread with exactly\n' + json.dumps(codex, ensure_ascii=False, indent=1))
+        print(f'It opens in the list of chats, not in front. Tell the user: "The chat {title} is open in the list of chats."')
+    home = 'claude' if v['agent'] == 'Opus' else 'codex'
+    if app and app != home:
+        print(f"\nThe user usually gives {v['title']} to {v['agent']} in {APPS[home]}. Open it here all the same, and tell them in one sentence that they can say \"move it to {APPS[home]}\". "
+              f"Then run this command again with --app {home}.")
+    print(f'\nTool missing or refused: AGENTS.md, "The continue button", part "If it does not open".')
+
+
+def cmd_open(a):
+    d = need()
+    role = key(a.role)
+    last = next((h for h in reversed(d['handoffs']) if h['to'] == role), None)
+    if last and last.get('by_link') and (ROOT / last['file']).exists():  # made for exactly this chat
+        with change() as d:
+            next(h for h in d['handoffs'] if h['n'] == last['n']).pop('by_link', None)
+        file, given = last['file'], covers(last)
+    else:  # the name of the role is typed when a chat did not open or broke off: its scenes go on here
+        broken = next((h for h in reversed(d['handoffs']) if h['to'] == role and not answered(d, h)), None)
+        given = [a.scene] if a.scene else [n for n in covers(broken) if not answered(d, broken, n)] if broken else []
+        d, file = new_handout(role, None, given if role in SCENE_ROLES else [])
+    print(first_prompt(d, role, file, given) + f'\n\n===== {file} =====\n')
+    print((ROOT / file).read_text(encoding='utf-8'))
+
+
+# ---------- learning and the kit itself ----------
+
+def cmd_lessons(a):
+    from carry import read_lessons
+    lessons = read_lessons(ROOT)
+    for r in [key(a.role)] if a.role else ROLES:
+        items = lessons.get(r, [])
+        count = ', '.join(f'{n} {s}' for s in ('approved', 'tested', 'idea', 'rejected') if (n := sum(x['state'] == s for x in items)))
+        print(f"{ROLES[r]['title']}: {count or 'no lessons yet'}")
+        if a.role:
+            for s in ('approved', 'rejected', 'tested', 'idea'):
+                for x in sorted(items, key=lambda x: x.get('date') or '', reverse=True):
+                    if x['state'] == s:
+                        print(f"  [{s}] {x['id']}{' ' + x['date'][:10] if x.get('date') else ''} {x['text']}" + (f" User: \"{x['said']}\"" if x.get('said') else ''))
+            print(f"Newest first. If two of them contradict each other, the newer one counts. The rules behind them: Kit/Roles/{ROLES[r]['guide']}/{RULES.get(r, 'Library/Rules.md')}")
+
+
+def first_of(*patterns):
+    for base, pattern in patterns:
+        found = sorted(Path(base).glob(pattern)) if base and Path(base).is_dir() else []
+        if found:
+            return str(found[-1])
+
+
+def cmd_check(a):
+    pf, local, apps = os.environ.get('ProgramFiles'), os.environ.get('LOCALAPPDATA'), '/Applications'
+    has = lambda m: importlib.util.find_spec(m) is not None
+    missing = [m for m in ('numpy', 'scipy', 'PIL', 'imageio_ffmpeg') if not has(m)]
+    rows = [
+        ('Blender', shutil.which('blender') or first_of((pf, 'Blender Foundation/Blender */blender.exe'), (apps, 'Blender.app/Contents/MacOS/Blender')), 'blender.org, version 5.3 or newer'),
+        ('Roblox Studio', first_of((local, 'Roblox/Versions/*/RobloxStudioBeta.exe'), (apps, 'RobloxStudio.app')), 'create.roblox.com'),
+        ('Node.js (three.js)', shutil.which('node'), 'nodejs.org, version 20 or newer; then npm install three where it is needed'),
+        ('ffmpeg', shutil.which('ffmpeg') or (has('imageio_ffmpeg') and 'inside the Python package imageio_ffmpeg'), 'python -m pip install imageio-ffmpeg'),
+        ('Python packages', not missing and 'numpy, scipy, Pillow, imageio_ffmpeg', 'missing ' + ', '.join(missing) + ': python -m pip install numpy scipy pillow imageio-ffmpeg'),
+        ('PyTorch (optional)', has('torch') and 'installed', 'only for jobs that need it: pytorch.org'),
+    ]
+    for name, found, get in rows:
+        print(f"{'ok     ' if found else 'MISSING'} {name}: {found or get}")
+    print('Look yourself: your own tool list must contain the Blender tools and the Roblox Studio tools (MCP). If not, see AGENTS.md, "Software".')
+    from carry import check
+    problems = check(ROOT)
+    print('\nThe kit: ' + ('complete.' if not problems else f'{len(problems)} problem(s)\n- ' + '\n- '.join(problems)))
+
+
+def cmd_pack(a):
+    from carry import pack
+    pack(ROOT, Path(a.to) if a.to else None, a.anyway)
+
+
+def cmd_learn_from(a):
+    from carry import learn_from
+    source = Path(a.source).expanduser()
+    learn_from(ROOT, source if source.exists() else stop(f'{source} does not exist.'), a.dry)
+
+
+def main():
+    for s in (sys.stdout, sys.stderr):
+        s.reconfigure(encoding='utf-8', errors='replace')
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest='cmd', required=True)
+    sub.add_parser('status')
+    s = sub.add_parser('start')
+    s.add_argument('--mode', choices=['performance', 'basic'], required=True)
+    s.add_argument('--name')
+    s = sub.add_parser('save')
+    s.add_argument('role')
+    s.add_argument('what', help='for example "background 1 version 1" or "scene 2 version 3"')
+    s.add_argument('--file', action='append', default=[])
+    s.add_argument('--approved', action='store_true')
+    s.add_argument('--said', help="the user's own words")
+    s.add_argument('--state', help='anything else worth knowing, for example "waiting for the new hat"')
+    s = sub.add_parser('note')
+    s.add_argument('role')
+    s.add_argument('text')
+    s.add_argument('--open', action='store_true')
+    s.add_argument('--answers', help='the open point this decision settles, word for word')
+    s = sub.add_parser('handoff')
+    s.add_argument('role')
+    s.add_argument('--from', dest='sender')
+    s.add_argument('--scene')
+    s.add_argument('--app', choices=list(APPS), help='open the other app through a link; the user presses Enter there')
+    s = sub.add_parser('open')
+    s.add_argument('role')
+    s.add_argument('--scene')
+    s = sub.add_parser('use')
+    s.add_argument('program', choices=list(PROGRAMS))
+    s.add_argument('role')
+    s = sub.add_parser('free')
+    s.add_argument('program', choices=list(PROGRAMS))
+    s = sub.add_parser('lessons')
+    s.add_argument('role', nargs='?')
+    sub.add_parser('check')
+    s = sub.add_parser('pack')
+    s.add_argument('--to')
+    s.add_argument('--anyway', action='store_true', help='pack although private paths were found')
+    s = sub.add_parser('learn-from')
+    s.add_argument('source')
+    s.add_argument('--dry', action='store_true', help='only show what would happen')
+    a = p.parse_args()
+    globals()['cmd_' + a.cmd.replace('-', '_')](a)
+
+
+if __name__ == '__main__':
+    main()

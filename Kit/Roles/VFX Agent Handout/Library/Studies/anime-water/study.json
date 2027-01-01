@@ -1,0 +1,60 @@
+{
+ "name": "Anime water",
+ "why": "What makes stylised water look rich without white foam everywhere?",
+ "tags": [
+  "water",
+  "reflection"
+ ],
+ "source": "vfx pack.rar > anime styled water > water.mp4 (After Effects study)",
+ "date": "2026-12-31",
+ "file": "",
+ "bytes": 36578512,
+ "size": [
+  1920,
+  1080
+ ],
+ "start": 0,
+ "seconds": 6.25,
+ "fps": 24.0,
+ "frames": 150,
+ "palette": [
+  {
+   "hex": "#301A2E",
+   "share": 0.279
+  },
+  {
+   "hex": "#6F3A55",
+   "share": 0.205
+  },
+  {
+   "hex": "#A35E75",
+   "share": 0.17
+  },
+  {
+   "hex": "#E7BEBC",
+   "share": 0.136
+  },
+  {
+   "hex": "#CC8B95",
+   "share": 0.125
+  },
+  {
+   "hex": "#F2E7E4",
+   "share": 0.085
+  }
+ ],
+ "average": {
+  "light": 0.4183,
+  "dark10": 0.1117,
+  "middle": 0.3607,
+  "bright10": 0.823,
+  "black": 0.0037,
+  "white": 0.02,
+  "colour": 0.179,
+  "warm": 0.1083,
+  "edge": 1.0837,
+  "glow": 0.2052
+ },
+ "cuts": [],
+ "flashes": []
+}

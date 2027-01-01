@@ -1,0 +1,150 @@
+[
+ {
+  "id": "L001",
+  "text": "Hold the light low and steady for 1 to 2 s before the biggest hit, so that it can jump (explosion study: 0.22, then 0.94)",
+  "status": "idea",
+  "tags": [
+   "buildup",
+   "light",
+   "impact"
+  ],
+  "from": [
+   "explosion-beam",
+   "thalazydog-fast-fights"
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L002",
+  "text": "Draw a new graphic picture on every impact frame and alternate light and dark, inside the frame limit in Rules.md",
+  "status": "idea",
+  "tags": [
+   "impact"
+  ],
+  "from": [
+   "explosion-beam",
+   "last-light-battle"
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L003",
+  "text": "Put one fully white frame directly before a beam column appears",
+  "status": "idea",
+  "tags": [
+   "beam",
+   "impact"
+  ],
+  "from": [
+   "explosion-beam"
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L004",
+  "text": "End a big beam suddenly: half its width in one frame, a thread after 4 frames, dark after 6",
+  "status": "idea",
+  "tags": [
+   "beam",
+   "aftermath"
+  ],
+  "from": [
+   "explosion-beam"
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L005",
+  "text": "Send a ground ring outward with a big blast: it leaves the picture in 4 to 5 frames and thins to a hairline",
+  "status": "idea",
+  "tags": [
+   "explosion",
+   "ring"
+  ],
+  "from": [
+   "explosion-beam"
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L006",
+  "text": "Make a dark core readable with a hair-thin bright rim and a tilted disc that passes in front of it, and keep its brightest colour saturated instead of white",
+  "status": "idea",
+  "tags": [
+   "dark",
+   "portal",
+   "ring"
+  ],
+  "from": [
+   "black-hole"
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L007",
+  "text": "Build water from 5 to 6 flat colour steps and two shifted light webs, and keep white below about 2 percent of the picture",
+  "status": "idea",
+  "tags": [
+   "water"
+  ],
+  "from": [
+   "anime-water"
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L008",
+  "text": "Show the magic ring first, let the beam follow 0.14 to 0.18 s later at full length, thin at first",
+  "status": "idea",
+  "tags": [
+   "beam",
+   "release"
+  ],
+  "from": [
+   "thalazydog-fast-fights"
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L009",
+  "text": "Leave something standing in the world after every fast move: torn disc, ribbon, ring, stones or smoke",
+  "status": "idea",
+  "tags": [
+   "speed",
+   "trail",
+   "aftermath"
+  ],
+  "from": [
+   "thalazydog-fast-fights"
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L010",
+  "text": "Light stone red from one side and blue from the other when two beams meet",
+  "status": "idea",
+  "tags": [
+   "clash",
+   "light",
+   "world"
+  ],
+  "from": [
+   "last-light-battle"
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L011",
+  "text": "Let forest and sky answer the biggest hit too: wave through the treetops, light under the clouds",
+  "status": "idea",
+  "tags": [
+   "impact",
+   "world",
+   "light"
+  ],
+  "from": [
+   "last-light-battle"
+  ],
+  "date": "2026-12-31"
+ }
+]

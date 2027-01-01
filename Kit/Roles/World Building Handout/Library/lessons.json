@@ -1,0 +1,80 @@
+[
+ {
+  "id": "L001",
+  "text": "Use Roblox UGC assets first and by default for every world.",
+  "tags": [
+   "assets"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "ONLY USES Roblox UGC assets",
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L002",
+  "text": "Never make your own 3D assets, not even placeholders or tests.",
+  "tags": [
+   "assets"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "else you're not allowed to create your own 3D Assets.",
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L003",
+  "text": "Tell the user and wait for a yes before searching outside Roblox (Sketchfab, The Models Resource).",
+  "tags": [
+   "assets"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "confimed to the user that you're going to search for public domains like Sketchfab.com or https://models.spriters-resource.com/",
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L004",
+  "text": "If no source has the piece, do deep research on the place the user described.",
+  "tags": [
+   "research"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "if not suceed do a DEEP RESEARCH regarding the background given as in descption/reference",
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L005",
+  "text": "One stage at a time: show the background before anything is built on it.",
+  "tags": [
+   "process"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "Agents should never have a finished product that they calibrated every studio element at ONCE.",
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L006",
+  "text": "Build the whole map so that a fight can use and destroy all of it.",
+  "tags": [
+   "layout"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "it didn't fully utilize the whole scope of the map, I wishes you were able to encapustale the destroying of the whole fuller map",
+  "date": "2026-12-31"
+ }
+]

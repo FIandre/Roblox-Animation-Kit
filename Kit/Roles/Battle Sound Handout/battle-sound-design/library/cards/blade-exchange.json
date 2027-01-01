@@ -1,0 +1,293 @@
+{
+ "name": "Blade exchange",
+ "kind": "fight",
+ "source": "sound/Fight Audio/Effects",
+ "note": "Five cuts, 39 layers, almost mono. Every cut has its own length of swish and a real gap after it.",
+ "mine": true,
+ "verdict": null,
+ "added": "2026-12-31",
+ "from": 0,
+ "to": 2.13,
+ "measured": {
+  "seconds": 2.13,
+  "hits": 5,
+  "hits_per_s": 2.35,
+  "d10_ms": [
+   30.0,
+   100.0,
+   140.0
+  ],
+  "d20_ms": [
+   50.0,
+   200.0,
+   450.0
+  ],
+  "rise_dB": [
+   7.7,
+   13.5,
+   29.9
+  ],
+  "gap_dB": [
+   13.0,
+   15.9,
+   27.9
+  ],
+  "near_top_pct": 31,
+  "quiet_pct": 21,
+  "wide_moments": 0,
+  "b50": [
+   -20,
+   -22,
+   -30,
+   -29,
+   -30,
+   -28,
+   -26,
+   -29
+  ],
+  "b95": [
+   -2,
+   -6,
+   -11,
+   -11,
+   -14,
+   -13,
+   -11,
+   -7
+  ],
+  "quiet": [
+   [
+    1.45,
+    110
+   ],
+   [
+    1.71,
+    130
+   ],
+   [
+    1.97,
+    110
+   ]
+  ],
+  "hit_side_max": 0.0,
+  "pretick_share": 0,
+  "low_after_ms": 110,
+  "big": {
+   "t": 0.495,
+   "hush_dB": 23,
+   "hush_ms": 270,
+   "full_ms": 240,
+   "tail_ms": 650
+  },
+  "hit_table": [
+   {
+    "t": 0.511,
+    "level": -1.1,
+    "rise": 8.0,
+    "attack_ms": 60,
+    "d10_ms": 130,
+    "d20_ms": 200,
+    "gap_dB": 15.7,
+    "bands": [
+     -6,
+     -4,
+     -11,
+     -12,
+     -14,
+     -13,
+     -9,
+     -6
+    ],
+    "side": 0.0,
+    "pan_dB": 0.0,
+    "low_after_ms": 140,
+    "bright_after": [
+     -1,
+     -9,
+     -24,
+     -15
+    ],
+    "low_hz": [
+     70,
+     47,
+     47,
+     70,
+     47
+    ],
+    "edge": 0.495,
+    "pretick_ms": 0
+   },
+   {
+    "t": 0.881,
+    "level": -3.5,
+    "rise": 22.7,
+    "attack_ms": 70,
+    "d10_ms": 100,
+    "d20_ms": 450,
+    "gap_dB": 18.0,
+    "bands": [
+     -20,
+     -19,
+     -13,
+     -4,
+     -14,
+     -13,
+     -10,
+     -7
+    ],
+    "side": 0.0,
+    "pan_dB": 0.0,
+    "low_after_ms": 140,
+    "bright_after": [
+     -2,
+     -17,
+     -14,
+     -29
+    ],
+    "low_hz": [
+     70,
+     47,
+     47,
+     70,
+     0
+    ],
+    "edge": 0.903,
+    "pretick_ms": 0
+   },
+   {
+    "t": 1.251,
+    "level": -1.3,
+    "rise": 13.5,
+    "attack_ms": 60,
+    "d10_ms": 50,
+    "d20_ms": 70,
+    "gap_dB": 15.9,
+    "bands": [
+     -11,
+     -6,
+     -7,
+     -5,
+     -6,
+     -8,
+     -10,
+     -8
+    ],
+    "side": 0.0,
+    "pan_dB": 0.0,
+    "low_after_ms": 30,
+    "bright_after": [
+     -13,
+     -26,
+     -34,
+     -34
+    ],
+    "low_hz": [
+     70,
+     47,
+     47,
+     0,
+     47
+    ],
+    "edge": 1.238,
+    "pretick_ms": 0
+   },
+   {
+    "t": 1.611,
+    "level": -22.9,
+    "rise": 7.7,
+    "attack_ms": 70,
+    "d10_ms": 140,
+    "d20_ms": 380,
+    "gap_dB": 13.0,
+    "bands": [
+     -33,
+     -38,
+     -33,
+     -30,
+     -28,
+     -26,
+     -25,
+     -29
+    ],
+    "side": 0.0,
+    "pan_dB": 0.0,
+    "low_after_ms": 110,
+    "bright_after": [
+     0,
+     -5,
+     7,
+     -33
+    ],
+    "low_hz": [
+     0,
+     0,
+     0,
+     47,
+     0
+    ],
+    "edge": 1.58,
+    "pretick_ms": 0
+   },
+   {
+    "t": 1.881,
+    "level": -7.4,
+    "rise": 29.9,
+    "attack_ms": 50,
+    "d10_ms": 30,
+    "d20_ms": 50,
+    "gap_dB": 27.9,
+    "bands": [
+     -29,
+     -26,
+     -27,
+     -13,
+     -15,
+     -17,
+     -14,
+     -8
+    ],
+    "side": 0.0,
+    "pan_dB": 0.0,
+    "low_after_ms": 50,
+    "bright_after": [
+     -20,
+     -38,
+     -48,
+     -48
+    ],
+    "low_hz": [
+     47,
+     47,
+     0,
+     0,
+     0
+    ],
+    "edge": 1.862,
+    "pretick_ms": 0
+   }
+  ],
+  "envelope": [
+   -5,
+   -12,
+   -14,
+   -11,
+   -1,
+   -2,
+   0,
+   -16,
+   -3,
+   -5,
+   -14,
+   -11,
+   2,
+   -7,
+   -19,
+   -23,
+   -19,
+   -22,
+   -7,
+   1,
+   -32
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+# 30 fps. One word per row; stop is the first frame without the word.
+start,stop,word,motion,y,rise,sound
+6,10,Every,,,,
+10,14,spell,,,,
+14,30,begins,stress,,,word_land
+40,44,with,,,120,
+44,47,a,,,,
+47,62,breath,settle,,,
+75,79,Then,,,,
+79,105,IMPACT,stress,,,word_slam

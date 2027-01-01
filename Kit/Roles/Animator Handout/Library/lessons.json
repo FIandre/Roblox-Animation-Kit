@@ -1,0 +1,246 @@
+[
+ {
+  "id": "L001",
+  "text": "Film fights wide, like 0.5x on a phone: body share about .085 to .10 in fast flight",
+  "tags": [
+   "camera",
+   "fight",
+   "wide"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "0.5x zoom",
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L002",
+  "text": "Leave an approved motion exactly as it is: later work on light, effects or sound does not move a pose or a hit",
+  "tags": [
+   "motion",
+   "workflow"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "The motion stays as is.",
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L003",
+  "text": "Start every leg of a fast flight at full speed and let it glide out: 1 - (1 - u)^2.6 over .3 to .45 s",
+  "status": "idea",
+  "tags": [
+   "flight",
+   "speed",
+   "timing"
+  ],
+  "from": [
+   "thalazydog-fast-fights"
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L004",
+  "text": "Show speed with twice the distance, not with zoom: the world gets large, the hero small",
+  "status": "idea",
+  "tags": [
+   "camera",
+   "speed"
+  ],
+  "from": [
+   "thalazydog-fast-fights"
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L005",
+  "text": "Open the lens at once on a launch, 59 to 71 degrees, hold it .2 s, close it in .35 s",
+  "status": "idea",
+  "tags": [
+   "camera",
+   "launch",
+   "speed"
+  ],
+  "from": [
+   "thalazydog-fast-fights"
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L006",
+  "text": "Hold 6 to 8 still pictures on a big hit, 2 to 5 on a small one",
+  "status": "idea",
+  "tags": [
+   "impact",
+   "timing"
+  ],
+  "from": [
+   "thalazydog-fast-fights"
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L007",
+  "text": "Let everything stand still for up to .5 s before the biggest blow, and only there",
+  "status": "idea",
+  "tags": [
+   "impact",
+   "timing",
+   "buildup"
+  ],
+  "from": [
+   "thalazydog-fast-fights"
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L008",
+  "text": "Give each fighter an own path, so that the two never rest at the same time",
+  "status": "idea",
+  "tags": [
+   "flight",
+   "fight"
+  ],
+  "from": [
+   "thalazydog-fast-fights"
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L009",
+  "text": "Go to 3 to 5 times the distance right after the biggest blow, then grow back over 2 to 4 s",
+  "status": "idea",
+  "tags": [
+   "camera",
+   "impact"
+  ],
+  "from": [
+   "thalazydog-fast-fights"
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L010",
+  "text": "Let a thrown body skid .7 to .9 s behind a line of stones that stays lying",
+  "status": "idea",
+  "tags": [
+   "impact",
+   "landing"
+  ],
+  "from": [
+   "thalazydog-fast-fights"
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L011",
+  "text": "Keep the hero at the same place and size in the picture and let the world slide past",
+  "status": "idea",
+  "tags": [
+   "camera",
+   "follow"
+  ],
+  "from": [
+   "frieren-and-fern-vs-clone"
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L012",
+  "text": "Plan at least one long follow upwards in every fight",
+  "status": "idea",
+  "tags": [
+   "camera",
+   "follow",
+   "flight"
+  ],
+  "from": [
+   "frieren-and-fern-vs-clone"
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L013",
+  "text": "Hide a change of view behind a rock, smoke or an edge that passes the lens",
+  "status": "idea",
+  "tags": [
+   "camera",
+   "transition"
+  ],
+  "from": [
+   "frieren-and-fern-vs-clone",
+   "fern-and-stark-vs-luegner-and-linie"
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L014",
+  "text": "Ease back to a full figure with the target small ahead while the hero aims: about 20 % smaller in 1.8 s",
+  "status": "idea",
+  "tags": [
+   "camera",
+   "aim"
+  ],
+  "from": [
+   "frieren-and-fern-vs-clone"
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L015",
+  "text": "Film a big charge in three steps: fast out .5 s, slow in 1.5 to 2.5 s, fast out .3 s on the release",
+  "status": "idea",
+  "tags": [
+   "camera",
+   "charge",
+   "buildup"
+  ],
+  "from": [
+   "nixon-vs-the-demon-king"
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L016",
+  "text": "Push the camera 6 to 11 % of its distance along the line of view on a hit, gone after .5 s, and never shake without a hit",
+  "status": "idea",
+  "tags": [
+   "camera",
+   "impact"
+  ],
+  "from": [
+   "nixon-vs-the-demon-king"
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L017",
+  "text": "Tilt 3 to 8 degrees into the flight, change the side with each turn, level out when the view changes to the other fighter",
+  "status": "idea",
+  "tags": [
+   "camera",
+   "flight"
+  ],
+  "from": [
+   "nixon-vs-the-demon-king"
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L018",
+  "text": "Join two places with one camera path or a fall from one into the other, not with a cut",
+  "status": "idea",
+  "tags": [
+   "camera",
+   "transition",
+   "place"
+  ],
+  "from": [
+   "fern-and-stark-vs-luegner-and-linie"
+  ],
+  "date": "2026-12-31"
+ }
+]

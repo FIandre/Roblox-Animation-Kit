@@ -1,0 +1,170 @@
+{
+ "name": "Last Light battle",
+ "why": "Where does our own newest film stand, and what must the next one keep or beat?",
+ "tags": [
+  "own",
+  "impact",
+  "night",
+  "beam",
+  "fire"
+ ],
+ "source": "Last Light - Final, own film, finished 2026-12-31",
+ "date": "2026-12-31",
+ "file": "Two Worlds - Last Light - Gate - Animated.mp4",
+ "bytes": 581680140,
+ "size": [
+  1080,
+  1920
+ ],
+ "start": 84.0,
+ "seconds": 20.0,
+ "fps": 30.0,
+ "frames": 600,
+ "palette": [
+  {
+   "hex": "#162046",
+   "share": 0.419
+  },
+  {
+   "hex": "#2A4273",
+   "share": 0.343
+  },
+  {
+   "hex": "#668ABB",
+   "share": 0.122
+  },
+  {
+   "hex": "#CCD6EB",
+   "share": 0.049
+  },
+  {
+   "hex": "#885061",
+   "share": 0.036
+  },
+  {
+   "hex": "#D7979D",
+   "share": 0.032
+  }
+ ],
+ "average": {
+  "light": 0.2921,
+  "dark10": 0.1164,
+  "middle": 0.2356,
+  "bright10": 0.5639,
+  "black": 0.0117,
+  "white": 0.0059,
+  "colour": 0.2496,
+  "warm": -0.1936,
+  "edge": 0.5849,
+  "glow": 0.1925
+ },
+ "cuts": [
+  84.8333,
+  85.0667,
+  85.3333,
+  86.2333,
+  86.6,
+  88.8667,
+  92.9667,
+  97.0,
+  101.2
+ ],
+ "flashes": [
+  {
+   "frame": 25,
+   "time": 84.833,
+   "first": 25,
+   "last": 25,
+   "strength": 0.182,
+   "milliseconds": 33,
+   "before": 0.21,
+   "peak": 0.196,
+   "after": 0.347,
+   "colour_peak": 0.173
+  },
+  {
+   "frame": 29,
+   "time": 84.967,
+   "first": 28,
+   "last": 31,
+   "strength": 0.325,
+   "milliseconds": 133,
+   "before": 0.227,
+   "peak": 0.703,
+   "after": 0.27,
+   "colour_peak": 0.053
+  },
+  {
+   "frame": 143,
+   "time": 88.767,
+   "first": 143,
+   "last": 145,
+   "strength": 0.425,
+   "milliseconds": 100,
+   "before": 0.268,
+   "peak": 0.715,
+   "after": 0.272,
+   "colour_peak": 0.05
+  },
+  {
+   "frame": 267,
+   "time": 92.9,
+   "first": 267,
+   "last": 268,
+   "strength": 0.351,
+   "milliseconds": 67,
+   "before": 0.281,
+   "peak": 0.613,
+   "after": 0.269,
+   "colour_peak": 0.076
+  },
+  {
+   "frame": 269,
+   "time": 92.967,
+   "first": 269,
+   "last": 272,
+   "strength": 0.243,
+   "milliseconds": 133,
+   "before": 0.314,
+   "peak": 0.481,
+   "after": 0.225,
+   "colour_peak": 0.082
+  },
+  {
+   "frame": 438,
+   "time": 98.6,
+   "first": 437,
+   "last": 439,
+   "strength": 0.128,
+   "milliseconds": 100,
+   "before": 0.331,
+   "peak": 0.193,
+   "after": 0.326,
+   "colour_peak": 0.224
+  },
+  {
+   "frame": 510,
+   "time": 101.0,
+   "first": 510,
+   "last": 515,
+   "strength": 0.497,
+   "milliseconds": 200,
+   "before": 0.274,
+   "peak": 0.799,
+   "after": 0.362,
+   "colour_peak": 0.074
+  },
+  {
+   "frame": 518,
+   "time": 101.267,
+   "first": 516,
+   "last": 521,
+   "strength": 0.338,
+   "milliseconds": 200,
+   "before": 0.379,
+   "peak": 0.664,
+   "after": 0.298,
+   "colour_peak": 0.216
+  }
+ ]
+}

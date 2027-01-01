@@ -1,0 +1,62 @@
+{
+ "name": "Black hole",
+ "why": "How does a dark core stay readable against a dark background?",
+ "tags": [
+  "dark",
+  "portal",
+  "ring",
+  "energy"
+ ],
+ "source": "vfx pack.rar > blackhole > blackhole_study.mp4 (After Effects study)",
+ "date": "2026-12-31",
+ "file": "",
+ "bytes": 43403912,
+ "size": [
+  1920,
+  1080
+ ],
+ "start": 0,
+ "seconds": 6.083,
+ "fps": 24.0,
+ "frames": 146,
+ "palette": [
+  {
+   "hex": "#100733",
+   "share": 0.576
+  },
+  {
+   "hex": "#000001",
+   "share": 0.199
+  },
+  {
+   "hex": "#220753",
+   "share": 0.168
+  },
+  {
+   "hex": "#53088A",
+   "share": 0.035
+  },
+  {
+   "hex": "#9514D1",
+   "share": 0.017
+  },
+  {
+   "hex": "#D263F1",
+   "share": 0.005
+  }
+ ],
+ "average": {
+  "light": 0.05,
+  "dark10": 0.0,
+  "middle": 0.0467,
+  "bright10": 0.0775,
+  "black": 0.7618,
+  "white": 0.0,
+  "colour": 0.183,
+  "warm": -0.1245,
+  "edge": 0.1253,
+  "glow": 0.0
+ },
+ "cuts": [],
+ "flashes": []
+}

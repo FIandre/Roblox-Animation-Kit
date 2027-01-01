@@ -1,0 +1,5 @@
+{
+ "plain": {"scale": [1.0], "use": "quick words under 7 frames: no movement, they replace each other on the cut", "from": "Last Light"},
+ "settle": {"scale": [0.9556, 1.0222, 1.0], "use": "any word held 7 frames or longer", "from": "Last Light"},
+ "stress": {"scale": [0.9222, 1.0111, 1.0444, 1.0111, 1.0], "use": "the one stressed word of a phrase, held 6 frames or longer", "from": "Last Light"}
+}

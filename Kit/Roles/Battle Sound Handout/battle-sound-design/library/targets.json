@@ -1,0 +1,256 @@
+{
+ "fight": {
+  "hits_per_s": {
+   "low": 1.6,
+   "typical": 1.9,
+   "high": 2.4,
+   "clips": 8
+  },
+  "d10_ms": {
+   "low": 54,
+   "typical": 90,
+   "high": 117,
+   "clips": 8
+  },
+  "d20_ms": {
+   "low": 160,
+   "typical": 310,
+   "high": 1261,
+   "clips": 8
+  },
+  "rise_dB": {
+   "low": 12,
+   "typical": 14,
+   "high": 14,
+   "clips": 3
+  },
+  "gap_dB": {
+   "low": 12,
+   "typical": 14,
+   "high": 19,
+   "clips": 8
+  },
+  "near_top_pct": {
+   "low": 25,
+   "typical": 32,
+   "high": 46,
+   "clips": 8
+  },
+  "low_floor": {
+   "low": -34,
+   "typical": -22,
+   "high": -16,
+   "clips": 8
+  },
+  "bright_floor": {
+   "low": -51,
+   "typical": -35,
+   "high": -29,
+   "clips": 8
+  },
+  "low_peaks": {
+   "low": -6.0,
+   "typical": -1.5,
+   "high": -1.0,
+   "clips": 8
+  },
+  "bright_peaks": {
+   "low": -17,
+   "typical": -12,
+   "high": -6,
+   "clips": 8
+  },
+  "wide_moments": {
+   "low": 0,
+   "typical": 33,
+   "high": 46,
+   "clips": 8
+  }
+ },
+ "skill": {
+  "hits_per_s": {
+   "low": 0.7,
+   "typical": 1.15,
+   "high": 2.24,
+   "clips": 24
+  },
+  "d10_ms": {
+   "low": 103,
+   "typical": 330,
+   "high": 897,
+   "clips": 24
+  },
+  "d20_ms": {
+   "low": 849,
+   "typical": 2310,
+   "high": 3988,
+   "clips": 24
+  },
+  "gap_dB": {
+   "low": 6.0,
+   "typical": 7.5,
+   "high": 11.7,
+   "clips": 24
+  },
+  "near_top_pct": {
+   "low": 32,
+   "typical": 56,
+   "high": 70,
+   "clips": 24
+  },
+  "low_floor": {
+   "low": -19,
+   "typical": -14,
+   "high": -10,
+   "clips": 24
+  },
+  "bright_floor": {
+   "low": -45,
+   "typical": -32,
+   "high": -22,
+   "clips": 24
+  },
+  "low_peaks": {
+   "low": -4.0,
+   "typical": -2.0,
+   "high": -1.0,
+   "clips": 24
+  },
+  "bright_peaks": {
+   "low": -25,
+   "typical": -17,
+   "high": -10,
+   "clips": 24
+  },
+  "wide_moments": {
+   "low": 20,
+   "typical": 34,
+   "high": 48,
+   "clips": 24
+  }
+ },
+ "whole-reel": {
+  "hits_per_s": {
+   "low": 0.7,
+   "typical": 1.6,
+   "high": 2.5,
+   "clips": 20
+  },
+  "d10_ms": {
+   "low": 49,
+   "typical": 110,
+   "high": 881,
+   "clips": 20
+  },
+  "d20_ms": {
+   "low": 210,
+   "typical": 455,
+   "high": 4000,
+   "clips": 20
+  },
+  "rise_dB": {
+   "low": 9,
+   "typical": 12,
+   "high": 17,
+   "clips": 14
+  },
+  "gap_dB": {
+   "low": 7,
+   "typical": 11,
+   "high": 20,
+   "clips": 20
+  },
+  "near_top_pct": {
+   "low": 13,
+   "typical": 49,
+   "high": 56,
+   "clips": 20
+  },
+  "low_floor": {
+   "low": -45,
+   "typical": -16,
+   "high": -12,
+   "clips": 20
+  },
+  "bright_floor": {
+   "low": -60,
+   "typical": -38,
+   "high": -26,
+   "clips": 20
+  },
+  "low_peaks": {
+   "low": -6.0,
+   "typical": -3.0,
+   "high": -2.0,
+   "clips": 20
+  },
+  "bright_peaks": {
+   "low": -21,
+   "typical": -17,
+   "high": -13,
+   "clips": 20
+  },
+  "wide_moments": {
+   "low": 22,
+   "typical": 39,
+   "high": 56,
+   "clips": 20
+  }
+ },
+ "text": {
+  "words_per_s": {
+   "low": 3.7,
+   "typical": 3.7,
+   "high": 3.7,
+   "clips": 1
+  },
+  "dwell_frames": {
+   "low": 5.0,
+   "typical": 5.0,
+   "high": 5.0,
+   "clips": 1
+  },
+  "shortest_frames": {
+   "low": 2.0,
+   "typical": 2.0,
+   "high": 2.0,
+   "clips": 1
+  },
+  "clear_pct": {
+   "low": 22,
+   "typical": 22,
+   "high": 22,
+   "clips": 1
+  },
+  "height_pct": {
+   "low": 6.3,
+   "typical": 6.3,
+   "high": 6.3,
+   "clips": 1
+  },
+  "centre_pct": {
+   "low": 68,
+   "typical": 68,
+   "high": 68,
+   "clips": 1
+  },
+  "start_scale": {
+   "low": 0.95,
+   "typical": 0.95,
+   "high": 0.95,
+   "clips": 1
+  },
+  "settle_frames": {
+   "low": 2.0,
+   "typical": 2.0,
+   "high": 2.0,
+   "clips": 1
+  },
+  "to_hit_ms": {
+   "low": 14,
+   "typical": 14,
+   "high": 14,
+   "clips": 1
+  }
+ }
+}

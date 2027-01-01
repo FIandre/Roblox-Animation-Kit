@@ -1,0 +1,317 @@
+{
+ "count": 32,
+ "lessons": {
+  "L1": {
+   "style": "all",
+   "scene": "any",
+   "rule": "Make shadows dark, long and solid, and let only their edge be soft.",
+   "see": "Turn the picture grey and small: the shadow shapes are still readable.",
+   "links": [
+    {
+     "ref": "V2",
+     "side": "for",
+     "n": 1
+    },
+    {
+     "ref": "V4",
+     "side": "for",
+     "n": 2
+    },
+    {
+     "ref": "V6",
+     "side": "for",
+     "n": 3
+    },
+    {
+     "ref": "nocturne-001",
+     "side": "for",
+     "n": 20
+    },
+    {
+     "ref": "nocturne-003",
+     "side": "for",
+     "n": 21
+    }
+   ]
+  },
+  "L2": {
+   "style": "all",
+   "scene": "any",
+   "rule": "Give characters a fine dark outline, soft enough to fade where light hits it.",
+   "see": "At full size the line is there on hair, hands and clothes; at phone size you no longer notice it as a line.",
+   "links": [
+    {
+     "ref": "V4",
+     "side": "for",
+     "n": 4
+    },
+    {
+     "ref": "nocturne-001",
+     "side": "for",
+     "n": 22
+    },
+    {
+     "ref": "nocturne-003",
+     "side": "for",
+     "n": 23
+    }
+   ]
+  },
+  "L3": {
+   "style": "all",
+   "scene": "any",
+   "rule": "Keep bloom tiny: the source glows, the surface beside it keeps its texture.",
+   "see": "Stone, cloth and faces next to a lamp or spell still show their detail.",
+   "links": [
+    {
+     "ref": "V3",
+     "side": "for",
+     "n": 5
+    },
+    {
+     "ref": "V4",
+     "side": "for",
+     "n": 6
+    },
+    {
+     "ref": "nocturne-002",
+     "side": "for",
+     "n": 24
+    }
+   ]
+  },
+  "L4": {
+   "style": "all",
+   "scene": "spell",
+   "rule": "While a big spell is cast, darken the surroundings and deepen the vignette in step with its power, then release both after the hit.",
+   "see": "Compare the corners just before the cast and at its peak: clearly darker at the peak.",
+   "links": [
+    {
+     "ref": "V4",
+     "side": "for",
+     "n": 7
+    },
+    {
+     "ref": "V5",
+     "side": "for",
+     "n": 8
+    },
+    {
+     "ref": "V6",
+     "side": "for",
+     "n": 9
+    },
+    {
+     "ref": "wildfire-001",
+     "side": "for",
+     "n": 25
+    },
+    {
+     "ref": "nocturne-002",
+     "side": "against",
+     "n": 32
+    }
+   ]
+  },
+  "L5": {
+   "style": "all",
+   "scene": "spell",
+   "rule": "Make the big spell fill most of the frame, with the fighters small against it.",
+   "see": "Cover the characters with a finger: the spell alone still dominates the picture.",
+   "links": [
+    {
+     "ref": "V5",
+     "side": "for",
+     "n": 10
+    },
+    {
+     "ref": "nocturne-002",
+     "side": "for",
+     "n": 26
+    },
+    {
+     "ref": "wildfire-001",
+     "side": "for",
+     "n": 27
+    }
+   ]
+  },
+  "L6": {
+   "style": "wildfire",
+   "scene": "spell",
+   "rule": "Give fire a large area and a real body: dark red edge, orange, small yellow-white core, light on the ground around it.",
+   "see": "Fire is the largest bright shape, and nearby stones carry its colour.",
+   "links": [
+    {
+     "ref": "V6",
+     "side": "for",
+     "n": 11
+    },
+    {
+     "ref": "wildfire-001",
+     "side": "for",
+     "n": 28
+    }
+   ]
+  },
+  "L7": {
+   "style": "all",
+   "scene": "any",
+   "rule": "Build effects from lit 3D objects and volumes, so they turn, overlap and cast light like the characters.",
+   "see": "When the camera moves, the effect shows a different side and passes behind things.",
+   "links": [
+    {
+     "ref": "V1",
+     "side": "for",
+     "n": 12
+    },
+    {
+     "ref": "nocturne-002",
+     "side": "for",
+     "n": 29
+    },
+    {
+     "ref": "nocturne-003",
+     "side": "for",
+     "n": 30
+    },
+    {
+     "ref": "wildfire-001",
+     "side": "for",
+     "n": 31
+    }
+   ]
+  },
+  "L8": {
+   "style": "nocturne",
+   "scene": "any",
+   "rule": "Keep warm light on small islands (windows, torches) and everything between them blue, teal and violet.",
+   "see": "The colour strip under the frame is mostly cool, with at most one warm block outside of spells.",
+   "links": [
+    {
+     "ref": "nocturne-001",
+     "side": "for",
+     "n": 13
+    }
+   ]
+  },
+  "L9": {
+   "style": "nocturne",
+   "scene": "spell",
+   "rule": "Keep spell colour on skin weaker than on stone and cloth, so the face still looks like skin.",
+   "see": "Eyes, mouth and skin colour are readable inside a pink or blue spell.",
+   "links": [
+    {
+     "ref": "nocturne-001",
+     "side": "for",
+     "n": 14
+    },
+    {
+     "ref": "nocturne-002",
+     "side": "for",
+     "n": 15
+    }
+   ]
+  },
+  "L10": {
+   "style": "nocturne",
+   "scene": "any",
+   "rule": "Let dark paving mirror windows, spells and characters, broken by the joints between the stones.",
+   "see": "Every bright thing near the ground has a weaker, stretched copy below it.",
+   "links": [
+    {
+     "ref": "nocturne-001",
+     "side": "for",
+     "n": 16
+    }
+   ]
+  },
+  "L11": {
+   "style": "all",
+   "scene": "portrait",
+   "rule": "Shade faces as one smooth shape, with at most one soft edge between light and shadow.",
+   "see": "No separate dark patches on nose, cheeks or around the eyes.",
+   "links": [
+    {
+     "ref": "nocturne-001",
+     "side": "for",
+     "n": 17
+    },
+    {
+     "ref": "nocturne-003",
+     "side": "for",
+     "n": 18
+    }
+   ]
+  },
+  "L12": {
+   "style": "wildfire",
+   "scene": "spell",
+   "rule": "Keep one opposing colour alive inside a one-colour spell, such as a cold shield in front of fire.",
+   "see": "The second colour is small, bright and has a clean edge.",
+   "links": [
+    {
+     "ref": "wildfire-001",
+     "side": "for",
+     "n": 19
+    }
+   ]
+  }
+ },
+ "verdicts": {
+  "V1": {
+   "date": "2026-12-24",
+   "about": "effects in the Maki vs. Naoya film",
+   "result": "mixed",
+   "words": "because 2d assets seems very ugly",
+   "job": null,
+   "next_time": "L7, checked by eye on every effect",
+   "attempt": 0
+  },
+  "V2": {
+   "date": "2026-12-25",
+   "about": "shadows in the Maki vs. Naoya film",
+   "result": "yes",
+   "words": "thicker shadow looks so cool",
+   "job": null,
+   "next_time": "",
+   "attempt": 0
+  },
+  "V3": {
+   "date": "2026-12-26",
+   "about": "glow in the village introduction",
+   "result": "mixed",
+   "words": "reduce bloom by a lot",
+   "job": null,
+   "next_time": "L3 and the metric glow",
+   "attempt": 0
+  },
+  "V4": {
+   "date": "2026-12-27",
+   "about": "Moonrise fight",
+   "result": "mixed",
+   "words": "make the shadow more thick, add a genshin impact outline to the character, and add a little bit bloom (tiny), and whenever a big spell is casted add more shadows around or vignette to show how much light is powered through it",
+   "job": null,
+   "next_time": "L1 to L4 and the metrics shadow_share, dark_lines, glow, vignette",
+   "attempt": 0
+  },
+  "V5": {
+   "date": "2026-12-30",
+   "about": "Last Light, first version",
+   "result": "mixed",
+   "words": "so the clipping between clip 2 and 3 is too short, it should be much faster,s ince they're in a battle please configure it as creative as possible, and femme's skill is not big enough, should have more vignette too,",
+   "job": null,
+   "next_time": "L4 and L5: compare the size of the spell with the frame before showing it",
+   "attempt": 0
+  },
+  "V6": {
+   "date": "2026-12-30",
+   "about": "Last Light, fire scene before Wildfire",
+   "result": "mixed",
+   "words": "the lighting should be more darker, and the fire effect should be more too",
+   "job": null,
+   "next_time": "L1, L4, L6 and the metrics mid, shadow_share, warm_share",
+   "attempt": 0
+  }
+ }
+}

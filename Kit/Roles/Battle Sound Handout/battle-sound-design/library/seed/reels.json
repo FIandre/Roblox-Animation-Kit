@@ -1,0 +1,2586 @@
+{
+"about": "52 reels by elderwicked (19) and blooodyuki (33), measured 2026-12-26. No audio kept.",
+"cards": [
+{
+"name": "DgaKbmxTtdS",
+"kind": "whole-reel",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "whole reel, may include the raw recordings being made",
+"measured": {
+"seconds": 11.1,
+"hits_per_s": 1.62,
+"d10_ms": [
+20,
+60,
+550
+],
+"d20_ms": [
+50,
+170,
+1390
+],
+"gap_dB": [
+6,
+30,
+42
+],
+"near_top_pct": 23,
+"b50": [
+-34,
+-48,
+-53,
+-50,
+-55,
+-56,
+-57,
+-58
+],
+"b95": [
+-4,
+-5,
+-11,
+-14,
+-18,
+-20,
+-21,
+-22
+],
+"wide_moments": 22.07,
+"rise_dB": [
+10,
+21,
+48
+]
+}
+},
+{
+"name": "Dgp-LGuzG0u",
+"kind": "whole-reel",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "whole reel, may include the raw recordings being made",
+"measured": {
+"seconds": 11.1,
+"hits_per_s": 1.53,
+"d10_ms": [
+20,
+40,
+270
+],
+"d20_ms": [
+60,
+210,
+600
+],
+"gap_dB": [
+6,
+20,
+75
+],
+"near_top_pct": 13,
+"b50": [
+-77,
+-77,
+-78,
+-77,
+-70,
+-67,
+-71,
+-73
+],
+"b95": [
+-6,
+-8,
+-17,
+-22,
+-22,
+-22,
+-21,
+-19
+],
+"wide_moments": 59.43,
+"rise_dB": [
+8,
+16,
+65
+]
+}
+},
+{
+"name": "DegUTTrNRXy",
+"kind": "whole-reel",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "whole reel, may include the raw recordings being made",
+"measured": {
+"seconds": 9.6,
+"hits_per_s": 1.36,
+"d10_ms": [
+20,
+140,
+860
+],
+"d20_ms": [
+50,
+510,
+1520
+],
+"gap_dB": [
+3,
+11,
+57
+],
+"near_top_pct": 32,
+"b50": [
+-22,
+-25,
+-29,
+-27,
+-27,
+-27,
+-27,
+-26
+],
+"b95": [
+-4,
+-8,
+-16,
+-14,
+-14,
+-14,
+-14,
+-14
+],
+"wide_moments": 25.28,
+"rise_dB": [
+8,
+9,
+58
+]
+}
+},
+{
+"name": "Dgr8J7QMlPB",
+"kind": "whole-reel",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "whole reel, may include the raw recordings being made",
+"measured": {
+"seconds": 3.5,
+"hits_per_s": 1.43,
+"d10_ms": [
+30,
+870,
+1020
+],
+"d20_ms": [
+1080,
+1440,
+2280
+],
+"gap_dB": [
+9,
+12,
+23
+],
+"near_top_pct": 50,
+"b50": [
+-13,
+-20,
+-25,
+-30,
+-30,
+-27,
+-24,
+-24
+],
+"b95": [
+-3,
+-11,
+-15,
+-17,
+-18,
+-16,
+-15,
+-13
+],
+"wide_moments": 39.27,
+"rise_dB": [
+8,
+10,
+13
+]
+}
+},
+{
+"name": "Dgp-G1KTYxr",
+"kind": "whole-reel",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "whole reel, may include the raw recordings being made",
+"measured": {
+"seconds": 11.1,
+"hits_per_s": 1.62,
+"d10_ms": [
+20,
+50,
+270
+],
+"d20_ms": [
+60,
+210,
+600
+],
+"gap_dB": [
+6,
+20,
+75
+],
+"near_top_pct": 13,
+"b50": [
+-77,
+-77,
+-78,
+-77,
+-70,
+-67,
+-71,
+-73
+],
+"b95": [
+-6,
+-8,
+-17,
+-22,
+-22,
+-22,
+-21,
+-19
+],
+"wide_moments": 59.42,
+"rise_dB": [
+7,
+16,
+65
+]
+}
+},
+{
+"name": "DXeodOHjKGc",
+"kind": "whole-reel",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "whole reel, may include the raw recordings being made",
+"measured": {
+"seconds": 9.3,
+"hits_per_s": 0.75,
+"d10_ms": [
+380,
+980,
+3000
+],
+"d20_ms": [
+1260,
+4000,
+4000
+],
+"gap_dB": [
+6,
+9,
+14
+],
+"near_top_pct": 52,
+"b50": [
+-40,
+-34,
+-20,
+-12,
+-14,
+-18,
+-22,
+-28
+],
+"b95": [
+-6,
+-12,
+-12,
+-7,
+-6,
+-9,
+-11,
+-17
+],
+"wide_moments": 38.88,
+"rise_dB": [
+7,
+8,
+9
+]
+}
+},
+{
+"name": "Dgg2a7uBJyk",
+"kind": "whole-reel",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "whole reel, may include the raw recordings being made",
+"measured": {
+"seconds": 4.6,
+"hits_per_s": 1.3,
+"d10_ms": [
+20,
+190,
+2640
+],
+"d20_ms": [
+450,
+2820,
+3240
+],
+"gap_dB": [
+2,
+11,
+17
+],
+"near_top_pct": 54,
+"b50": [
+-12,
+-15,
+-19,
+-21,
+-24,
+-27,
+-27,
+-29
+],
+"b95": [
+-1,
+-5,
+-8,
+-7,
+-15,
+-15,
+-16,
+-15
+],
+"wide_moments": 36.59,
+"rise_dB": [
+8,
+13,
+23
+]
+}
+},
+{
+"name": "Dgb3TH4RwCa",
+"kind": "whole-reel",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "whole reel, may include the raw recordings being made",
+"measured": {
+"seconds": 18.5,
+"hits_per_s": 1.73,
+"d10_ms": [
+40,
+70,
+480
+],
+"d20_ms": [
+100,
+340,
+1040
+],
+"gap_dB": [
+9,
+23,
+59
+],
+"near_top_pct": 33,
+"b50": [
+-41,
+-39,
+-42,
+-41,
+-32,
+-33,
+-40,
+-41
+],
+"b95": [
+-2,
+-9,
+-14,
+-12,
+-11,
+-11,
+-7,
+-7
+],
+"wide_moments": 46.59,
+"rise_dB": [
+11,
+18,
+52
+]
+}
+},
+{
+"name": "DfSKm_ktq3X",
+"kind": "whole-reel",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "whole reel, may include the raw recordings being made",
+"measured": {
+"seconds": 4.1,
+"hits_per_s": 1.22,
+"d10_ms": [
+30,
+80,
+190
+],
+"d20_ms": [
+460,
+540,
+1130
+],
+"gap_dB": [
+4,
+6,
+12
+],
+"near_top_pct": 53,
+"b50": [
+-13,
+-15,
+-19,
+-21,
+-26,
+-26,
+-28,
+-35
+],
+"b95": [
+-2,
+-5,
+-10,
+-12,
+-16,
+-14,
+-16,
+-21
+],
+"wide_moments": 30.67,
+"rise_dB": [
+9,
+9,
+12
+]
+}
+},
+{
+"name": "DeryzA1tQSY",
+"kind": "whole-reel",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "whole reel, may include the raw recordings being made",
+"measured": {
+"seconds": 6.5,
+"hits_per_s": 0.62,
+"d10_ms": [
+80,
+180,
+760
+],
+"d20_ms": [
+260,
+920,
+1370
+],
+"gap_dB": [
+0,
+9,
+19
+],
+"near_top_pct": 54,
+"b50": [
+-15,
+-18,
+-22,
+-22,
+-27,
+-31,
+-33,
+-36
+],
+"b95": [
+-3,
+-10,
+-14,
+-14,
+-17,
+-16,
+-16,
+-17
+],
+"wide_moments": 55.84,
+"rise_dB": [
+7,
+10,
+11
+]
+}
+},
+{
+"name": "DgaKwaVTSoL",
+"kind": "fight",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "whole reel",
+"measured": {
+"seconds": 10.2,
+"hits_per_s": 2.05,
+"d10_ms": [
+40,
+60,
+480
+],
+"d20_ms": [
+100,
+210,
+570
+],
+"gap_dB": [
+9,
+14,
+27
+],
+"near_top_pct": 47,
+"b50": [
+-20,
+-23,
+-33,
+-30,
+-31,
+-30,
+-35,
+-37
+],
+"b95": [
+-1,
+-8,
+-13,
+-10,
+-10,
+-10,
+-7,
+-7
+],
+"wide_moments": 33.84,
+"rise_dB": [
+10,
+14,
+31
+]
+}
+},
+{
+"name": "DgaKmX7z69R",
+"kind": "whole-reel",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "whole reel, may include the raw recordings being made",
+"measured": {
+"seconds": 4.5,
+"hits_per_s": 1.56,
+"d10_ms": [
+50,
+140,
+780
+],
+"d20_ms": [
+160,
+330,
+1670
+],
+"gap_dB": [
+4,
+12,
+34
+],
+"near_top_pct": 42,
+"b50": [
+-16,
+-17,
+-24,
+-30,
+-36,
+-38,
+-38,
+-41
+],
+"b95": [
+-2,
+-5,
+-11,
+-14,
+-19,
+-20,
+-18,
+-19
+],
+"wide_moments": 9.32,
+"rise_dB": [
+8,
+13,
+21
+]
+}
+},
+{
+"name": "DdyoLjxMGIn",
+"kind": "whole-reel",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "whole reel, may include the raw recordings being made",
+"measured": {
+"seconds": 15.1,
+"hits_per_s": 2.52,
+"d10_ms": [
+30,
+70,
+1110
+],
+"d20_ms": [
+150,
+580,
+2480
+],
+"gap_dB": [
+-1,
+11,
+32
+],
+"near_top_pct": 29,
+"b50": [
+-23,
+-26,
+-30,
+-30,
+-31,
+-31,
+-30,
+-29
+],
+"b95": [
+-2,
+-9,
+-13,
+-14,
+-17,
+-17,
+-17,
+-17
+],
+"wide_moments": 31.41,
+"rise_dB": [
+8,
+12,
+23
+]
+}
+},
+{
+"name": "Dge9INxB9H_",
+"kind": "fight",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "whole reel",
+"measured": {
+"seconds": 9.2,
+"hits_per_s": 1.74,
+"d10_ms": [
+30,
+90,
+750
+],
+"d20_ms": [
+70,
+160,
+2000
+],
+"gap_dB": [
+12,
+19,
+34
+],
+"near_top_pct": 25,
+"b50": [
+-34,
+-39,
+-36,
+-32,
+-29,
+-27,
+-28,
+-29
+],
+"b95": [
+-6,
+-9,
+-13,
+-13,
+-11,
+-10,
+-9,
+-6
+],
+"wide_moments": 0,
+"rise_dB": [
+8,
+14,
+29
+]
+}
+},
+{
+"name": "DgZLNw6xYqj",
+"kind": "fight",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "whole reel",
+"measured": {
+"seconds": 13.9,
+"hits_per_s": 2.08,
+"d10_ms": [
+20,
+90,
+1690
+],
+"d20_ms": [
+80,
+390,
+2030
+],
+"gap_dB": [
+4,
+12,
+31
+],
+"near_top_pct": 27,
+"b50": [
+-25,
+-32,
+-39,
+-41,
+-41,
+-43,
+-48,
+-51
+],
+"b95": [
+-1,
+-7,
+-16,
+-18,
+-19,
+-20,
+-18,
+-17
+],
+"wide_moments": 46,
+"rise_dB": [
+8,
+11,
+23
+]
+}
+},
+{
+"name": "Dfr56JHOcxE",
+"kind": "whole-reel",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "whole reel, may include the raw recordings being made",
+"measured": {
+"seconds": 20.5,
+"hits_per_s": 0.49,
+"d10_ms": [
+50,
+200,
+2640
+],
+"d20_ms": [
+180,
+330,
+3040
+],
+"gap_dB": [
+4,
+9,
+65
+],
+"near_top_pct": 11,
+"b50": [
+-33,
+-32,
+-29,
+-34,
+-38,
+-39,
+-50,
+-54
+],
+"b95": [
+-6,
+-10,
+-11,
+-12,
+-17,
+-13,
+-15,
+-18
+],
+"wide_moments": 21.93,
+"rise_dB": [
+9,
+9,
+66
+]
+}
+},
+{
+"name": "DWnSqrzDEFw",
+"kind": "whole-reel",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "whole reel, may include the raw recordings being made",
+"measured": {
+"seconds": 25.4,
+"hits_per_s": 1.89,
+"d10_ms": [
+20,
+70,
+1000
+],
+"d20_ms": [
+60,
+400,
+4000
+],
+"gap_dB": [
+2,
+13,
+34
+],
+"near_top_pct": 48,
+"b50": [
+-16,
+-16,
+-18,
+-23,
+-25,
+-28,
+-31,
+-39
+],
+"b95": [
+-5,
+0,
+-5,
+-5,
+-9,
+-11,
+-12,
+-16
+],
+"wide_moments": 24.8,
+"rise_dB": [
+8,
+16,
+36
+]
+}
+},
+{
+"name": "DgZKsrPRhNq",
+"kind": "fight",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "whole reel",
+"measured": {
+"seconds": 14,
+"hits_per_s": 1.8,
+"d10_ms": [
+20,
+90,
+1720
+],
+"d20_ms": [
+110,
+390,
+2030
+],
+"gap_dB": [
+3,
+12,
+32
+],
+"near_top_pct": 27,
+"b50": [
+-26,
+-33,
+-39,
+-41,
+-41,
+-44,
+-49,
+-51
+],
+"b95": [
+-1,
+-7,
+-16,
+-18,
+-20,
+-20,
+-18,
+-17
+],
+"wide_moments": 46
+}
+},
+{
+"name": "DfCFOzWx3dj",
+"kind": "fight",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "whole reel",
+"measured": {
+"seconds": 10.8,
+"hits_per_s": 2.1,
+"d10_ms": [
+30,
+60,
+350
+],
+"d20_ms": [
+110,
+230,
+940
+],
+"gap_dB": [
+9,
+17,
+41
+],
+"near_top_pct": 46,
+"b50": [
+-20,
+-23,
+-31,
+-29,
+-31,
+-30,
+-36,
+-38
+],
+"b95": [
+-1,
+-9,
+-12,
+-10,
+-10,
+-10,
+-7,
+-8
+],
+"wide_moments": 33
+}
+},
+{
+"name": "De-fzcMTWBj",
+"kind": "fight",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "whole reel",
+"measured": {
+"seconds": 17.9,
+"hits_per_s": 3,
+"d10_ms": [
+20,
+40,
+280
+],
+"d20_ms": [
+120,
+730,
+3470
+],
+"gap_dB": [
+4,
+15,
+22
+],
+"near_top_pct": 37,
+"b50": [
+-17,
+-22,
+-28,
+-30,
+-30,
+-31,
+-32,
+-33
+],
+"b95": [
+-2,
+-4,
+-11,
+-11,
+-14,
+-15,
+-16,
+-18
+],
+"wide_moments": 33
+}
+},
+{
+"name": "De-fc9ozPoN",
+"kind": "whole-reel",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "whole reel, may include the raw recordings being made",
+"measured": {
+"seconds": 10.5,
+"hits_per_s": 2.3,
+"d10_ms": [
+20,
+40,
+560
+],
+"d20_ms": [
+30,
+290,
+1390
+],
+"gap_dB": [
+3,
+7,
+18
+],
+"near_top_pct": 54,
+"b50": [
+-12,
+-17,
+-28,
+-32,
+-39,
+-40,
+-46,
+-52
+],
+"b95": [
+-3,
+-7,
+-12,
+-18,
+-20,
+-18,
+-18,
+-16
+],
+"wide_moments": 40
+}
+},
+{
+"name": "DecEVfkTuMO",
+"kind": "whole-reel",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "whole reel, may include the raw recordings being made",
+"measured": {
+"seconds": 10.5,
+"hits_per_s": 2.1,
+"d10_ms": [
+20,
+60,
+560
+],
+"d20_ms": [
+50,
+300,
+1180
+],
+"gap_dB": [
+3,
+7,
+16
+],
+"near_top_pct": 53,
+"b50": [
+-12,
+-17,
+-28,
+-32,
+-39,
+-40,
+-46,
+-52
+],
+"b95": [
+-3,
+-7,
+-13,
+-17,
+-20,
+-18,
+-18,
+-16
+],
+"wide_moments": 40
+}
+},
+{
+"name": "DeleofSRzqj",
+"kind": "fight",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "whole reel",
+"measured": {
+"seconds": 9.2,
+"hits_per_s": 1.7,
+"d10_ms": [
+30,
+90,
+750
+],
+"d20_ms": [
+70,
+160,
+2000
+],
+"gap_dB": [
+12,
+20,
+34
+],
+"near_top_pct": 25,
+"b50": [
+-34,
+-39,
+-36,
+-32,
+-29,
+-27,
+-28,
+-29
+],
+"b95": [
+-6,
+-9,
+-13,
+-13,
+-11,
+-10,
+-9,
+-6
+],
+"wide_moments": 0
+}
+},
+{
+"name": "Deq_UDrBucU",
+"kind": "whole-reel",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "whole reel, may include the raw recordings being made",
+"measured": {
+"seconds": 10.7,
+"hits_per_s": 2.8,
+"d10_ms": [
+40,
+240,
+1230
+],
+"d20_ms": [
+220,
+2130,
+4000
+],
+"gap_dB": [
+4,
+9,
+20
+],
+"near_top_pct": 51,
+"b50": [
+-17,
+-21,
+-23,
+-21,
+-27,
+-30,
+-28,
+-29
+],
+"b95": [
+-3,
+-8,
+-11,
+-12,
+-13,
+-13,
+-11,
+-10
+],
+"wide_moments": 45
+}
+},
+{
+"name": "Dgg3mWktkNF",
+"kind": "fight",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "finished mix only",
+"measured": {
+"seconds": 5.6,
+"hits_per_s": 1.3,
+"d10_ms": [
+20,
+180,
+2660
+],
+"d20_ms": [
+450,
+2500,
+3230
+],
+"gap_dB": [
+0,
+13,
+16
+],
+"near_top_pct": 44,
+"b50": [
+-15,
+-17,
+-20,
+-24,
+-27,
+-30,
+-30,
+-33
+],
+"b95": [
+-3,
+-5,
+-9,
+-8,
+-15,
+-15,
+-16,
+-16
+],
+"wide_moments": 33
+}
+},
+{
+"name": "Dgr7uvmBhew",
+"kind": "skill",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "finished mix only",
+"measured": {
+"seconds": 4.4,
+"hits_per_s": 1.4,
+"d10_ms": [
+40,
+890,
+1280
+],
+"d20_ms": [
+1070,
+1510,
+2330
+],
+"gap_dB": [
+7,
+11,
+23
+],
+"near_top_pct": 41,
+"b50": [
+-16,
+-25,
+-29,
+-35,
+-35,
+-33,
+-34,
+-33
+],
+"b95": [
+-4,
+-11,
+-15,
+-17,
+-18,
+-16,
+-14,
+-13
+],
+"wide_moments": 37
+}
+},
+{
+"name": "DfsRJzVRjle",
+"kind": "skill",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "finished mix only",
+"measured": {
+"seconds": 9.1,
+"hits_per_s": 0.8,
+"d10_ms": [
+40,
+310,
+2600
+],
+"d20_ms": [
+260,
+3960,
+4000
+],
+"gap_dB": [
+3,
+10,
+71
+],
+"near_top_pct": 49,
+"b50": [
+-13,
+-17,
+-19,
+-19,
+-24,
+-26,
+-28,
+-30
+],
+"b95": [
+-1,
+-7,
+-10,
+-11,
+-15,
+-16,
+-16,
+-19
+],
+"wide_moments": 35
+}
+},
+{
+"name": "DecK6XlMvKG",
+"kind": "skill",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "finished mix only",
+"measured": {
+"seconds": 11.4,
+"hits_per_s": 1,
+"d10_ms": [
+170,
+540,
+2600
+],
+"d20_ms": [
+280,
+3260,
+4000
+],
+"gap_dB": [
+3,
+6,
+12
+],
+"near_top_pct": 48,
+"b50": [
+-14,
+-17,
+-22,
+-23,
+-27,
+-29,
+-32,
+-33
+],
+"b95": [
+-3,
+-2,
+-10,
+-13,
+-15,
+-15,
+-15,
+-15
+],
+"wide_moments": 49
+}
+},
+{
+"name": "Dcv8QGCtsNs",
+"kind": "skill",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "finished mix only",
+"measured": {
+"seconds": 6.3,
+"hits_per_s": 2.1,
+"d10_ms": [
+40,
+190,
+3000
+],
+"d20_ms": [
+160,
+580,
+3760
+],
+"gap_dB": [
+1,
+7,
+14
+],
+"near_top_pct": 51,
+"b50": [
+-14,
+-16,
+-20,
+-22,
+-32,
+-35,
+-37,
+-43
+],
+"b95": [
+-2,
+-4,
+-8,
+-7,
+-14,
+-18,
+-21,
+-24
+],
+"wide_moments": 27
+}
+},
+{
+"name": "Dcs841Atm0X",
+"kind": "skill",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "finished mix only",
+"measured": {
+"seconds": 7.9,
+"hits_per_s": 1,
+"d10_ms": [
+30,
+360,
+3000
+],
+"d20_ms": [
+160,
+4000,
+4000
+],
+"gap_dB": [
+4,
+14,
+61
+],
+"near_top_pct": 33,
+"b50": [
+-19,
+-19,
+-21,
+-20,
+-22,
+-22,
+-24,
+-26
+],
+"b95": [
+-4,
+-5,
+-12,
+-14,
+-14,
+-15,
+-16,
+-20
+],
+"wide_moments": 20
+}
+},
+{
+"name": "DcjW1JzNru2",
+"kind": "skill",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "finished mix only",
+"measured": {
+"seconds": 8.1,
+"hits_per_s": 1.4,
+"d10_ms": [
+20,
+160,
+3000
+],
+"d20_ms": [
+380,
+3650,
+4000
+],
+"gap_dB": [
+0,
+3,
+10
+],
+"near_top_pct": 61,
+"b50": [
+-10,
+-14,
+-22,
+-22,
+-23,
+-27,
+-28,
+-26
+],
+"b95": [
+-2,
+-6,
+-11,
+-11,
+-14,
+-16,
+-16,
+-14
+],
+"wide_moments": 27
+}
+},
+{
+"name": "DcBJ7FhMF7B",
+"kind": "skill",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "finished mix only",
+"measured": {
+"seconds": 7.6,
+"hits_per_s": 0.9,
+"d10_ms": [
+20,
+130,
+3000
+],
+"d20_ms": [
+310,
+3700,
+4000
+],
+"gap_dB": [
+0,
+13,
+58
+],
+"near_top_pct": 74,
+"b50": [
+-8,
+-13,
+-16,
+-19,
+-23,
+-24,
+-25,
+-27
+],
+"b95": [
+-2,
+-4,
+-9,
+-12,
+-16,
+-17,
+-18,
+-18
+],
+"wide_moments": 32
+}
+},
+{
+"name": "Db-7gOZMUsk",
+"kind": "skill",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "finished mix only",
+"measured": {
+"seconds": 5.2,
+"hits_per_s": 0.8,
+"d10_ms": [
+90,
+2920,
+3000
+],
+"d20_ms": [
+2030,
+3480,
+3600
+],
+"gap_dB": [
+6,
+9,
+18
+],
+"near_top_pct": 50,
+"b50": [
+-15,
+-17,
+-20,
+-23,
+-24,
+-25,
+-25,
+-27
+],
+"b95": [
+-3,
+-7,
+-10,
+-15,
+-18,
+-17,
+-19,
+-20
+],
+"wide_moments": 21
+}
+},
+{
+"name": "Dbks3dSMVRl",
+"kind": "skill",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "finished mix only",
+"measured": {
+"seconds": 8.5,
+"hits_per_s": 0.8,
+"d10_ms": [
+50,
+110,
+1680
+],
+"d20_ms": [
+430,
+1700,
+4000
+],
+"gap_dB": [
+0,
+8,
+61
+],
+"near_top_pct": 61,
+"b50": [
+-10,
+-16,
+-19,
+-23,
+-27,
+-29,
+-33,
+-39
+],
+"b95": [
+0,
+-6,
+-12,
+-14,
+-17,
+-14,
+-14,
+-16
+],
+"wide_moments": 44
+}
+},
+{
+"name": "DbFZpr-NlRz",
+"kind": "skill",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "finished mix only",
+"measured": {
+"seconds": 8,
+"hits_per_s": 1.5,
+"d10_ms": [
+30,
+350,
+3000
+],
+"d20_ms": [
+220,
+4000,
+4000
+],
+"gap_dB": [
+2,
+6,
+15
+],
+"near_top_pct": 74,
+"b50": [
+-8,
+-13,
+-16,
+-19,
+-26,
+-29,
+-31,
+-33
+],
+"b95": [
+-1,
+-6,
+-10,
+-11,
+-15,
+-18,
+-18,
+-16
+],
+"wide_moments": 30
+}
+},
+{
+"name": "DbA1m4itkSg",
+"kind": "skill",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "finished mix only",
+"measured": {
+"seconds": 3.6,
+"hits_per_s": 0.3,
+"d10_ms": [
+480,
+480,
+480
+],
+"d20_ms": [
+1460,
+1460,
+1460
+],
+"gap_dB": [
+10,
+10,
+10
+],
+"near_top_pct": 55,
+"b50": [
+-16,
+-13,
+-13,
+-18,
+-29,
+-34,
+-37,
+-34
+],
+"b95": [
+-3,
+-3,
+-6,
+-8,
+-13,
+-14,
+-10,
+-7
+],
+"wide_moments": 25
+}
+},
+{
+"name": "Dakr1l5s2Tj",
+"kind": "skill",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "finished mix only",
+"measured": {
+"seconds": 5.6,
+"hits_per_s": 3.6,
+"d10_ms": [
+40,
+100,
+800
+],
+"d20_ms": [
+140,
+840,
+2010
+],
+"gap_dB": [
+1,
+7,
+26
+],
+"near_top_pct": 32,
+"b50": [
+-25,
+-24,
+-31,
+-30,
+-33,
+-37,
+-41,
+-46
+],
+"b95": [
+-1,
+-11,
+-14,
+-21,
+-18,
+-24,
+-26,
+-25
+],
+"wide_moments": 48
+}
+},
+{
+"name": "DaI5URysyWn",
+"kind": "skill",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "finished mix only",
+"measured": {
+"seconds": 4.8,
+"hits_per_s": 1.5,
+"d10_ms": [
+40,
+870,
+1590
+],
+"d20_ms": [
+280,
+2680,
+3270
+],
+"gap_dB": [
+5,
+6,
+77
+],
+"near_top_pct": 67,
+"b50": [
+-18,
+-14,
+-17,
+-17,
+-24,
+-27,
+-26,
+-22
+],
+"b95": [
+-7,
+-6,
+-5,
+-9,
+-10,
+-11,
+-9,
+-7
+],
+"wide_moments": 37
+}
+},
+{
+"name": "DYAFqV2soys",
+"kind": "skill",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "finished mix only",
+"measured": {
+"seconds": 10.2,
+"hits_per_s": 1.5,
+"d10_ms": [
+50,
+410,
+3000
+],
+"d20_ms": [
+380,
+2290,
+4000
+],
+"gap_dB": [
+4,
+7,
+13
+],
+"near_top_pct": 62,
+"b50": [
+-12,
+-16,
+-18,
+-18,
+-20,
+-23,
+-26,
+-28
+],
+"b95": [
+-3,
+-7,
+-6,
+-10,
+-14,
+-18,
+-20,
+-20
+],
+"wide_moments": 48
+}
+},
+{
+"name": "DXcAbe6jL4w",
+"kind": "skill",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "finished mix only",
+"measured": {
+"seconds": 14.1,
+"hits_per_s": 1.8,
+"d10_ms": [
+40,
+140,
+560
+],
+"d20_ms": [
+370,
+790,
+4000
+],
+"gap_dB": [
+4,
+7,
+12
+],
+"near_top_pct": 39,
+"b50": [
+-17,
+-20,
+-23,
+-23,
+-28,
+-34,
+-40,
+-50
+],
+"b95": [
+-1,
+-6,
+-10,
+-11,
+-16,
+-17,
+-22,
+-30
+],
+"wide_moments": 41
+}
+},
+{
+"name": "DXZXsf_DGGD",
+"kind": "skill",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "finished mix only",
+"measured": {
+"seconds": 9.4,
+"hits_per_s": 1.3,
+"d10_ms": [
+40,
+550,
+1400
+],
+"d20_ms": [
+440,
+4000,
+4000
+],
+"gap_dB": [
+3,
+9,
+20
+],
+"near_top_pct": 26,
+"b50": [
+-18,
+-21,
+-22,
+-27,
+-35,
+-34,
+-39,
+-46
+],
+"b95": [
+-4,
+-9,
+-14,
+-11,
+-16,
+-18,
+-19,
+-25
+],
+"wide_moments": 28
+}
+},
+{
+"name": "DW50ZdxDMIk",
+"kind": "skill",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "finished mix only",
+"measured": {
+"seconds": 16.3,
+"hits_per_s": 0.7,
+"d10_ms": [
+230,
+390,
+3000
+],
+"d20_ms": [
+870,
+2050,
+4000
+],
+"gap_dB": [
+4,
+6,
+74
+],
+"near_top_pct": 65,
+"b50": [
+-16,
+-16,
+-15,
+-12,
+-16,
+-26,
+-33,
+-41
+],
+"b95": [
+-2,
+-5,
+-9,
+-5,
+-7,
+-17,
+-23,
+-30
+],
+"wide_moments": 35
+}
+},
+{
+"name": "DW1IGOEDLVw",
+"kind": "skill",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "finished mix only",
+"measured": {
+"seconds": 7.1,
+"hits_per_s": 2.1,
+"d10_ms": [
+30,
+70,
+840
+],
+"d20_ms": [
+150,
+900,
+2040
+],
+"gap_dB": [
+3,
+12,
+23
+],
+"near_top_pct": 24,
+"b50": [
+-26,
+-27,
+-27,
+-25,
+-30,
+-33,
+-37,
+-39
+],
+"b95": [
+-1,
+-7,
+-11,
+-12,
+-15,
+-18,
+-22,
+-24
+],
+"wide_moments": 29
+}
+},
+{
+"name": "DWyzRoRDPAy",
+"kind": "skill",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "finished mix only",
+"measured": {
+"seconds": 11.1,
+"hits_per_s": 2.3,
+"d10_ms": [
+20,
+230,
+790
+],
+"d20_ms": [
+200,
+870,
+3150
+],
+"gap_dB": [
+4,
+8,
+16
+],
+"near_top_pct": 36,
+"b50": [
+-17,
+-22,
+-17,
+-22,
+-32,
+-35,
+-36,
+-39
+],
+"b95": [
+-3,
+-6,
+-8,
+-8,
+-15,
+-14,
+-15,
+-16
+],
+"wide_moments": 51
+}
+},
+{
+"name": "DYxssrOPfuh",
+"kind": "whole-reel",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "whole reel, may include the raw recordings being made",
+"measured": {
+"seconds": 9.6,
+"hits_per_s": 0.9,
+"d10_ms": [
+100,
+2540,
+3000
+],
+"d20_ms": [
+4000,
+4000,
+4000
+],
+"gap_dB": [
+3,
+5,
+12
+],
+"near_top_pct": 87,
+"b50": [
+-14,
+-10,
+-11,
+-11,
+-20,
+-25,
+-31,
+-36
+],
+"b95": [
+-4,
+-4,
+-4,
+-6,
+-13,
+-15,
+-16,
+-20
+],
+"wide_moments": 21
+}
+},
+{
+"name": "DXmn6Z7kfTj",
+"kind": "whole-reel",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "whole reel, may include the raw recordings being made",
+"measured": {
+"seconds": 11.4,
+"hits_per_s": 2.1,
+"d10_ms": [
+20,
+60,
+500
+],
+"d20_ms": [
+20,
+330,
+1810
+],
+"gap_dB": [
+5,
+19,
+32
+],
+"near_top_pct": 30,
+"b50": [
+-38,
+-35,
+-29,
+-24,
+-25,
+-29,
+-32,
+-43
+],
+"b95": [
+-7,
+-12,
+-5,
+-11,
+-10,
+-13,
+-18,
+-21
+],
+"wide_moments": 50
+}
+},
+{
+"name": "DXgzUf7DcyX",
+"kind": "whole-reel",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "whole reel, may include the raw recordings being made",
+"measured": {
+"seconds": 34,
+"hits_per_s": 3.1,
+"d10_ms": [
+40,
+250,
+1990
+],
+"d20_ms": [
+700,
+4000,
+4000
+],
+"gap_dB": [
+4,
+8,
+13
+],
+"near_top_pct": 74,
+"b50": [
+-9,
+-14,
+-15,
+-16,
+-19,
+-20,
+-22,
+-24
+],
+"b95": [
+-2,
+-2,
+-8,
+-8,
+-11,
+-10,
+-12,
+-14
+],
+"wide_moments": 43
+}
+},
+{
+"name": "DhLvqf-xAB5",
+"kind": "skill",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "finished mix only",
+"measured": {
+"seconds": 10.6,
+"hits_per_s": 0.7,
+"d10_ms": [
+40,
+900,
+3000
+],
+"d20_ms": [
+420,
+3530,
+4000
+],
+"gap_dB": [
+5,
+7,
+10
+],
+"near_top_pct": 71,
+"b50": [
+-13,
+-14,
+-15,
+-12,
+-17,
+-23,
+-24,
+-23
+],
+"b95": [
+-1,
+-5,
+-6,
+-5,
+-9,
+-13,
+-13,
+-12
+],
+"wide_moments": 23
+}
+},
+{
+"name": "De9CxdtN0o9",
+"kind": "skill",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "finished mix only",
+"measured": {
+"seconds": 3.7,
+"hits_per_s": 4,
+"d10_ms": [
+20,
+40,
+1450
+],
+"d20_ms": [
+200,
+1040,
+2210
+],
+"gap_dB": [
+6,
+7,
+11
+],
+"near_top_pct": 58,
+"b50": [
+-15,
+-19,
+-25,
+-22,
+-19,
+-20,
+-19,
+-19
+],
+"b95": [
+-4,
+-6,
+-12,
+-9,
+-8,
+-8,
+-8,
+-10
+],
+"wide_moments": 37
+}
+},
+{
+"name": "Dd9Fu3vsLqp",
+"kind": "skill",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "finished mix only",
+"measured": {
+"seconds": 9.7,
+"hits_per_s": 0.8,
+"d10_ms": [
+30,
+1680,
+3000
+],
+"d20_ms": [
+200,
+2330,
+4000
+],
+"gap_dB": [
+3,
+8,
+13
+],
+"near_top_pct": 64,
+"b50": [
+-12,
+-17,
+-22,
+-20,
+-18,
+-18,
+-19,
+-22
+],
+"b95": [
+-2,
+-6,
+-10,
+-11,
+-11,
+-9,
+-9,
+-11
+],
+"wide_moments": 20
+}
+},
+{
+"name": "DfUBUFdNcfg",
+"kind": "skill",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "finished mix only",
+"measured": {
+"seconds": 4.8,
+"hits_per_s": 0.6,
+"d10_ms": [
+210,
+220,
+750
+],
+"d20_ms": [
+630,
+1060,
+2400
+],
+"gap_dB": [
+6,
+9,
+10
+],
+"near_top_pct": 64,
+"b50": [
+-11,
+-13,
+-17,
+-20,
+-22,
+-22,
+-25,
+-29
+],
+"b95": [
+-1,
+-4,
+-8,
+-14,
+-15,
+-16,
+-17,
+-22
+],
+"wide_moments": 35
+}
+},
+{
+"name": "DgH9VaxtWB4",
+"kind": "skill",
+"seed": true,
+"source": "public reel, measured while it played; numbers only",
+"part": "finished mix only",
+"measured": {
+"seconds": 5.8,
+"hits_per_s": 0.9,
+"d10_ms": [
+40,
+150,
+2640
+],
+"d20_ms": [
+140,
+2890,
+4000
+],
+"gap_dB": [
+4,
+7,
+8
+],
+"near_top_pct": 59,
+"b50": [
+-12,
+-16,
+-20,
+-18,
+-18,
+-18,
+-19,
+-23
+],
+"b95": [
+-3,
+-6,
+-10,
+-11,
+-12,
+-13,
+-13,
+-14
+],
+"wide_moments": 18
+}
+}
+]
+}

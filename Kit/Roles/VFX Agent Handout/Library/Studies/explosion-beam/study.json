@@ -1,0 +1,101 @@
+{
+ "name": "Explosion beam",
+ "why": "How is a huge blast built up, frame by frame, from first glow to column?",
+ "tags": [
+  "impact",
+  "beam",
+  "explosion"
+ ],
+ "source": "vfx pack.rar > explosion beam - old > explosion beam.mp4 (After Effects study)",
+ "date": "2026-12-31",
+ "file": "",
+ "bytes": 86526749,
+ "size": [
+  1500,
+  1500
+ ],
+ "start": 0,
+ "seconds": 5.958,
+ "fps": 24.0,
+ "frames": 143,
+ "palette": [
+  {
+   "hex": "#050B11",
+   "share": 0.459
+  },
+  {
+   "hex": "#0F2343",
+   "share": 0.204
+  },
+  {
+   "hex": "#6DF2F4",
+   "share": 0.122
+  },
+  {
+   "hex": "#215285",
+   "share": 0.085
+  },
+  {
+   "hex": "#3BA3CA",
+   "share": 0.068
+  },
+  {
+   "hex": "#C9FEFC",
+   "share": 0.063
+  }
+ ],
+ "average": {
+  "light": 0.2633,
+  "dark10": 0.0481,
+  "middle": 0.1362,
+  "bright10": 0.6398,
+  "black": 0.3597,
+  "white": 0.0144,
+  "colour": 0.2053,
+  "warm": -0.1991,
+  "edge": 0.4325,
+  "glow": 0.2731
+ },
+ "cuts": [
+  0.0417,
+  4.5417
+ ],
+ "flashes": [
+  {
+   "frame": 1,
+   "time": 0.042,
+   "first": 1,
+   "last": 2,
+   "strength": 0.141,
+   "milliseconds": 83,
+   "before": 0.488,
+   "peak": 0.385,
+   "after": 0.239,
+   "colour_peak": 0.304
+  },
+  {
+   "frame": 51,
+   "time": 2.125,
+   "first": 42,
+   "last": 54,
+   "strength": 0.54,
+   "milliseconds": 542,
+   "before": 0.216,
+   "peak": 0.945,
+   "after": 0.402,
+   "colour_peak": 0.15
+  },
+  {
+   "frame": 109,
+   "time": 4.542,
+   "first": 109,
+   "last": 112,
+   "strength": 0.175,
+   "milliseconds": 167,
+   "before": 0.387,
+   "peak": 0.222,
+   "after": 0.028,
+   "colour_peak": 0.203
+  }
+ ]
+}

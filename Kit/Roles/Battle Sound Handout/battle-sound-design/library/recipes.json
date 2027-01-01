@@ -1,0 +1,1602 @@
+{
+ "_help": "at = ms after the cue (negative = before). level = dB of the loudest 12 ms. pan = centre | same | other | -1..1. send = dB into the room. d = seconds. bank = group from build.py --bank. ends = place the layer so it ends at this ms. main = no random level change. soft = for a long recording (a fire, rain, a place): it starts on the cue and fades in and out over these seconds. Copy a recipe, rename it, change it: no code needed.",
+ "heavy_hit": {
+  "use": "hammer, heavy weapon or strong punch on something solid",
+  "layers": [
+   {
+    "stem": "Air",
+    "play": "rush",
+    "at": -67,
+    "level": -23,
+    "d": 0.149,
+    "lo": 180,
+    "hi": 2100,
+    "peak": 0.44,
+    "pan": "other",
+    "why": "first whip"
+   },
+   {
+    "stem": "Air",
+    "play": "rush",
+    "at": -56,
+    "level": -24,
+    "d": 0.103,
+    "lo": 900,
+    "hi": 3600,
+    "peak": 0.5,
+    "pan": "same",
+    "why": "second swish, higher"
+   },
+   {
+    "stem": "Contact",
+    "play": "noise",
+    "at": -1,
+    "level": -12.0,
+    "d": 0.043,
+    "lo": 1360,
+    "hi": 11800,
+    "main": true,
+    "fixed": 1,
+    "why": "splitting edge"
+   },
+   {
+    "stem": "Contact",
+    "play": "rec",
+    "at": -1,
+    "level": -18,
+    "bank": [
+     "metal_hit",
+     "metal_slam"
+    ],
+    "rate": 0.6,
+    "d": 0.089,
+    "lo": 140,
+    "hi": 9000,
+    "pan": "same",
+    "send": -16,
+    "why": "hard face"
+   },
+   {
+    "stem": "Contact",
+    "play": "rec",
+    "at": 0,
+    "level": -14,
+    "bank": [
+     "hit",
+     "slam"
+    ],
+    "rate": 0.85,
+    "d": 0.154,
+    "lo": 87,
+    "hi": 3200,
+    "send": -18,
+    "why": "dry punch"
+   },
+   {
+    "stem": "Contact",
+    "play": "rec",
+    "at": 4,
+    "level": -16,
+    "bank": [
+     "wood_hit",
+     "wood_slam"
+    ],
+    "rate": 0.72,
+    "d": 0.14,
+    "lo": 300,
+    "hi": 1900,
+    "send": -18,
+    "why": "knock you hear on a phone"
+   },
+   {
+    "stem": "Low",
+    "play": "drop",
+    "at": 3,
+    "level": -13,
+    "d": 0.38,
+    "f0": 167,
+    "f1": 55,
+    "why": "weight falls"
+   },
+   {
+    "stem": "Low",
+    "play": "wave",
+    "at": 30,
+    "level": -20,
+    "d": 0.48,
+    "f0": 77,
+    "f1": 49,
+    "why": "pressure behind it"
+   },
+   {
+    "stem": "Debris",
+    "play": "rec",
+    "at": 24,
+    "level": -19,
+    "bank": [
+     "wood_breaking",
+     "wood_cracking",
+     "stones"
+    ],
+    "rate": 0.9,
+    "d": 0.4,
+    "lo": 400,
+    "hi": 7000,
+    "pan": "other",
+    "send": -14,
+    "why": "surface breaks"
+   },
+   {
+    "stem": "Debris",
+    "play": "grit",
+    "at": 118,
+    "level": -23,
+    "bank": "item_stone",
+    "n": 8,
+    "d": 0.55,
+    "lo": 500,
+    "hi": 7500,
+    "send": -14,
+    "why": "pieces land"
+   }
+  ]
+ },
+ "last_blow": {
+  "use": "the one big blow of a sequence; use with hush 150 to 400",
+  "layers": [
+   {
+    "stem": "Air",
+    "play": "rush",
+    "at": -150,
+    "level": -25,
+    "d": 0.16,
+    "lo": 140,
+    "hi": 1500,
+    "peak": 0.86,
+    "pan": "other",
+    "why": "air pulled in"
+   },
+   {
+    "stem": "Contact",
+    "play": "noise",
+    "at": -1,
+    "level": -9.0,
+    "d": 0.055,
+    "lo": 1800,
+    "hi": 12500,
+    "main": true,
+    "fixed": 1,
+    "send": -14,
+    "why": "bright crack, first"
+   },
+   {
+    "stem": "Contact",
+    "play": "rec",
+    "at": 0,
+    "level": -12,
+    "bank": [
+     "hit",
+     "slam"
+    ],
+    "rate": 0.7,
+    "d": 0.24,
+    "lo": 80,
+    "hi": 3600,
+    "main": true,
+    "send": -14,
+    "why": "physical punch"
+   },
+   {
+    "stem": "Contact",
+    "play": "rec",
+    "at": 3,
+    "level": -15,
+    "bank": [
+     "wood_slam",
+     "wood_hit"
+    ],
+    "rate": 0.6,
+    "d": 0.22,
+    "lo": 300,
+    "hi": 1700,
+    "send": -14,
+    "why": "knock for phones"
+   },
+   {
+    "stem": "Contact",
+    "play": "rec",
+    "at": 2,
+    "level": -17,
+    "bank": "glass",
+    "rate": 0.6,
+    "d": 0.3,
+    "lo": 1200,
+    "hi": 9000,
+    "pan": "same",
+    "send": -12,
+    "why": "brittle fracture"
+   },
+   {
+    "stem": "Low",
+    "play": "drop",
+    "at": 2,
+    "level": -9.5,
+    "d": 1.0,
+    "f0": 141,
+    "f1": 47,
+    "harm": 0.3,
+    "main": true,
+    "why": "falling weight"
+   },
+   {
+    "stem": "Low",
+    "play": "wave",
+    "at": 22,
+    "level": -15,
+    "d": 1.7,
+    "f0": 70,
+    "f1": 43,
+    "send": -20,
+    "why": "rumble"
+   },
+   {
+    "stem": "Low",
+    "play": "rec",
+    "at": 12,
+    "level": -15,
+    "bank": "explosion",
+    "rate": 0.62,
+    "d": 1.5,
+    "lo": 45,
+    "hi": 1100,
+    "send": -14,
+    "why": "body of the explosion"
+   },
+   {
+    "stem": "Air",
+    "play": "rush",
+    "at": 72,
+    "level": -24,
+    "d": 0.5,
+    "lo": 160,
+    "hi": 1500,
+    "peak": 0.2,
+    "pan": -0.9,
+    "why": "pressure leaves to one side"
+   },
+   {
+    "stem": "Air",
+    "play": "rush",
+    "at": 93,
+    "level": -24,
+    "d": 0.56,
+    "lo": 140,
+    "hi": 1300,
+    "peak": 0.2,
+    "pan": 0.9,
+    "why": "and to the other"
+   },
+   {
+    "stem": "Debris",
+    "play": "grit",
+    "at": 160,
+    "level": -17,
+    "bank": [
+     "item_stone",
+     "stones"
+    ],
+    "n": 16,
+    "d": 1.2,
+    "lo": 450,
+    "hi": 7500,
+    "send": -10,
+    "why": "bright pieces return after the boom"
+   },
+   {
+    "stem": "Debris",
+    "play": "rec",
+    "at": 290,
+    "level": -18,
+    "bank": [
+     "wood_breaking",
+     "stones"
+    ],
+    "rate": 0.7,
+    "d": 0.9,
+    "lo": 150,
+    "hi": 4200,
+    "pan": -0.7,
+    "send": -10,
+    "why": "collapse"
+   },
+   {
+    "stem": "Debris",
+    "play": "rec",
+    "at": 397,
+    "level": -19,
+    "bank": [
+     "stones",
+     "wood_falling"
+    ],
+    "rate": 0.62,
+    "d": 0.9,
+    "lo": 130,
+    "hi": 3800,
+    "pan": 0.7,
+    "send": -10,
+    "why": "collapse, other side"
+   }
+  ]
+ },
+ "blade_cut": {
+  "use": "fast cut through air or cloth; keep a gap to the next one",
+  "layers": [
+   {
+    "stem": "Air",
+    "play": "rush",
+    "at": -62,
+    "level": -21,
+    "d": 0.11,
+    "lo": 420,
+    "hi": 3200,
+    "peak": 0.62,
+    "pan": "other",
+    "why": "swish"
+   },
+   {
+    "stem": "Contact",
+    "play": "noise",
+    "at": -4,
+    "level": -14.0,
+    "d": 0.05,
+    "lo": 3000,
+    "hi": 9500,
+    "main": true,
+    "fixed": 1,
+    "why": "narrow jet of air"
+   },
+   {
+    "stem": "Contact",
+    "play": "rec",
+    "at": 0,
+    "level": -20,
+    "bank": "blade",
+    "rate": 1.05,
+    "d": 0.12,
+    "lo": 1500,
+    "hi": 10000,
+    "pan": "same",
+    "send": -20,
+    "why": "knife edge"
+   },
+   {
+    "stem": "Contact",
+    "play": "noise",
+    "at": 0,
+    "level": -24,
+    "d": 0.008,
+    "lo": 1200,
+    "hi": 9000,
+    "fixed": 1,
+    "why": "tiny click"
+   },
+   {
+    "stem": "Contact",
+    "play": "rec",
+    "at": 3,
+    "level": -25,
+    "bank": [
+     "paper",
+     "slam"
+    ],
+    "rate": 0.7,
+    "d": 0.09,
+    "lo": 250,
+    "hi": 1500,
+    "why": "cloth or body, low mid"
+   },
+   {
+    "stem": "Low",
+    "play": "drop",
+    "at": 18,
+    "level": -24,
+    "d": 0.12,
+    "f0": 128,
+    "f1": 70,
+    "why": "small pulse in the wake"
+   }
+  ]
+ },
+ "blade_clash": {
+  "use": "steel on steel or a blocked cut",
+  "layers": [
+   {
+    "stem": "Air",
+    "play": "rush",
+    "at": -60,
+    "level": -25,
+    "d": 0.1,
+    "lo": 260,
+    "hi": 2400,
+    "peak": 0.6,
+    "pan": "other",
+    "why": "swing"
+   },
+   {
+    "stem": "Contact",
+    "play": "noise",
+    "at": -1,
+    "level": -12.0,
+    "d": 0.024,
+    "lo": 2200,
+    "hi": 11500,
+    "main": true,
+    "fixed": 1,
+    "why": "edge"
+   },
+   {
+    "stem": "Contact",
+    "play": "rec",
+    "at": 0,
+    "level": -15,
+    "bank": [
+     "metal_hit",
+     "blade"
+    ],
+    "rate": 0.95,
+    "d": 0.2,
+    "lo": 350,
+    "hi": 10000,
+    "pan": "same",
+    "send": -15,
+    "why": "steel"
+   },
+   {
+    "stem": "Contact",
+    "play": "rec",
+    "at": 1,
+    "level": -18,
+    "bank": [
+     "metal",
+     "tools"
+    ],
+    "rate": 0.8,
+    "d": 0.13,
+    "lo": 300,
+    "hi": 6500,
+    "pan": "other",
+    "send": -16,
+    "why": "second steel, other pitch"
+   },
+   {
+    "stem": "Contact",
+    "play": "ring",
+    "at": 2,
+    "level": -24,
+    "d": 0.22,
+    "f0": 1180,
+    "pan": "same",
+    "send": -16,
+    "why": "short ring, never a bell"
+   },
+   {
+    "stem": "Contact",
+    "play": "rec",
+    "at": 2,
+    "level": -20,
+    "bank": [
+     "wood_hit"
+    ],
+    "rate": 0.7,
+    "d": 0.09,
+    "lo": 280,
+    "hi": 1400,
+    "why": "hands take the force"
+   },
+   {
+    "stem": "Low",
+    "play": "drop",
+    "at": 6,
+    "level": -21,
+    "d": 0.15,
+    "f0": 150,
+    "f1": 72,
+    "why": "weight of the arm"
+   },
+   {
+    "stem": "Debris",
+    "play": "spark",
+    "at": 30,
+    "level": -27,
+    "d": 0.25,
+    "n": 9,
+    "why": "sparks"
+   }
+  ]
+ },
+ "body_hit": {
+  "use": "fist, kick or shoulder; dry and close",
+  "layers": [
+   {
+    "stem": "Air",
+    "play": "rush",
+    "at": -58,
+    "level": -26,
+    "d": 0.09,
+    "lo": 200,
+    "hi": 1500,
+    "peak": 0.6,
+    "pan": "other",
+    "why": "cloth and arm"
+   },
+   {
+    "stem": "Contact",
+    "play": "rec",
+    "at": -85,
+    "level": -33,
+    "bank": [
+     "plop",
+     "paper",
+     "item_wood"
+    ],
+    "rate": 1.1,
+    "d": 0.03,
+    "lo": 600,
+    "hi": 6000,
+    "why": "glove tick before the hit"
+   },
+   {
+    "stem": "Contact",
+    "play": "noise",
+    "at": 0,
+    "level": -15.0,
+    "d": 0.018,
+    "lo": 1500,
+    "hi": 8000,
+    "main": true,
+    "fixed": 1,
+    "why": "slap"
+   },
+   {
+    "stem": "Contact",
+    "play": "rec",
+    "at": 0,
+    "level": -14,
+    "bank": [
+     "slam",
+     "hit"
+    ],
+    "rate": 0.8,
+    "d": 0.11,
+    "lo": 90,
+    "hi": 2600,
+    "send": -22,
+    "why": "dull body"
+   },
+   {
+    "stem": "Contact",
+    "play": "rec",
+    "at": 3,
+    "level": -19,
+    "bank": [
+     "wood_cracking",
+     "wood_breaking"
+    ],
+    "rate": 1.1,
+    "d": 0.07,
+    "lo": 350,
+    "hi": 4200,
+    "pan": "same",
+    "why": "crunch"
+   },
+   {
+    "stem": "Low",
+    "play": "drop",
+    "at": 4,
+    "level": -17,
+    "d": 0.16,
+    "f0": 128,
+    "f1": 62,
+    "why": "thump"
+   }
+  ]
+ },
+ "whoosh": {
+  "use": "fast pass of a body or weapon; dark on purpose. The cue is the moment it passes",
+  "length": 0.4,
+  "timed": false,
+  "layers": [
+   {
+    "stem": "Air",
+    "play": "rush",
+    "at": -200,
+    "level": -20,
+    "d": 0.4,
+    "lo": 130,
+    "hi": 1200,
+    "peak": 0.5,
+    "scale": 1,
+    "pan": "same",
+    "why": "air"
+   },
+   {
+    "stem": "Air",
+    "play": "rush",
+    "at": -170,
+    "level": -27,
+    "d": 0.3,
+    "lo": 700,
+    "hi": 2600,
+    "peak": 0.56,
+    "scale": 1,
+    "pan": "same",
+    "bright": 0.1,
+    "why": "cloth above it"
+   },
+   {
+    "stem": "Low",
+    "play": "rush",
+    "at": -160,
+    "level": -24,
+    "d": 0.32,
+    "lo": 45,
+    "hi": 170,
+    "peak": 0.5,
+    "scale": 1,
+    "bright": 0,
+    "why": "body of the pass"
+   }
+  ]
+ },
+ "fire_burst": {
+  "use": "flame punch or fire spell landing",
+  "layers": [
+   {
+    "stem": "Air",
+    "play": "rush",
+    "at": -95,
+    "level": -24,
+    "d": 0.075,
+    "lo": 240,
+    "hi": 2200,
+    "peak": 0.6,
+    "pan": "other",
+    "why": "swish, then a gap"
+   },
+   {
+    "stem": "Contact",
+    "play": "noise",
+    "at": -1,
+    "level": -12.0,
+    "d": 0.035,
+    "lo": 1500,
+    "hi": 10000,
+    "main": true,
+    "fixed": 1,
+    "why": "ignition crack"
+   },
+   {
+    "stem": "Contact",
+    "play": "rec",
+    "at": 0,
+    "level": -16,
+    "bank": [
+     "slam",
+     "hit"
+    ],
+    "rate": 0.8,
+    "d": 0.13,
+    "lo": 100,
+    "hi": 2600,
+    "send": -18,
+    "why": "punch inside the fire"
+   },
+   {
+    "stem": "Contact",
+    "play": "rec",
+    "at": 4,
+    "level": -20,
+    "bank": [
+     "wood_hit"
+    ],
+    "rate": 0.75,
+    "d": 0.1,
+    "lo": 300,
+    "hi": 1700,
+    "why": "knock for phones"
+   },
+   {
+    "stem": "Magic",
+    "play": "rec",
+    "at": 2,
+    "level": -16,
+    "bank": "spell_fire",
+    "rate": 0.88,
+    "d": 0.55,
+    "lo": 110,
+    "hi": 7000,
+    "pan": "same",
+    "send": -14,
+    "why": "flame"
+   },
+   {
+    "stem": "Magic",
+    "play": "rush",
+    "at": 40,
+    "level": -22,
+    "d": 0.45,
+    "lo": 120,
+    "hi": 1300,
+    "peak": 0.2,
+    "pan": "other",
+    "send": -14,
+    "why": "flame rolls away"
+   },
+   {
+    "stem": "Low",
+    "play": "drop",
+    "at": 5,
+    "level": -14,
+    "d": 0.42,
+    "f0": 101,
+    "f1": 42,
+    "why": "weight"
+   },
+   {
+    "stem": "Debris",
+    "play": "spark",
+    "at": 90,
+    "level": -27,
+    "d": 0.6,
+    "n": 13,
+    "send": -16,
+    "why": "embers"
+   }
+  ]
+ },
+ "lightning": {
+  "use": "electric discharge; give it hush 150 to 250",
+  "layers": [
+   {
+    "stem": "Contact",
+    "play": "noise",
+    "at": -1,
+    "level": -9.0,
+    "d": 0.05,
+    "lo": 1900,
+    "hi": 12000,
+    "main": true,
+    "fixed": 1,
+    "send": -14,
+    "why": "crack"
+   },
+   {
+    "stem": "Contact",
+    "play": "rec",
+    "at": 0,
+    "level": -16,
+    "bank": [
+     "shot",
+     "switch"
+    ],
+    "rate": 0.8,
+    "d": 0.09,
+    "lo": 300,
+    "hi": 8000,
+    "send": -16,
+    "why": "hard snap"
+   },
+   {
+    "stem": "Magic",
+    "play": "buzz",
+    "at": 1,
+    "level": -20,
+    "d": 0.42,
+    "f0": 96,
+    "f1": 61,
+    "hi": 4200,
+    "pan": "same",
+    "send": -16,
+    "why": "current dies out"
+   },
+   {
+    "stem": "Magic",
+    "play": "spark",
+    "at": 85,
+    "level": -23,
+    "d": 0.6,
+    "n": 11,
+    "send": -14,
+    "why": "after-sparks, uneven"
+   },
+   {
+    "stem": "Low",
+    "play": "drop",
+    "at": 4,
+    "level": -12,
+    "d": 0.75,
+    "f0": 127,
+    "f1": 40,
+    "why": "fall"
+   },
+   {
+    "stem": "Low",
+    "play": "wave",
+    "at": 60,
+    "level": -18,
+    "d": 0.8,
+    "f0": 66,
+    "f1": 40,
+    "send": -20,
+    "why": "low air"
+   }
+  ]
+ },
+ "charge": {
+  "use": "power builds up; the cue is the release, length is the build-up. Leave a gap, then put a blow on the same frame",
+  "length": 1.5,
+  "timed": false,
+  "layers": [
+   {
+    "stem": "Magic",
+    "play": "buzz",
+    "at": 0,
+    "level": -25,
+    "d": 1.4,
+    "ends": -110,
+    "f0": 58,
+    "f1": 118,
+    "rise": 1.7,
+    "rate_end": 22,
+    "hi": 2600,
+    "pan": "same",
+    "send": -18,
+    "why": "current rises"
+   },
+   {
+    "stem": "Air",
+    "play": "rush",
+    "at": 0,
+    "level": -24,
+    "d": 1.1,
+    "ends": -90,
+    "lo": 150,
+    "hi": 1300,
+    "peak": 0.95,
+    "pan": "other",
+    "bright": 0.1,
+    "why": "air is pulled in"
+   },
+   {
+    "stem": "Magic",
+    "play": "rec",
+    "at": 0,
+    "level": -24,
+    "ends": -95,
+    "bank": [
+     "metal_sheet",
+     "metal"
+    ],
+    "reverse": true,
+    "d": 0.8,
+    "rate": 0.7,
+    "lo": 250,
+    "hi": 4200,
+    "send": -18,
+    "why": "reversed scrape"
+   },
+   {
+    "stem": "Low",
+    "play": "buzz",
+    "at": 0,
+    "level": -23,
+    "d": 1.2,
+    "ends": -120,
+    "f0": 38,
+    "f1": 57,
+    "rise": 2.1,
+    "hi": 160,
+    "why": "pressure"
+   }
+  ]
+ },
+ "spell_shot": {
+  "use": "one shot of a volley; soft attack, glass tone. Never like gunfire",
+  "layers": [
+   {
+    "stem": "Magic",
+    "play": "ring",
+    "at": 0,
+    "level": -20,
+    "d": 0.2,
+    "f0": 740,
+    "bend": -0.3,
+    "main": true,
+    "pan": "same",
+    "send": -13,
+    "why": "glass tone"
+   },
+   {
+    "stem": "Magic",
+    "play": "rush",
+    "at": -8,
+    "level": -21,
+    "d": 0.24,
+    "lo": 260,
+    "hi": 2200,
+    "peak": 0.12,
+    "pan": "same",
+    "send": -16,
+    "why": "it leaves"
+   },
+   {
+    "stem": "Contact",
+    "play": "noise",
+    "at": 0,
+    "level": -25,
+    "d": 0.03,
+    "lo": 1400,
+    "hi": 6500,
+    "attack": 0.004,
+    "fixed": 1,
+    "why": "soft edge"
+   },
+   {
+    "stem": "Low",
+    "play": "drop",
+    "at": 2,
+    "level": -24,
+    "d": 0.1,
+    "f0": 170,
+    "f1": 88,
+    "why": "push"
+   }
+  ]
+ },
+ "shield_catch": {
+  "use": "shield takes a hit: catches, bends, throws back",
+  "layers": [
+   {
+    "stem": "Contact",
+    "play": "noise",
+    "at": 0,
+    "level": -14.0,
+    "d": 0.02,
+    "lo": 1600,
+    "hi": 9000,
+    "main": true,
+    "fixed": 1,
+    "why": "touch"
+   },
+   {
+    "stem": "Contact",
+    "play": "rec",
+    "at": 0,
+    "level": -17,
+    "bank": [
+     "dishes",
+     "pot"
+    ],
+    "rate": 0.7,
+    "d": 0.1,
+    "lo": 280,
+    "hi": 5000,
+    "send": -15,
+    "why": "knock on the surface"
+   },
+   {
+    "stem": "Magic",
+    "play": "ring",
+    "at": 4,
+    "level": -19,
+    "d": 0.32,
+    "f0": 520,
+    "pan": "same",
+    "send": -12,
+    "why": "surface tone"
+   },
+   {
+    "stem": "Magic",
+    "play": "buzz",
+    "at": 130,
+    "level": -23,
+    "d": 0.2,
+    "f0": 92,
+    "f1": 140,
+    "hi": 1800,
+    "send": -16,
+    "why": "it bends"
+   },
+   {
+    "stem": "Magic",
+    "play": "rush",
+    "at": 300,
+    "level": -22,
+    "d": 0.26,
+    "lo": 220,
+    "hi": 2200,
+    "peak": 0.25,
+    "pan": "other",
+    "send": -14,
+    "why": "and throws back"
+   },
+   {
+    "stem": "Low",
+    "play": "drop",
+    "at": 3,
+    "level": -17,
+    "d": 0.24,
+    "f0": 140,
+    "f1": 66,
+    "why": "force held"
+   }
+  ]
+ },
+ "shield_break": {
+  "use": "shield or glass wall bursts",
+  "layers": [
+   {
+    "stem": "Contact",
+    "play": "noise",
+    "at": -1,
+    "level": -10.0,
+    "d": 0.045,
+    "lo": 1800,
+    "hi": 11500,
+    "main": true,
+    "fixed": 1,
+    "why": "crack"
+   },
+   {
+    "stem": "Contact",
+    "play": "rec",
+    "at": 0,
+    "level": -15,
+    "bank": [
+     "glass",
+     "dishes"
+    ],
+    "rate": 0.8,
+    "d": 0.45,
+    "lo": 500,
+    "hi": 9500,
+    "pan": "same",
+    "send": -13,
+    "why": "glass breaks"
+   },
+   {
+    "stem": "Contact",
+    "play": "rec",
+    "at": 2,
+    "level": -17,
+    "bank": [
+     "wood_slam",
+     "slam"
+    ],
+    "rate": 0.8,
+    "d": 0.13,
+    "lo": 280,
+    "hi": 1800,
+    "why": "knock"
+   },
+   {
+    "stem": "Low",
+    "play": "drop",
+    "at": 3,
+    "level": -14,
+    "d": 0.45,
+    "f0": 150,
+    "f1": 50,
+    "why": "pressure opens"
+   },
+   {
+    "stem": "Air",
+    "play": "rush",
+    "at": 30,
+    "level": -24,
+    "d": 0.4,
+    "lo": 200,
+    "hi": 1800,
+    "peak": 0.18,
+    "pan": "other",
+    "why": "air through the hole"
+   },
+   {
+    "stem": "Debris",
+    "play": "grit",
+    "at": 110,
+    "level": -20,
+    "bank": [
+     "glass",
+     "item_gem"
+    ],
+    "n": 14,
+    "d": 0.9,
+    "lo": 1100,
+    "hi": 8500,
+    "piece": 0.09,
+    "send": -12,
+    "why": "shards"
+   }
+  ]
+ },
+ "ground_crack": {
+  "use": "floor or wall splits, crater, rubble",
+  "layers": [
+   {
+    "stem": "Contact",
+    "play": "rec",
+    "at": 0,
+    "level": -16,
+    "bank": [
+     "stones",
+     "wood_breaking"
+    ],
+    "rate": 0.7,
+    "d": 0.2,
+    "lo": 200,
+    "hi": 6500,
+    "main": true,
+    "send": -14,
+    "why": "first break"
+   },
+   {
+    "stem": "Contact",
+    "play": "noise",
+    "at": -1,
+    "level": -15.0,
+    "d": 0.03,
+    "lo": 1300,
+    "hi": 8500,
+    "main": true,
+    "fixed": 1,
+    "why": "edge"
+   },
+   {
+    "stem": "Low",
+    "play": "drop",
+    "at": 4,
+    "level": -13,
+    "d": 0.6,
+    "f0": 112,
+    "f1": 45,
+    "why": "ground gives way"
+   },
+   {
+    "stem": "Low",
+    "play": "wave",
+    "at": 50,
+    "level": -18,
+    "d": 1.0,
+    "f0": 62,
+    "f1": 41,
+    "why": "ground keeps moving"
+   },
+   {
+    "stem": "Debris",
+    "play": "rec",
+    "at": 130,
+    "level": -16,
+    "bank": [
+     "stones",
+     "wood_falling"
+    ],
+    "rate": 0.65,
+    "d": 1.0,
+    "lo": 150,
+    "hi": 5000,
+    "pan": "other",
+    "send": -12,
+    "why": "rubble"
+   },
+   {
+    "stem": "Debris",
+    "play": "grit",
+    "at": 200,
+    "level": -20,
+    "bank": [
+     "item_stone",
+     "stones"
+    ],
+    "n": 14,
+    "d": 1.3,
+    "lo": 350,
+    "hi": 7000,
+    "send": -12,
+    "why": "stones land"
+   }
+  ]
+ },
+ "landing": {
+  "use": "feet or body meet the ground",
+  "layers": [
+   {
+    "stem": "Contact",
+    "play": "rec",
+    "at": 0,
+    "level": -18,
+    "bank": [
+     "slam",
+     "wood_hit"
+    ],
+    "rate": 0.75,
+    "d": 0.09,
+    "lo": 110,
+    "hi": 2600,
+    "main": true,
+    "send": -18,
+    "why": "feet"
+   },
+   {
+    "stem": "Contact",
+    "play": "noise",
+    "at": 0,
+    "level": -25,
+    "d": 0.05,
+    "lo": 900,
+    "hi": 6500,
+    "fixed": 1,
+    "why": "grit under the sole"
+   },
+   {
+    "stem": "Low",
+    "play": "drop",
+    "at": 3,
+    "level": -19,
+    "d": 0.17,
+    "f0": 110,
+    "f1": 58,
+    "why": "weight"
+   },
+   {
+    "stem": "Debris",
+    "play": "grit",
+    "at": 40,
+    "level": -28,
+    "bank": "item_stone",
+    "n": 5,
+    "d": 0.3,
+    "lo": 600,
+    "hi": 6000,
+    "send": -16,
+    "why": "small stones"
+   }
+  ]
+ },
+ "skid": {
+  "use": "body slides over the ground; one moving scrape with a few single stones",
+  "length": 0.9,
+  "layers": [
+   {
+    "stem": "Contact",
+    "play": "rec",
+    "at": 0,
+    "level": -21,
+    "bank": [
+     "slam"
+    ],
+    "rate": 0.8,
+    "d": 0.08,
+    "lo": 130,
+    "hi": 2600,
+    "main": true,
+    "why": "touch down"
+   },
+   {
+    "stem": "Debris",
+    "play": "noise",
+    "at": 0,
+    "level": -20,
+    "d": 0.9,
+    "lo": 260,
+    "hi": 3300,
+    "attack": 0.03,
+    "fall": 0.45,
+    "pan": "same",
+    "send": -16,
+    "why": "scrape"
+   },
+   {
+    "stem": "Low",
+    "play": "wave",
+    "at": 10,
+    "level": -26,
+    "d": 0.8,
+    "f0": 58,
+    "f1": 42,
+    "why": "drag"
+   },
+   {
+    "stem": "Debris",
+    "play": "grit",
+    "at": 60,
+    "level": -23,
+    "bank": [
+     "item_stone",
+     "stones"
+    ],
+    "n": 9,
+    "d": 0.9,
+    "lo": 500,
+    "hi": 7000,
+    "send": -14,
+    "why": "stones"
+   }
+  ]
+ },
+ "word_land": {
+  "use": "a word lands on screen; small and dry, stays under the fight",
+  "layers": [
+   {
+    "stem": "Contact",
+    "play": "rec",
+    "at": 0,
+    "level": -27,
+    "bank": [
+     "paper",
+     "item_wood",
+     "plop"
+    ],
+    "rate": 0.95,
+    "d": 0.05,
+    "lo": 350,
+    "hi": 6000,
+    "main": true,
+    "why": "paper or wood tick"
+   },
+   {
+    "stem": "Contact",
+    "play": "noise",
+    "at": 0,
+    "level": -32,
+    "d": 0.012,
+    "lo": 1500,
+    "hi": 7000,
+    "fixed": 1,
+    "why": "edge"
+   },
+   {
+    "stem": "Low",
+    "play": "drop",
+    "at": 2,
+    "level": -30,
+    "d": 0.09,
+    "f0": 150,
+    "f1": 85,
+    "why": "soft push"
+   }
+  ]
+ },
+ "word_slam": {
+  "use": "one large title word; only once per scene",
+  "layers": [
+   {
+    "stem": "Air",
+    "play": "rush",
+    "at": -110,
+    "level": -28,
+    "d": 0.13,
+    "lo": 180,
+    "hi": 1600,
+    "peak": 0.8,
+    "pan": "other",
+    "why": "word arrives"
+   },
+   {
+    "stem": "Contact",
+    "play": "noise",
+    "at": 0,
+    "level": -16.0,
+    "d": 0.025,
+    "lo": 1500,
+    "hi": 9500,
+    "main": true,
+    "fixed": 1,
+    "why": "edge"
+   },
+   {
+    "stem": "Contact",
+    "play": "rec",
+    "at": 0,
+    "level": -18,
+    "bank": [
+     "metal_slam",
+     "door_close"
+    ],
+    "rate": 0.6,
+    "d": 0.18,
+    "lo": 120,
+    "hi": 4200,
+    "send": -14,
+    "why": "plate"
+   },
+   {
+    "stem": "Low",
+    "play": "drop",
+    "at": 3,
+    "level": -16,
+    "d": 0.5,
+    "f0": 120,
+    "f1": 48,
+    "why": "weight"
+   }
+  ]
+ },
+ "rumble": {
+  "use": "deep floor under a long spell or a collapse; length sets it. No bright part. Not for sword or fist fights",
+  "length": 2.5,
+  "timed": false,
+  "layers": [
+   {
+    "stem": "Low",
+    "play": "rush",
+    "at": 0,
+    "level": -25,
+    "d": 2.5,
+    "lo": 34,
+    "hi": 95,
+    "peak": 0.35,
+    "bright": 0,
+    "why": "floor"
+   },
+   {
+    "stem": "Low",
+    "play": "buzz",
+    "at": 0,
+    "level": -31,
+    "d": 2.4,
+    "f0": 47,
+    "f1": 43,
+    "hi": 140,
+    "why": "slow unrest"
+   }
+  ]
+ },
+ "step": {
+  "use": "one footstep on hard ground, on the frame the foot comes down",
+  "layers": [
+   {
+    "stem": "Contact",
+    "play": "noise",
+    "d": 0.045,
+    "lo": 110,
+    "hi": 900,
+    "level": -24,
+    "main": true,
+    "send": -16,
+    "why": "heel"
+   },
+   {
+    "stem": "Contact",
+    "play": "rec",
+    "bank": [
+     "slam",
+     "wood_hit"
+    ],
+    "rate": 0.8,
+    "d": 0.06,
+    "lo": 120,
+    "hi": 1400,
+    "level": -28,
+    "send": -16,
+    "why": "shoe, another one each step"
+   },
+   {
+    "stem": "Contact",
+    "play": "noise",
+    "d": 0.03,
+    "lo": 600,
+    "hi": 3800,
+    "fixed": true,
+    "level": -34,
+    "why": "sole"
+   },
+   {
+    "stem": "Debris",
+    "play": "noise",
+    "at": 85,
+    "d": 0.05,
+    "lo": 500,
+    "hi": 2600,
+    "attack": 0.006,
+    "fixed": true,
+    "level": -40,
+    "why": "ball of the foot"
+   },
+   {
+    "stem": "Debris",
+    "play": "grit",
+    "bank": [
+     "stones"
+    ],
+    "at": 25,
+    "n": 3,
+    "d": 0.12,
+    "lo": 900,
+    "hi": 5500,
+    "level": -42,
+    "why": "dust under the sole"
+   }
+  ]
+ },
+ "cloth": {
+  "use": "a cloak, a sleeve, somebody turns or sits down",
+  "timed": false,
+  "layers": [
+   {
+    "stem": "Air",
+    "play": "rec",
+    "bank": [
+     "paper",
+     "book"
+    ],
+    "rate": 0.6,
+    "d": 0.45,
+    "lo": 180,
+    "hi": 2400,
+    "level": -31,
+    "main": true,
+    "why": "folds, from paper played slowly"
+   },
+   {
+    "stem": "Air",
+    "play": "rush",
+    "at": -120,
+    "d": 0.4,
+    "peak": 0.45,
+    "lo": 140,
+    "hi": 800,
+    "bright": 0.05,
+    "level": -36,
+    "why": "air under it"
+   }
+  ]
+ },
+ "sword_lift": {
+  "use": "a sword is drawn or lifted, nothing is hit",
+  "layers": [
+   {
+    "stem": "Contact",
+    "play": "rec",
+    "bank": [
+     "blade"
+    ],
+    "rate": 0.75,
+    "d": 0.3,
+    "lo": 900,
+    "hi": 7500,
+    "level": -27,
+    "main": true,
+    "send": -14,
+    "why": "steel slides"
+   },
+   {
+    "stem": "Air",
+    "play": "rush",
+    "at": -60,
+    "d": 0.45,
+    "peak": 0.4,
+    "lo": 160,
+    "hi": 1300,
+    "bright": 0.1,
+    "level": -33,
+    "pan": "same",
+    "why": "the blade moves up"
+   },
+   {
+    "stem": "Air",
+    "play": "rec",
+    "bank": [
+     "paper"
+    ],
+    "at": 60,
+    "rate": 0.7,
+    "d": 0.25,
+    "lo": 200,
+    "hi": 2200,
+    "level": -38,
+    "why": "sleeve"
+   }
+  ]
+ }
+}

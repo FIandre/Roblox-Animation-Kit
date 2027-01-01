@@ -1,0 +1,1 @@
+Drop pictures, videos or folders of screenshots of places you like in here, and add a short text file if you want to say what you like about them. Then tell the World Building chat "look in the inbox".

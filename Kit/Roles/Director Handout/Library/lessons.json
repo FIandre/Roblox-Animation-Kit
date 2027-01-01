@@ -1,0 +1,126 @@
+[
+ {
+  "id": "L001",
+  "text": "Work like a studio: one element after the other, each shown before the next one starts.",
+  "tags": [
+   "workflow"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "Treat every action as a studio plan, from preproduction till production. Agents should never have a finished product that they calibrated every studio element at ONCE.",
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L002",
+  "text": "Performance mode: world and characters at the same time in two chats, then animation, VFX, sound and font, render.",
+  "tags": [
+   "order",
+   "workflow"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "The user will ask to generate the background and the character simutanously at different chat, once finished, put it inside animation for a test, then continue with vfx, sound design & font, and final render",
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L003",
+  "text": "Performance mode: \"Continue with ...\" opens the next chat at once, titled with the role and with its handout already sent.",
+  "tags": [
+   "continue",
+   "workflow"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "this immediately starts with a new chat in that folder titled \"animator\", and a handout prompt is given instantly, and the user just need to do as what asked as before",
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L004",
+  "text": "Basic mode does every role in one chat, layer after layer.",
+  "tags": [
+   "basic",
+   "workflow"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "they will just fit in one chat, and continously work in layers with one another.",
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L005",
+  "text": "Either agent can take over any role, so everything the next one needs is in Studio/.",
+  "tags": [
+   "takeover",
+   "workflow"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "However sometimes when Astra or Opus is out of token, or overworked, work can progress interchangbly.",
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L006",
+  "text": "Animate one scene at a time and show it unrendered before light, effects or sound.",
+  "tags": [
+   "preview",
+   "workflow"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "Proceed with animation one scene at a time. Return separate unrendered viewport (low quality, just for me to check the directing) videos for my confirmation before applying final lighting, effects or audio.",
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L007",
+  "text": "A fight needs a story and a direction: who wants what, and what changes with each blow.",
+  "tags": [
+   "fight",
+   "story"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "The battle is not as good, just keep the video as before.. it seems it's missing direction",
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L008",
+  "text": "Say who plays whom before a stand-in is seen.",
+  "tags": [
+   "characters",
+   "story"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "who tf are this",
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L009",
+  "text": "Every film, preview and example picture is upright: 9:16, 1080 × 1920, 30 frames per second. Do not ask for the format; change it only when the user names another one for a film.",
+  "tags": [
+   "format"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "remember i'm making it on 9:16 as default",
+  "date": "2027-01-01T04:49:55"
+ }
+]

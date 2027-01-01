@@ -1,0 +1,1 @@
+Sound effects for fights and calm scenes, the song under them, and animated words. Read `START HERE.md`, then `battle-sound-design/SKILL.md`, and follow them. In the kit, run the commands from the project folder with the full path of the script and `python -B`. Without the kit, run them from inside `battle-sound-design/`.

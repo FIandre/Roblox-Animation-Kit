@@ -1,0 +1,26 @@
+{
+ "name": "Last Light words",
+ "kind": "text",
+ "type": "text",
+ "source": "sound/Two Worlds/Last Light/Nocturne 115, first 53 s",
+ "note": "Our own film and the present house style: one white word at a time, quick words cut, long words settle.",
+ "mine": false,
+ "verdict": null,
+ "added": "2026-12-31",
+ "from": 0,
+ "to": 53.0,
+ "measured": {
+  "words": 151,
+  "words_per_s": 3.66,
+  "dwell_frames": 5.0,
+  "shortest_frames": 2,
+  "fps": 30.0,
+  "clear_pct": 22,
+  "height_pct": 6.3,
+  "centre_pct": 67.8,
+  "start_scale": 0.953,
+  "settle_frames": 2.0,
+  "moving_share": 0.84,
+  "to_hit_ms": 14
+ }
+}

@@ -1,0 +1,7 @@
+OPEN=(.392,.47)
+VIEW=[(0,sh(yaw=20,pitch=52,share=.13)),(.9,sh(yaw=0,pitch=24,share=.10,lens=62,tilt=-5)),(1.75,sh(yaw=-26,pitch=20,share=.11,lens=62,tilt=5)),(2.18,sh(yaw=-52,pitch=15,share=.15,lens=60,tilt=4,time=.17,aim=.5)),(2.47,sh(yaw=-44,pitch=16,share=.14,lens=58,tilt=0,time=.45,aim=.5)),
+ (3.6,sh(yaw=-40,pitch=20,share=.12,lens=62,tilt=5)),(3.98,sh(yaw=-56,pitch=16,share=.15,lens=62,tilt=5,time=.18,aim=.5)),(4.30,sh(mix=.75,yaw=-46,pitch=34,share=.10,lens=64,tilt=-4,time=.22,aim=.35,lag=26)),(5.1,sh(mix=.5,yaw=-40,pitch=24,share=.12,lens=62,tilt=0,aim=.5,time=.5)),(6.55,sh(mix=.3,yaw=-58,pitch=16,share=.14,lens=62,tilt=5,aim=.5,time=.2)),
+ (6.98,sh(mix=1,yaw=-58,pitch=12,share=.15,lens=66,tilt=3,aim=.1,time=.3,both=False)),
+ (7.21,sh(mix=0,yaw=8,pitch=-17,share=.13,lens=74,tilt=4,aim=0,cut=True,stand=(-54,49.6,-19),follow=.05)),
+ (7.625,sh(yaw=6,pitch=27,share=.05,lens=64,tilt=-4,aim=.3,cut=True)),(7.95,sh(yaw=-6,pitch=20,share=.12,lens=60,tilt=0,aim=.4,time=1.0)),
+ (9.3,sh(yaw=-2,pitch=23,share=.10,lens=62,tilt=5)),(10.12,sh(yaw=6,pitch=28,share=.11,lens=62,tilt=-5)),(10.58,sh(yaw=14,pitch=24,share=.15,lens=60,tilt=-4,time=.16,aim=.5)),(10.86,sh(yaw=24,pitch=46,share=.13,lens=58,tilt=0,time=.5))]

@@ -1,0 +1,145 @@
+{
+ "name": "Arc discharge",
+ "kind": "skill",
+ "source": "sound/Fight Audio/Effects",
+ "note": "One spell: reversed wind and electricity pull in, everything stops for a quarter of a second, then the discharge.",
+ "mine": true,
+ "verdict": null,
+ "added": "2026-12-31",
+ "from": 0,
+ "to": 2.46,
+ "measured": {
+  "seconds": 2.46,
+  "hits": 1,
+  "hits_per_s": 0.41,
+  "d10_ms": [
+   60.0,
+   60.0,
+   60.0
+  ],
+  "d20_ms": [
+   610.0,
+   610.0,
+   610.0
+  ],
+  "rise_dB": [
+   32.8,
+   32.8,
+   32.8
+  ],
+  "gap_dB": [
+   31.0,
+   31.0,
+   31.0
+  ],
+  "near_top_pct": 51,
+  "quiet_pct": 15,
+  "wide_moments": 36,
+  "b50": [
+   -12,
+   -16,
+   -20,
+   -23,
+   -25,
+   -28,
+   -33,
+   -39
+  ],
+  "b95": [
+   -1,
+   -9,
+   -13,
+   -16,
+   -15,
+   -13,
+   -12,
+   -13
+  ],
+  "quiet": [
+   [
+    0.17,
+    50
+   ],
+   [
+    1.56,
+    220
+   ]
+  ],
+  "hit_side_max": 36.9,
+  "pretick_share": 0,
+  "low_after_ms": 100,
+  "big": {
+   "t": 1.8,
+   "hush_dB": 29,
+   "hush_ms": 210,
+   "full_ms": 620,
+   "tail_ms": 0
+  },
+  "hit_table": [
+   {
+    "t": 1.811,
+    "level": -1.2,
+    "rise": 32.8,
+    "attack_ms": 30,
+    "d10_ms": 60,
+    "d20_ms": 610,
+    "gap_dB": 31.0,
+    "bands": [
+     -18,
+     -20,
+     -16,
+     -12,
+     -8,
+     -6,
+     -6,
+     -7
+    ],
+    "side": 36.9,
+    "pan_dB": -2.9,
+    "low_after_ms": 100,
+    "bright_after": [
+     -8,
+     -8,
+     -12,
+     -13
+    ],
+    "low_hz": [
+     70,
+     47,
+     47,
+     47,
+     47
+    ],
+    "edge": 1.8,
+    "pretick_ms": 0
+   }
+  ],
+  "envelope": [
+   -18,
+   -21,
+   -22,
+   -19,
+   -19,
+   -14,
+   -15,
+   -10,
+   -9,
+   -8,
+   -5,
+   -4,
+   -4,
+   -4,
+   -4,
+   -5,
+   -26,
+   -1,
+   1,
+   0,
+   -1,
+   0,
+   0,
+   0,
+   -4
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+interface:
+  display_name: "VFX Agent"
+  short_description: "Render, light and add effects, and learn from new examples"
+  default_prompt: "Use $vfx-agent to study this example or to light and finish this shot with effects."
+
+policy:
+  allow_implicit_invocation: true

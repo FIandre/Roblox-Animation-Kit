@@ -1,0 +1,12 @@
+at,recipe,level,pan,size,length,place,hush,note
+0.20s,whoosh,0,-0.6,1,0.35,open,,she passes the lens from the left
+0.48s,body_hit,0,-0.2,1,,open,,glove meets shoulder
+0.72s,blade_cut,0,0.4,1,,open,,first cut misses
+1.00s,blade_clash,1,0.1,1,,open,,second cut is caught on the shaft
+1.24s,blade_cut,-4,-0.5,0.8,,open,,short lighter cut
+1.52s,heavy_hit,1,0,1.1,,open,60,hammer into the floor
+2.10s,shield_catch,0,0.3,1,,open,,shield catches the shot
+2.62s,shield_break,1,0.2,1,,open,50,the same shield bursts
+3.05s,skid,-2,0.6,1,0.7,open,,he slides to the right
+4.90s,charge,0,0,1,1.4,open,,power gathers in the staff
+4.90s,last_blow,2,0,1.2,,open,170,everything lands on this frame

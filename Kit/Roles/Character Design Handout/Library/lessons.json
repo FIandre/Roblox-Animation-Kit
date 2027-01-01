@@ -1,0 +1,80 @@
+[
+ {
+  "id": "L001",
+  "text": "Use only Roblox UGC assets for characters",
+  "tags": [
+   "assets"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "ONLY USES Roblox UGC assets",
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L002",
+  "text": "Every body part is the real Roblox avatar, with no generated fingers or feet",
+  "tags": [
+   "body"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "always try to use robox characeters, why i saw fingers made from you generating, and feets? i really dislike that.",
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L003",
+  "text": "Search for existing parts and never generate your own",
+  "tags": [
+   "assets"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "only use Roblox Assets or otherwise search publicly, never generate your own",
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L004",
+  "text": "Look for a matching Roblox avatar first",
+  "tags": [
+   "search"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "Search roblox UGC Avatar for matches",
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L005",
+  "text": "Show the character imported, not only a catalog picture",
+  "tags": [
+   "example"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "Provide an example of imported character",
+  "date": "2026-12-31"
+ },
+ {
+  "id": "L006",
+  "text": "All skin parts of a character have one colour, ears included",
+  "tags": [
+   "colour"
+  ],
+  "from": [
+   "word-of-the-user"
+  ],
+  "status": "approved",
+  "said": "nixon's ear colour doesn't match with his face colour",
+  "date": "2026-12-31"
+ }
+]

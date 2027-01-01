@@ -1,0 +1,361 @@
+[
+ {
+  "id": "S1",
+  "about": "sound",
+  "rule": "Never repeat a sound. Every hit, cut and power gets its own layers.",
+  "from": [
+   "user"
+  ],
+  "ruling": "approved",
+  "why": "user, 2026-12-26, about reused effects"
+ },
+ {
+  "id": "S2",
+  "about": "sound",
+  "rule": "Keep the space between actions quiet. No steady noise as filler.",
+  "from": [
+   "user"
+  ],
+  "ruling": "approved",
+  "why": "user, 2026-12-26: too noisy when it is unnecessary"
+ },
+ {
+  "id": "S3",
+  "about": "sound",
+  "rule": "Order of importance: the one action the picture is about, then the song, then supporting sounds, then wind, crackle and rubble.",
+  "from": [
+   "user"
+  ],
+  "ruling": "approved",
+  "why": "user, 2026-12-26"
+ },
+ {
+  "id": "S4",
+  "about": "sound",
+  "rule": "Slashes and skills must be strong and inventive: a big hit sits 8 to 14 dB over the song.",
+  "from": [
+   "user"
+  ],
+  "ruling": "approved",
+  "why": "user, 2026-12-26, called weak effects out"
+ },
+ {
+  "id": "S5",
+  "about": "sound",
+  "rule": "Whooshes are dark and quiet. Long bright noise hurts the ear.",
+  "from": [
+   "user"
+  ],
+  "ruling": "approved",
+  "why": "user, 2026-12-25"
+ },
+ {
+  "id": "S6",
+  "about": "sound",
+  "rule": "The song never drops out without a reason on screen. Only a huge impact may close it, like a fader.",
+  "from": [
+   "user"
+  ],
+  "ruling": "approved",
+  "why": "user, 2026-12-26"
+ },
+ {
+  "id": "S7",
+  "about": "sound",
+  "rule": "Empty space makes the hit: short hits are gone after 0.2 s, only the one great blow stays.",
+  "from": [
+   "52 reels"
+  ],
+  "clips": 52
+ },
+ {
+  "id": "S8",
+  "about": "sound",
+  "rule": "Leave 0.1 to 0.4 s of near silence before the great blow.",
+  "from": [
+   "52 reels"
+  ],
+  "clips": 52
+ },
+ {
+  "id": "S9",
+  "about": "sound",
+  "rule": "A small dry tick 80 to 110 ms before the main hit makes it read as a real contact.",
+  "from": [
+   "52 reels"
+  ],
+  "clips": 52
+ },
+ {
+  "id": "S10",
+  "about": "sound",
+  "rule": "Deep part in the centre, bright part wide. Neighbouring hits change side and colour.",
+  "from": [
+   "52 reels"
+  ],
+  "clips": 52
+ },
+ {
+  "id": "S11",
+  "about": "sound",
+  "rule": "The bright part of a hit is loud but lasts only 20 to 60 ms.",
+  "from": [
+   "52 reels"
+  ],
+  "clips": 52
+ },
+ {
+  "id": "S12",
+  "about": "sound",
+  "rule": "A sword or fist fight is short hits with holes. A big skill is one arc: quiet build of about 1 s, blow, 1.5 to 4 s at full level on a 47 to 94 Hz floor, then a fall of 10 to 20 dB within a second.",
+  "from": [
+   "52 reels"
+  ],
+  "clips": 52
+ },
+ {
+  "id": "S13",
+  "about": "sound",
+  "rule": "Bright first, deep second: a 2 to 6 kHz crack, then the 300 to 1000 Hz boom alone for 100 to 150 ms, then the crumble returns.",
+  "from": [
+   "52 reels"
+  ],
+  "clips": 52
+ },
+ {
+  "id": "S14",
+  "about": "sound",
+  "rule": "Deep tones fall from about 120 to 140 Hz to 47 Hz within 40 to 100 ms and stay there.",
+  "from": [
+   "52 reels"
+  ],
+  "clips": 52
+ },
+ {
+  "id": "S15",
+  "about": "sound",
+  "rule": "Rows of fast pulses 80 to 130 ms apart carry energy up to a blow, or let the rumble break up after it.",
+  "from": [
+   "52 reels"
+  ],
+  "clips": 52
+ },
+ {
+  "id": "S16",
+  "about": "sound",
+  "rule": "In a row of hits the lighter ones sit 4 to 10 dB lower, with a short breath before the accent.",
+  "from": [
+   "52 reels"
+  ],
+  "clips": 52
+ },
+ {
+  "id": "S17",
+  "about": "sound",
+  "rule": "Noise before a hit is narrow, the hit itself is wide.",
+  "from": [
+   "52 reels"
+  ],
+  "clips": 52
+ },
+ {
+  "id": "S18",
+  "about": "sound",
+  "rule": "A deep hit needs a knock between 300 and 1600 Hz, or it is gone on a phone.",
+  "from": [
+   "film: Reel version 7",
+   "film: fight sound thread"
+  ]
+ },
+ {
+  "id": "S19",
+  "about": "sound",
+  "rule": "Hammer blows are joined by falling debris. Blade cuts need audible gaps.",
+  "from": [
+   "Hammer rush",
+   "Blade exchange",
+   "film: fight sound thread"
+  ]
+ },
+ {
+  "id": "S20",
+  "about": "sound",
+  "rule": "An airborne blast gets a short electric crack. Save the heaviest bass and the stone for the landing.",
+  "from": [
+   "film: Fight 16x9",
+   "film: fight sound thread"
+  ]
+ },
+ {
+  "id": "S21",
+  "about": "sound",
+  "rule": "Keep high ringing short on hammers and shields. A long ring turns them into bells or springs.",
+  "from": [
+   "Hammer rush",
+   "film: fight sound thread"
+  ]
+ },
+ {
+  "id": "S22",
+  "about": "sound",
+  "rule": "A volley of spells needs soft attacks and a glass tone. Hard clicks sound like gunfire.",
+  "from": [
+   "film: fight sound thread"
+  ]
+ },
+ {
+  "id": "S23",
+  "about": "sound",
+  "rule": "When a body tears past things 50 ms apart, make one moving scrape with a few single fragments, not a row of hits.",
+  "from": [
+   "film: fight sound thread"
+  ]
+ },
+ {
+  "id": "S24",
+  "about": "sound",
+  "rule": "Take panning from the position on screen, so a new camera changes the direction and not the hit.",
+  "from": [
+   "film: fight sound thread"
+  ]
+ },
+ {
+  "id": "S25",
+  "about": "sound",
+  "rule": "Spotting, bending and result are three moments. A shield catches, bows, then throws back, each on its own frame.",
+  "from": [
+   "film: fight sound thread"
+  ]
+ },
+ {
+  "id": "S26",
+  "about": "sound",
+  "rule": "Give each power one recognisable sound. A copied spell keeps the rhythm and changes the material.",
+  "from": [
+   "film: fight sound thread"
+  ]
+ },
+ {
+  "id": "S27",
+  "about": "sound",
+  "rule": "On a held impact frame the sound lands once and rings on. Debris waits until the picture moves again.",
+  "from": [
+   "film: fight sound thread"
+  ]
+ },
+ {
+  "id": "S28",
+  "about": "sound",
+  "rule": "In the last great blow, punch, fracture, falling tone and thunder share one frame. Air follows after 9 ms, rumble 22, glass 47, sweeps 72 and 93, collapses on opposite sides 290 and 397.",
+  "from": [
+   "film: Moonrise"
+  ]
+ },
+ {
+  "id": "S29",
+  "about": "sound",
+  "rule": "When a wall opens, drop the old room echo at once.",
+  "from": [
+   "film: fight sound thread"
+  ]
+ },
+ {
+  "id": "S30",
+  "about": "sound",
+  "rule": "In a scene of constant attacks, take out a competing accent before adding a louder one.",
+  "from": [
+   "film: fight sound thread"
+  ]
+ },
+ {
+  "id": "S31",
+  "about": "sound",
+  "rule": "The next place is heard shortly before the cut.",
+  "from": [
+   "film: Reel version 7"
+  ]
+ },
+ {
+  "id": "T1",
+  "about": "text",
+  "rule": "White, bold, one word at a time.",
+  "from": [
+   "user",
+   "Last Light words"
+  ],
+  "ruling": "approved",
+  "why": "user asked for white animated subtitles"
+ },
+ {
+  "id": "T2",
+  "about": "text",
+  "rule": "A word appears on the frame of its reveal and is replaced on the cut. No fades between words.",
+  "from": [
+   "Last Light words"
+  ]
+ },
+ {
+  "id": "T3",
+  "about": "text",
+  "rule": "Words stay at least 4 frames at 30 fps, 3 only for quick little words.",
+  "from": [
+   "Last Light words"
+  ]
+ },
+ {
+  "id": "T4",
+  "about": "text",
+  "rule": "Quick words simply cut. From 7 frames they settle, and stressed words overshoot over 5 frames.",
+  "from": [
+   "Last Light words"
+  ]
+ },
+ {
+  "id": "T5",
+  "about": "text",
+  "rule": "Keep the screen free of words during the wordless fight, and clear them before the final hit.",
+  "from": [
+   "Last Light words"
+  ]
+ },
+ {
+  "id": "T6",
+  "about": "text",
+  "rule": "Words stay clear of faces, weapons and spells. Check them at phone size over the brightest frame.",
+  "from": [
+   "Last Light words"
+  ]
+ },
+ {
+  "id": "T7",
+  "about": "text",
+  "rule": "Put the counter's largest value on the arrival frame and start a new curve after a gap.",
+  "from": [
+   "film: Last Light"
+  ]
+ },
+ {
+  "id": "T8",
+  "about": "text",
+  "rule": "Over a bright picture the counter is dark without glow, over a dark one white with a cyan glow.",
+  "from": [
+   "film: Last Light"
+  ]
+ },
+ {
+  "id": "T9",
+  "about": "text",
+  "rule": "Draw words and counters after grading, bloom and blur, or they smear.",
+  "from": [
+   "film: Last Light"
+  ]
+ },
+ {
+  "id": "T10",
+  "about": "text",
+  "rule": "Give a sound only to the few words that land like an object. A sound per word becomes noise.",
+  "from": [
+   "film: this handout"
+  ]
+ }
+]
