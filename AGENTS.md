@@ -12,15 +12,21 @@ Run `python Kit/kit.py status`. Then take the first line that fits:
 |---|---|
 | contains "You are the … of this Roblox animation project" | A continue button opened this chat. Follow the message. |
 | names a role, or says "continue with …" | Run `python Kit/kit.py open <role>` and follow what it prints. |
-| anything else, and there is no project yet | Ask for the mode, below. If the message already holds a script or references, keep them for `Studio/Plan.md`. |
+| anything else, and there is no project yet | Ask for the mode and the agents, below. If the message already holds a script or references, keep them for `Studio/Plan.md`. |
 | anything else, and a project exists | Say in two sentences where the project stands. Offer the next roles as clickable options. |
 
-**The mode.** Ask "Which mode?" with two clickable options:
+**The mode and the agents.** Ask both questions in one call, clickable. First "Which mode?":
 
 - **Performance**: studio style. Every role works in its own chat.
 - **Basic**: one chat does all roles, one after the other.
 
-Then run `python Kit/kit.py start --mode performance` (or `basic`), with `--name "short name"` if the film has one already, and work by `Kit/Roles/Director Handout/START HERE.md`, the part with the name of the mode.
+Second "Which agents do you have?":
+
+- **Both**: they work side by side, each on the roles in the table below. `handoff` opens the right app by itself.
+- **Opus 5.6**: does every role, in Claude.
+- **Astra 6.3**: does every role, in Codex.
+
+Then run `python Kit/kit.py start --mode performance --agents both` (or `basic`; `opus`, `astra`), with `--name "short name"` if the film has one already, and work by `Kit/Roles/Director Handout/START HERE.md`, the part with the name of the mode.
 
 **Clickable options** are `AskUserQuestion` in Claude and `request_user_input` in Codex. Without such a tool, print a numbered list. A number, the name of an option or a plain yes picks: yes means the next role, or the next scene if one is left. Any other text is a change.
 
@@ -36,7 +42,9 @@ Then run `python Kit/kit.py start --mode performance` (or `basic`), with `--name
 | Sound Engineer & Font Animation | `Battle Sound Handout/` | `5 Sound/` | Astra, in Codex |
 | Render | `Render Agent Handout/` | `6 Render/` | Astra, in Codex |
 
-Every guide starts with `START HERE.md`. Either agent can take any role: when one is out of tokens or busy, the other goes on from the files. So whatever the next chat needs must be in `Studio/`, not only in your chat.
+The last column counts when the user has both agents. With one, that one does everything.
+
+Every guide starts with `START HERE.md`. Either agent can take any role: when one is out of tokens or busy, the other goes on from the files. So whatever the next chat needs must be in `Studio/`, not only in your chat. For one role: `handoff … --here`. For all from now on: `python Kit/kit.py agents opus` (or `astra`), and `agents both` when the other is back.
 
 ## The continue button
 
@@ -58,6 +66,7 @@ Every result ends the same way. Save it with its files: `python Kit/kit.py save 
 3. Call the tool it names with exactly the values it prints. The new chat has the name of the role and asks its first question by itself.
    - Claude: `mcp__ccd_session__start_session`, then `mcp__ccd_window__open_session_in` with the new `session_id` and target `focus`, so that the user lands in the new chat. Refused: try `split`; refused again: the link in step 4 is enough. Two chats at once: skip the second call.
    - Codex: `mcp__codex_app__create_thread`. The new chat does not come to the front, so tell the user: "The Animator's chat is open in the list of chats."
+   - The other agent's app (both agents, and the role belongs to the other one): `handoff` opened it with the message filled in and prints no tool. Tell the user to press Enter there. Two picks for that app: run the second `handoff` once the user has sent the first message.
 4. Write one line with the link to the new chat (Claude: `[Animator](#local_<id>)`) and end your turn. Your role is done (the Director stays); the next one belongs to the new chat.
 
 When the app later tells you that the other chat finished a turn, one short line is enough. Its questions are for the user, in that chat.

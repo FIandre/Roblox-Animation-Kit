@@ -105,6 +105,46 @@ class Kit(unittest.TestCase):
         both = self.run_kit('handoff', 'vfx', '--from', 'animator', env={})
         self.assertTrue('start_session' in both and 'create_thread' in both)
 
+    def test_one_agent_does_every_role_in_its_own_app(self):
+        codex = {'CODEX_THREAD_ID': 'x'}
+        for which, env, tool in (('opus', CLAUDE, 'start_session'), ('astra', codex, 'create_thread')):
+            self.assertIn('does every role', self.run_kit('start', '--mode', 'performance', '--agents', which))
+            for role in list(self.kit.ROLES)[1:]:
+                text = self.run_kit('handoff', role, '--from', 'director', env=env)
+                self.assertIn(tool, text)
+                self.assertNotIn('usually gives', text)
+        self.assertFalse(self.links)
+
+    def test_both_agents_work_side_by_side(self):
+        codex = {'CODEX_THREAD_ID': 'x'}
+        self.assertIn('Opus (Claude): Director, Animator.', self.run_kit('start', '--mode', 'performance', '--agents', 'both'))
+        for role, v in list(self.kit.ROLES.items())[1:]:
+            for env, app in ((CLAUDE, 'claude'), (codex, 'codex'), ({'CLAUDECODE': '1', 'CLAUDE_CODE_ENTRYPOINT': 'cli'}, 'terminal')):
+                self.links.clear()
+                text = self.run_kit('handoff', role, '--from', 'director', env=env)
+                home = 'claude' if v['agent'] == 'Opus' else 'codex'
+                if app == home:
+                    self.assertIn('OPEN THE NEW CHAT NOW', text)
+                    self.assertFalse(self.links)
+                else:
+                    self.assertTrue(self.links[0].startswith({'claude': 'claude:', 'codex': 'codex:'}[home] if app != 'terminal' or home == 'codex' else 'claude-cli:'))
+                    self.assertNotIn('OPEN THE NEW CHAT NOW', text)
+        self.links.clear()
+        self.assertIn('start_session', self.run_kit('handoff', 'vfx', '--from', 'animator', '--here'))
+        self.assertFalse(self.links)
+        self.run_kit('agents', 'opus')  # Astra is out of tokens
+        self.assertIn('start_session', self.run_kit('handoff', 'vfx', '--from', 'animator'))
+        self.run_kit('start', '--mode', 'basic')  # keeps the answer
+        self.assertIn('Opus 5.6 does every role', self.run_kit('status'))
+        self.run_kit('agents', 'both')
+        text = self.run_kit('handoff', 'vfx', '--from', 'animator')
+        self.assertTrue('no new chat' in text and 'can go on in Codex' in text)
+        self.assertFalse(self.links)
+
+    def test_an_unknown_answer_is_asked_for(self):
+        self.assertIn('Which agents do you have?', self.start())
+        self.assertIn('Which agents do you have?', self.run_kit('status'))
+
     def test_one_scene_moves_on_alone(self):
         self.start()
         c = self.call(self.run_kit('handoff', 'vfx', '--from', 'animator', '--scene', '2'))

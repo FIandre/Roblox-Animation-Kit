@@ -8,7 +8,7 @@ Before the plan, run `python Kit/kit.py lessons director` and read `Library/Rule
 
 ## Performance mode
 
-Right after the mode, show all six roles as clickable options. Two questions in one call, because one question holds only four options:
+Right after the mode and the agents, show all six roles as clickable options. Two questions in one call, because one question holds only four options:
 
 - "What do we start with?", several picks allowed: **World Building** | **Character Design** | **Animator** | **None of these**
 - "Or a later step?": **VFX** | **Sound Engineer & Font Animation** | **Render** | **None of these**

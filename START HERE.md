@@ -8,6 +8,9 @@ One zip for every new Roblox film. It gives a new agent the same understanding e
 2. Open the folder in the Claude app (Code tab) or in the Codex app.
 3. Type `start`.
 4. Click **Performance** (every role has its own chat) or **Basic** (everything in one chat).
+5. Click which agents you have: **Opus 5.6**, **Astra 6.3** or **Both**.
+
+With both, they work side by side: Opus directs and animates in Claude, Astra does world, characters, effects, sound and render in Codex. With one, it does every role.
 
 From then on you only answer and click.
 
@@ -19,7 +22,7 @@ After every result the agent asks "Any changes?".
 |---|---|
 | type what should change | it makes the next version and asks again |
 | click **Next scene** | the same chat goes on with the next scene |
-| click **Continue with Animator** (or any other role) | a new chat opens at once, with the name of that role. It already has its handout and asks its first question |
+| click **Continue with Animator** (or any other role) | a new chat opens at once, with the name of that role. It already has its handout and asks its first question. If the role belongs to your other agent, that app opens with the message filled in, and you press Enter |
 | click **Film is finished** | the agent joins the scenes, asks what you would do differently next time, and packs the kit for the next film |
 
 In Basic everything stays in the one chat.
@@ -28,7 +31,7 @@ The app may ask whether it may run `python Kit/kit.py` and `python Kit/learn.py`
 
 **A chat did not open?** Open a new chat in this folder and type the role, for example `animator`. It finds its handout by itself.
 
-**Claude or Codex is out of tokens?** Open this folder in the other app and type the role. Or say "go on in Codex": the app opens with the message filled in, and you press Enter.
+**Claude or Codex is out of tokens?** Say "only Opus from now on" (or Astra), and "both again" later. Open this folder in the other app and type the role. Or say "go on in Codex": the app opens with the message filled in, and you press Enter.
 
 ## Make it smarter
 

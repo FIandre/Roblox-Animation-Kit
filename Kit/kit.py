@@ -1,7 +1,8 @@
 """Roblox Animation Kit: one project, one chat per role, and lessons that travel to the next project.
 
   python Kit/kit.py status                              where are we, what comes next
-  python Kit/kit.py start --mode performance --name "Frost village"      (or --mode basic)
+  python Kit/kit.py start --mode performance --agents both --name "Frost village"      (or --mode basic, --agents opus or astra)
+  python Kit/kit.py agents opus                         which agents the user has now: opus, astra or both
   python Kit/kit.py save world "background 1 version 1" --file "Studio/1 World Building/background_1_v01.png"
   python Kit/kit.py save world "background 1 version 1" --approved --said "the user's own words"
   python Kit/kit.py note animator "Scene 2 plays at night"               a decision or a fact
@@ -9,6 +10,7 @@
   python Kit/kit.py note animator "The mage wins" --answers "Who wins the fight?"      settles or replaces an earlier note
   python Kit/kit.py handoff animator --from world       the "continue with animator" button
   python Kit/kit.py handoff animator --from world --app claude           the same, opened in the other app
+  python Kit/kit.py handoff vfx --from animator --here  the same, in this app although the other agent usually does it
   python Kit/kit.py open animator                       the handout of a role, for a chat opened by hand
   python Kit/kit.py use blender animator                take the open Blender (or: use studio world). Only one role at a time
   python Kit/kit.py free blender                        give it back
@@ -61,6 +63,8 @@ OTHER_NAMES = {'world building': 'world', 'background': 'world', 'character desi
 SCENE_ROLES = ['animator', 'vfx', 'sound', 'render']  # these work scene by scene, in this order
 RULES = {'animator': 'Animation and Camera Rules.md', 'sound': 'battle-sound-design/SKILL.md', 'render': 'AGENTS.md'}  # the others: Library/Rules.md
 APPS = {'claude': 'Claude', 'codex': 'Codex', 'terminal': 'Claude Code in a terminal'}
+AGENTS = {'opus': 'Opus 5.6', 'astra': 'Astra 6.3', 'both': 'Opus 5.6 and Astra 6.3'}  # which ones the user has
+HOMES = {'Opus': 'claude', 'Astra': 'codex'}
 PROGRAMS = {'blender': 'Blender', 'studio': 'Roblox Studio'}
 
 
@@ -182,7 +186,7 @@ OLDEST_FIRST = 'Oldest first. If two contradict each other, the lower one counts
 
 
 def progress(d):
-    out = [f"# {d['name']}", '', f"{d['mode'].capitalize()} mode. Written by `kit.py`, do not edit. The script and the scenes are in `Plan.md`.", '']
+    out = [f"# {d['name']}", '', f"{d['mode'].capitalize()} mode{with_agents(d)}. Written by `kit.py`, do not edit. The script and the scenes are in `Plan.md`.", '']
     for r, v in ROLES.items():
         items = d['results'].get(r, [])
         chats = [h for h in d['handoffs'] if h['to'] == r]
@@ -197,6 +201,23 @@ def progress(d):
 
 # ---------- commands of the project ----------
 
+def with_agents(d):
+    return f", with {AGENTS[d['agents']]}" if d.get('agents') else ''
+
+
+def who_works(d):
+    if d.get('agents') != 'both':
+        return f"{AGENTS[d['agents']]} does every role." if d.get('agents') else 'Not known yet which agents the user has. Ask "Which agents do you have?" (AGENTS.md), then run: python Kit/kit.py agents opus (or astra, or both)'
+    return 'They work side by side. ' + ' '.join(f"{name} ({APPS[app]}): {', '.join(v['title'] for v in ROLES.values() if v['agent'] == name)}." for name, app in HOMES.items())
+
+
+def cmd_agents(a):
+    need()
+    with change() as d:
+        d['agents'] = a.which
+    print(f'Saved: {AGENTS[a.which]}. {who_works(d)}')
+
+
 def cmd_start(a):
     first = not STATE.exists()
     for folder in ['References', 'Handoffs', *(v['work'] for v in ROLES.values() if v['work'])]:
@@ -207,10 +228,13 @@ def cmd_start(a):
     with change() as d:
         d['name'] = a.name or d.get('name') or ROOT.name
         d['mode'] = a.mode
+        if a.agents:
+            d['agents'] = a.agents
         d.setdefault('created', today())
         for k, empty in (('results', {}), ('notes', []), ('handoffs', [])):
             d.setdefault(k, empty)
     print(f'{"Project started" if first else "Project kept, mode set"}: {d["name"]}, {a.mode} mode. The work goes into Studio/.')
+    print(who_works(d))
     print('Next: Kit/Roles/Director Handout/START HERE.md, part "%s mode".' % a.mode.capitalize())
 
 
@@ -442,10 +466,10 @@ def the_end(d):
 def cmd_status(a):
     d = read()
     if not d:
-        print('No project in this folder yet.\nNext: ask the user for the mode (AGENTS.md, "First message"), then run\n'
-              '  python Kit/kit.py start --mode performance --name "short name of the film"')
+        print('No project in this folder yet.\nNext: ask the user for the mode and their agents (AGENTS.md, "First message"), then run\n'
+              '  python Kit/kit.py start --mode performance --agents both --name "short name of the film"')
         return
-    print(f"{d['name']} · {d['mode']} mode · since {d['created']}")
+    print(f"{d['name']} · {d['mode']} mode · since {d['created']}\n  {who_works(d)}")
     for r, v in ROLES.items():
         items = d['results'].get(r, [])
         chats = sum(h['to'] == r for h in d['handoffs'])
@@ -733,10 +757,16 @@ def cmd_handoff(a):
               + '). This makes a new one that takes over from its files. Right if the user just clicked the button; otherwise send them to the chat that is open.\n')
     app = this_app()
     other = a.app or (app if app == 'terminal' and d['mode'] != 'basic' else None)  # these are opened through a link
+    home, here = HOMES[v['agent']], 'claude' if app == 'terminal' else app
+    apart = d.get('agents') == 'both' and here and here != home and not a.app and not a.here
+    if apart and d['mode'] != 'basic':
+        other = home  # both agents work side by side: the role goes to the one that is made for it
     d, file = new_handout(role, sender, given, by_link=bool(other))
     title = v['title'] + (f' · scene {scene}' if scene else '')
     if d['mode'] == 'basic' and not a.app:
         print(f"Basic mode: no new chat. Carry on here as {v['title']}.\nRead {file} and Kit/Roles/{v['guide']}/START HERE.md, then ask: \"{ask(d, role, given)}\"")
+        if apart:
+            print(f"The user has both agents and {v['title']} suits {AGENTS[v['agent'].lower()]}. Say in one sentence that it can go on in {APPS[home]} if they like. On their yes: python Kit/kit.py handoff {role} --app {home}")
         return
     prompt = first_prompt(d, role, file, given)
     done = '; '.join(f"{ROLES[r]['title']}: {x['what']} ({x['state']})" for r, items in d['results'].items() for x in fresh(items)[-2:]) or 'nothing saved yet'
@@ -744,6 +774,8 @@ def cmd_handoff(a):
                   f"The full handout is `{file}`; the rules for every role are in `AGENTS.md`.")
     if other:
         print(f'Handout saved: {file}')
+        if other == home and apart:
+            print(f"{v['title']} is the work of {AGENTS[v['agent'].lower()]}, so it goes on in {APPS[home]}. If the user wants it in this app instead: run this again with --here")
         if open_link(link(other, role, scene)):
             print(f'{APPS[other]} was opened with the prompt filled in. Tell the user: confirm the folder if asked and press Enter. If the box is empty, type: {role}')
         else:
@@ -758,8 +790,7 @@ def cmd_handoff(a):
     if app in ('codex', None):
         print('\nCodex app: take the id from mcp__codex_app__list_projects, then call mcp__codex_app__create_thread with exactly\n' + json.dumps(codex, ensure_ascii=False, indent=1))
         print(f'It opens in the list of chats, not in front. Tell the user: "The chat {title} is open in the list of chats."')
-    home = 'claude' if v['agent'] == 'Opus' else 'codex'
-    if app and app != home:
+    if app and app != home and not d.get('agents'):
         print(f"\nThe user usually gives {v['title']} to {v['agent']} in {APPS[home]}. Open it here all the same, and tell them in one sentence that they can say \"move it to {APPS[home]}\". "
               f"Then run this command again with --app {home}.")
     print(f'\nTool missing or refused: AGENTS.md, "The continue button", part "If it does not open".')
@@ -844,7 +875,10 @@ def main():
     sub.add_parser('status')
     s = sub.add_parser('start')
     s.add_argument('--mode', choices=['performance', 'basic'], required=True)
+    s.add_argument('--agents', choices=list(AGENTS), help='which agents the user has')
     s.add_argument('--name')
+    s = sub.add_parser('agents')
+    s.add_argument('which', choices=list(AGENTS))
     s = sub.add_parser('save')
     s.add_argument('role')
     s.add_argument('what', help='for example "background 1 version 1" or "scene 2 version 3"')
@@ -862,6 +896,7 @@ def main():
     s.add_argument('--from', dest='sender')
     s.add_argument('--scene')
     s.add_argument('--app', choices=list(APPS), help='open the other app through a link; the user presses Enter there')
+    s.add_argument('--here', action='store_true', help='stay in this app, although the other agent usually does this role')
     s = sub.add_parser('open')
     s.add_argument('role')
     s.add_argument('--scene')
